@@ -38,7 +38,8 @@ test("branding package preserves identity and includes original artwork and MIT 
   const ui = await readFile(path.join(directory, "contents/ui/config.ui"), "utf8");
   assert.ok(!ui.includes("@@KTILER_WORDMARK_DATA@@"));
   assert.ok(ui.includes((await readFile(new URL("../ktiler-logo-w-text.png", import.meta.url))).toString("base64")));
-  for (const link of ["https://ktiler.org/help#shortcuts", "https://ktiler.org/help#layouts", "https://ktiler.org/help#spread-resize",
+  for (const link of ["https://ktiler.org/help#shortcuts", "https://ktiler.org/help#layouts",
+    "https://ktiler.org/help#window-gap", "https://ktiler.org/help#spread-resize",
     "https://ktiler.org/help", "https://ktiler.org", "https://github.com/jars/ktiler"]) assert.ok(ui.includes(link), link);
   assert.ok(ui.includes("GitHub: PRs &amp;amp; Issues"), "GitHub link label");
   assert.ok(!ui.includes("&gt;Learn more&lt;"), "Learn more link labels should be replaced by ? links");

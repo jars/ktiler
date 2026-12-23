@@ -12,6 +12,7 @@ export function createController(host) {
   const records = new Map();
   const outputs = new Map();
   let defaultMode = initialLayout(config("DefaultLayout", "binary"));
+  let windowGap = readGap(config("WindowGap", 0));
   let debugLogging = debug;
   let nextWindowId = 1;
   let nextOutputId = 1;
@@ -49,8 +50,18 @@ export function createController(host) {
   function initialLayout(mode) {
     return ["binary", "columns", "horizontal"].includes(mode) ? mode : "binary";
   }
-  function updateSettings({ layout, spread, debug }) {
+  function readGap(value) {
+    const pixels = typeof value === "string" && /^\d{1,3}$/.test(value) ? Number(value) : value;
+    return Number.isInteger(pixels) && pixels >= 0 && pixels <= 256 ? pixels : 0;
+  }
+  function updateSettings({ layout, spread, debug, gap }) {
     if (layout !== undefined) defaultMode = initialLayout(layout);
+    const nextGap = gap === undefined ? windowGap : readGap(gap);
+    if (nextGap !== windowGap) {
+      windowGap = nextGap;
+      // A paused session or an active drag picks this up on its next reconciliation.
+      queue();
+    }
     if (debug !== undefined) {
       if (!debug && debugLogging) warnings.clear();
       debugLogging = debug;
@@ -197,7 +208,7 @@ export function createController(host) {
         outputs.set(name, nextOutputId++);
         for (const signal of ["geometryChanged", "scaleChanged"]) connect(output[signal], queue);
       }
-      const geometry = bounds(output);
+      const geometry = { ...bounds(output), gap: windowGap };
       if (geometry.width <= 0 || geometry.height <= 0) continue;
       const id = outputs.get(name);
       const old = state.displays.find((display) => display.id === id);
@@ -545,6 +556,7 @@ export function createController(host) {
     if (!interaction.resizing) { applyGeometry(); return; }
     const original = interaction.original;
     const display = interaction.visible;
+    const space = Engine.slotSpace(display);
     const tile = Engine.getTiles(display).find((item) => item.windowId === interaction.id);
     const movements = [
       { axis: "x", edge: "left", delta: requested.x - original.x, position: tile.x },
@@ -567,7 +579,7 @@ export function createController(host) {
         type: "resize-boundary", id: display.id, boundaryId: boundary.id,
         anchorWindowId: display.mode === "binary" ? undefined : interaction.id,
         start: boundary.position,
-        delta: movement.delta / (axis === "x" ? display.width : display.height),
+        delta: movement.delta / (axis === "x" ? space.width : space.height),
       });
     }
     const proposal = (factor) => {

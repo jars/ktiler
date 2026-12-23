@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyAction, createState, getActiveDisplay, getBoundaries, getTiles, isValidState } from "../engine.js";
+import { applyAction, createState, getActiveDisplay, getBoundaries, getTiles, isValidState, tilePixels } from "../engine.js";
 
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≠ ${b}`);
 const rects = (display) => getTiles(display).map(({ x, y, width, height }) => [x, y, width, height]);
@@ -210,6 +210,21 @@ test("dragging past the screen limits clamps the boundary to subtree minimum siz
     for (const tile of getTiles(state.displays[0])) {
       assert.ok(tile.width * 1280 >= 96 - 1e-8);
       assert.ok(tile.height * 800 >= 64 - 1e-8);
+    }
+  }
+});
+
+test("drag limits reserve the gap in addition to the minimum visible frame size", () => {
+  for (const mode of ["binary", "columns", "horizontal"]) {
+    for (const spread of [false, true]) {
+      const state = fixture(mode, 4, spread);
+      state.displays[0].gap = 15;
+      for (const boundary of getBoundaries(state.displays[0])) {
+        const [display] = resize(state, boundary.id, 2).displays;
+        const frames = getTiles(display).map((tile) => tilePixels(display, tile));
+        assert.ok(frames.every(({ width, height }) => width >= 96 && height >= 64));
+        assert.ok(frames.some(({ width, height }) => boundary.axis === "x" ? width === 96 : height === 64));
+      }
     }
   }
 });

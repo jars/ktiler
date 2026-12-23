@@ -18,7 +18,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, p, figure, dl, dd { margin: 0; }
 img, svg { display: block; max-width: 100%; height: auto; }
-p { max-width: 64ch; }
+p { max-width: 80ch; }
 p + p { margin-top: .8em; }
 a { color: var(--action); text-decoration-thickness: .08em; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .14em; }
@@ -138,7 +138,8 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
   gap: clamp(20px, 3vw, 36px);
   border: 0;
 }
-.install-primary, .install-file { max-inline-size: 50rem; }
+.install-guide > header, .install-primary, .install-file { max-inline-size: 50rem; }
+.install-guide h2, .install-guide p { max-width: none; }
 .install-guide h3 { margin: 0; line-height: 1.2; }
 .install-primary-heading {
   display: flex;
@@ -288,7 +289,7 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 .site-footer .brand { width: 96px; }
 .footer-credit { justify-self: center; color: var(--muted); font-size: .875rem; text-align: center; }
 
-.help { max-width: 800px; padding-top: clamp(24px, 4vw, 40px); }
+.help { max-width: 900px; padding-top: clamp(24px, 4vw, 40px); }
 .help > h1 {
   max-inline-size: none;
   font-size: clamp(1.75rem, 3vw, 2rem);

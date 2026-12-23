@@ -96,8 +96,8 @@ state = json.loads(state_path.read_text())
 _, op, service, path, interface, method, *args = sys.argv[4:]
 def output(type_, data):
     print(json.dumps({"type": type_, "data": data}))
-def setting(key, default):
-    return subprocess.check_output(["kreadconfig6", "--file", "kwinrc", "--group", "Plugins",
+def setting(key, default, group="Plugins"):
+    return subprocess.check_output(["kreadconfig6", "--file", "kwinrc", "--group", group,
                                     "--key", key, "--default", default], text=True).strip()
 if os.environ.get("KTILER_TEST_BUS_OFFLINE") == "1":
     sys.exit(1)
@@ -107,7 +107,13 @@ elif method == "loadedEffects":
     output("as", ["tileseditor"])
 elif method == "start":
     state["starts"] += 1
-    state["loaded"] = setting("ktilerEnabled", "false") == "true" and os.environ.get("KTILER_TEST_ACTIVATION_FAIL") != "1"
+    enabled = setting("ktilerEnabled", "false") == "true"
+    metadata = Path(os.environ["XDG_DATA_HOME"]) / "kwin/scripts/ktiler/metadata.json"
+    version = json.loads(metadata.read_text())["KPlugin"]["Version"]
+    state.setdefault("transitions", []).append([version, enabled])
+    state["loaded"] = state.get("stayLoaded", False) or (enabled and version != state.get("refuseVersion")
+                                                       and os.environ.get("KTILER_TEST_ACTIVATION_FAIL") != "1")
+    state["gap"] = setting("WindowGap", "0", "Script-ktiler")
     state_path.write_text(json.dumps(state))
 elif method == "globalShortcutsByKey":
     key = int(args[2])
@@ -164,10 +170,11 @@ const alternate = [0x0800005a, 0x08000058, 0, 0];
 const writeBus = (override = {}) =>
   writeFile(env.KTILER_TEST_BUS_STATE, JSON.stringify({ loaded: false, starts: 0, foreign: [], own: defaults, ...override }));
 const busState = async () => JSON.parse(await readFile(env.KTILER_TEST_BUS_STATE, "utf8"));
-const withTerminal = (steps, extra = {}) =>
+const pipe = ["sh", "-c", 'cat "$1" | sh', "installer-pipe", release.installer];
+const withTerminal = (steps, extra = {}, command = pipe, errorPattern) =>
   run("python3", [fileURLToPath(new URL("../test/native/installer-pty.py", import.meta.url)), JSON.stringify(steps),
-    "sh", "-c", 'cat "$1" | sh', "installer-pipe", release.installer],
-  { TERM: "xterm", COLUMNS: "80", NO_COLOR: "", PYTHONIOENCODING: "utf-8", ...extra }).replaceAll("\r", "");
+    ...command],
+  { TERM: "xterm", COLUMNS: "80", NO_COLOR: "", PYTHONIOENCODING: "utf-8", ...extra }, errorPattern).replaceAll("\r", "");
 await writeFile(kwinrc, disabled);
 await writeFile(shortcuts, shortcutConfig);
 await writeBus();
@@ -218,6 +225,8 @@ assert.deepEqual(guide.split("\n\n").map((group) => [...group.matchAll(/^(Alt\+[
 ]);
 assert.doesNotMatch(guide, /US keyboard/);
 assert.doesNotMatch(output, /Open ktiler Settings to change shortcuts now\?/);
+assert.doesNotMatch(output, /Gap between windows/);
+assert.equal((await busState()).gap, "0");
 assert.doesNotMatch(output, /┌|make room for what's next|© \d{4} Jordan Arsenault|Built [A-Z]|ktiler\.org/);
 assert.equal((await busState()).starts, 1);
 const backup = output.match(/^Backup: (.+)$/m)[1];
@@ -253,6 +262,93 @@ assert.match(await readFile(launcher, "utf8"), /^Icon=ktiler$/m);
 assert.equal(await readFile(tray, "utf8"), traySource);
 assert.equal(await readFile(trayAutostart, "utf8"), hidden, "repair should preserve the autostart opt-out");
 assert.equal(await readFile(path.join(repairedBackup, "org.ktiler.Tray.desktop"), "utf8"), hidden);
+
+// Run the actual piped installer against an enabled, older user installation.
+const oldVersion = "0.1.58";
+const older = { ...branded, KPlugin: { ...branded.KPlugin, Version: oldVersion } };
+const live = { KTILER_TEST_LOADED: "true" };
+const prompt = `Temporarily disable it and upgrade to ${version}? [Y/n]`;
+const oldConfig = enabled + "WindowGap=11\n";
+await writeFile(path.join(installed, "metadata.json"), JSON.stringify(older));
+await writeFile(path.join(installed, "old-only"), "old package");
+await writeFile(icon, "previous icon");
+await writeFile(launcher, "previous launcher");
+await writeFile(kwinrc, oldConfig);
+await writeBus({ loaded: true });
+const oldBackups = await readdir(backupRoot);
+const assertOldRunning = async () => {
+  assert.equal((await busState()).loaded, true);
+  assert.deepEqual(await metadata(installed), older);
+  assert.equal(await readFile(path.join(installed, "old-only"), "utf8"), "old package");
+  assert.equal(await readFile(icon, "utf8"), "previous icon");
+  assert.equal(await readFile(launcher, "utf8"), "previous launcher");
+  assert.equal(await readFile(trayAutostart, "utf8"), hidden);
+  assert.equal(await readFile(shortcuts, "utf8"), shortcutConfig);
+  const settings = await readFile(kwinrc, "utf8");
+  assert.match(settings, /^ktilerEnabled=true$/m);
+  assert.match(settings, /^WindowGap=11$/m);
+  assert.match(settings, /^DefaultLayout=columns$/m);
+};
+install(live, /interactive terminal/);
+const declined = withTerminal([[prompt, "n"]], live);
+assert.match(declined, /ktiler 0\.1\.58 is currently running\.[\s\S]*Upgrade cancelled/);
+assert.deepEqual(await readdir(backupRoot), oldBackups);
+assert.equal((await busState()).starts, 0);
+assert.equal(await readFile(kwinrc, "utf8"), oldConfig);
+await assertOldRunning();
+
+// Simulate KPackage removing the old copy and failing before the new files land.
+const brokenBin = path.join(temporary, "broken-package");
+await mkdir(brokenBin);
+await writeFile(path.join(brokenBin, "kpackagetool6"), `#!/bin/sh
+set -eu
+if [ "$4" = --upgrade ] && [ "$3" = "$XDG_DATA_HOME/kwin/scripts" ]; then
+    mv -- "$3/ktiler" "$TMPDIR/displaced"
+    echo "Simulated failure after removal" >&2
+    exit 1
+fi
+PATH=$KTILER_TEST_PATH
+exec kpackagetool6 "$@"
+`, { mode: 0o700 });
+const broken = withTerminal([[prompt, "Y"]], {
+  ...live, KTILER_TEST_PATH: env.PATH, PATH: `${brokenBin}:${env.PATH}`,
+}, pipe, /Simulated failure after removal/);
+assert.match(broken, /KPackage failed[\s\S]*Restored the previous ktiler installation/);
+assert.deepEqual((await busState()).transitions, [[oldVersion, false], [oldVersion, true]]);
+await assertOldRunning();
+
+await writeBus({ loaded: true, stayLoaded: true });
+const stuck = withTerminal([[prompt, "y"]], live, pipe, /did not unload/);
+assert.match(stuck, /Restored the previous ktiler installation/);
+assert.deepEqual((await busState()).transitions, [[oldVersion, false], [oldVersion, true]]);
+await assertOldRunning();
+
+const gap11 = "Gap between windows in pixels [11]:";
+await writeBus({ loaded: true, refuseVersion: version, foreign: [[pause, 0, 0, 0], alternate] });
+const rolledBack = withTerminal([[prompt, "y"], ["[U] Unbind", "u"], [gap11, "19"]], live, pipe, /did not load ktiler/);
+assert.match(rolledBack, /Restored the previous ktiler installation and re-enabled it/);
+assert.doesNotMatch(rolledBack, /✓ ktiler is installed/);
+assert.deepEqual((await busState()).transitions, [[oldVersion, false], [version, true], [version, false], [oldVersion, true]]);
+assert.deepEqual(new Set((await busState()).foreign.map(JSON.stringify)), new Set([[pause, 0, 0, 0], alternate].map(JSON.stringify)));
+await assertOldRunning();
+
+await writeBus({ loaded: true });
+const interrupted = withTerminal([[prompt, "yes"], [gap11, "\x03"]], live, pipe, /Restored the previous ktiler installation/);
+assert.doesNotMatch(interrupted, /✓ ktiler is installed/);
+await assertOldRunning();
+
+await writeBus({ loaded: true });
+const upgraded = withTerminal([[prompt, ""], [gap11, "7"], ["Open ktiler Settings", ""]], live);
+assert.match(upgraded, /Backup: .+[\s\S]*Temporarily disabled ktiler[\s\S]*✓ ktiler is installed and enabled/);
+const liveUpgradeBackup = upgraded.match(/^Backup: (.+)$/m)[1];
+assert.deepEqual(await metadata(path.join(liveUpgradeBackup, "ktiler")), older);
+assert.match(await readFile(path.join(liveUpgradeBackup, "kwinrc"), "utf8"), /^ktilerEnabled=true$/m);
+assert.deepEqual((await busState()).transitions, [[oldVersion, false], [version, true]]);
+assert.equal((await busState()).gap, "7");
+assert.equal((await busState()).loaded, true);
+assert.deepEqual(await metadata(installed), branded);
+assert.equal(await readFile(trayAutostart, "utf8"), hidden);
+assert.match(await readFile(kwinrc, "utf8"), /^DefaultLayout=columns$/m);
 
 const freshData = path.join(home, ".local/share");
 const systemPackage = path.join(systemData, "kwin/scripts/ktiler");
@@ -325,8 +421,12 @@ await writeFile(kwinrc, disabled);
 const noninteractive = install();
 assert.match(noninteractive, /Shortcut conflicts need an interactive terminal/);
 assert.equal((await busState()).starts, 0);
-const confirmed = withTerminal([["[U] Unbind", "u"], ["Open ktiler Settings to change shortcuts now?", "y"]]);
+const gapPrompt = "Gap between windows in pixels [0]:";
+const confirmed = withTerminal([["[U] Unbind", "u"], [gapPrompt, "-1"], [gapPrompt, "2.5"],
+  [gapPrompt, "257"], [gapPrompt, "abc"], [gapPrompt, "7"], ["Open ktiler Settings to change shortcuts now?", "y"]]);
 assert.match(confirmed, /Removed the approved bindings[\s\S]*✓ ktiler is installed and enabled/);
+assert.equal((await busState()).gap, "7", "the gap must be saved before enabling ktiler");
+assert.match(await readFile(kwinrc, "utf8"), /^WindowGap=7$/m);
 assert.equal(version, branded.KPlugin.Version);
 const confirmedLines = confirmed.split("\n");
 const bannerStart = confirmedLines.findIndex((line) => line.trimStart() === firstArtRow);
@@ -353,9 +453,10 @@ assert.match(await readFile(liveBackup, "utf8"), /test-app\|default/);
 
 await writeFile(kwinrc, disabled);
 await writeBus({ foreign: [[pause, 0, 0, 0], alternate] });
-const fail = withTerminal([["[U] Unbind", "u"]], { KTILER_TEST_ACTIVATION_FAIL: "1" });
+const fail = withTerminal([["[U] Unbind", "u"], [gapPrompt, "12"]], { KTILER_TEST_ACTIVATION_FAIL: "1" });
 assert.match(fail, /SETUP NOT FINISHED[\s\S]*did not load ktiler/);
 assert.match(await readFile(kwinrc, "utf8"), /ktilerEnabled=false/);
+assert.doesNotMatch(await readFile(kwinrc, "utf8"), /WindowGap=/, "failed activation restores the unset gap");
 assert.deepEqual(new Set((await busState()).foreign.map(JSON.stringify)),
   new Set([[pause, 0, 0, 0], alternate].map(JSON.stringify)), "failed activation restores approved removals");
 await writeBus();
@@ -364,14 +465,28 @@ assert.match(install({ KTILER_TEST_BUS_OFFLINE: "1" }), /activation could not be
 await writeFile(kwinrc, disabled.replace("ktilerEnabled=false", "ktilerEnabled=false\nkrohnkiteEnabled=true"));
 assert.match(install(), /Krohnkite[\s\S]*SETUP NOT FINISHED/);
 assert.equal((await busState()).starts, 0);
-const skipTiler = withTerminal([["[S] Skip this check", "s"], ["Open ktiler Settings to change shortcuts now?", ""]]);
+const skipTiler = withTerminal([["[S] Skip this check", "s"], [gapPrompt, ""], ["Open ktiler Settings to change shortcuts now?", ""]]);
 assert.match(skipTiler, /Both tilers may try to arrange the same windows[\s\S]*✓ ktiler is installed and enabled/);
 assert.match(await readFile(kwinrc, "utf8"), /krohnkiteEnabled=true/);
+assert.equal((await busState()).gap, "0");
 
-await writeFile(kwinrc, disabled + "ShortcutPause=Meta+J\nShortcutLayoutHorizontal=\n");
+await writeFile(kwinrc, disabled + "WindowGap=13\n");
+await writeBus();
+await rm(env.KTILER_TEST_DOWNLOAD_LOG);
+const local = withTerminal([["Gap between windows in pixels [13]:", ""], ["Open ktiler Settings", ""]],
+  {}, ["sh", release.installer, "--local"]);
+assert.match(local, /✓ ktiler is installed and enabled/);
+await assert.rejects(readFile(env.KTILER_TEST_DOWNLOAD_LOG), { code: "ENOENT" });
+assert.equal((await busState()).gap, "13", "Enter preserves a saved gap on reinstallation");
+const repair = withTerminal([["Open ktiler Settings", ""]]);
+assert.doesNotMatch(repair, /Gap between windows/);
+assert.match(await readFile(kwinrc, "utf8"), /^WindowGap=13$/m);
+
+await writeFile(kwinrc, disabled + "ShortcutPause=Meta+J\nShortcutLayoutHorizontal=\nWindowGap=9\n");
 await writeBus({ own: { ...defaults, "ktiler-Pause": 0x1000004a } });
 const custom = install();
 assert.match(custom, /Meta\+J.*Pause \/ resume tiling/);
 assert.match(custom, /Unbound.*Rows layout/);
 assert.doesNotMatch(custom, /Alt\+Shift\+K/);
-console.log("Verified installer banners, guarded upgrades, optional tray installation, automatic activation, prompts through a shell pipe, shortcut unbinding/rollback, and the final shortcut guide.");
+assert.equal((await busState()).gap, "9", "noninteractive setup preserves the saved gap");
+console.log("Verified fresh installs, confirmed live upgrades, cancellation and recovery, local installation, tray, gap prompts, activation, shortcut rollback, and the final guide.");

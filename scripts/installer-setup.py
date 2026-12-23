@@ -9,6 +9,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import textwrap
 import time
 import unicodedata
@@ -87,14 +88,30 @@ def enabled(group, key, default="false"):
 
 
 def loaded(plugin="ktiler"):
-    return call(KWIN, "isScriptLoaded", "s", plugin)
+    result = call(KWIN, "isScriptLoaded", "s", plugin)
+    if not isinstance(result, bool):
+        raise SetupError("Could not verify which KWin scripts are running.")
+    return result
 
 
 def configure(value):
     run("kwriteconfig6", "--file", "kwinrc", "--group", "Plugins",
         "--key", "ktilerEnabled", "--type", "bool", "true" if value else "false")
+    if enabled("Plugins", "ktilerEnabled") != value:
+        raise SetupError("KDE did not save ktiler's enable setting.")
     # Same KWin scripting call used by Apply in KWin Scripts.
     call(KWIN, "start", reply=False)
+
+
+def wait_until_stopped():
+    # The settings worker unloads itself after its controller disappears.
+    deadline = time.monotonic() + 6
+    while loaded() or loaded("ktiler-settings-worker"):
+        if time.monotonic() >= deadline:
+            raise SetupError("KWin did not unload ktiler and its settings worker.")
+        time.sleep(0.1)
+    if enabled("Plugins", "ktilerEnabled"):
+        raise SetupError("ktiler is still enabled in KWin Scripts.")
 
 
 def known_tilers():
@@ -361,21 +378,129 @@ def terminal():
     return None
 
 
-def ask(screen, tty, prompt, choices):
+def read_answer(screen, tty, prompt):
     if tty is None:
-        return "e"
+        return None
+    print()
+    lines = textwrap.wrap(prompt, width=max(screen.width, 16), break_on_hyphens=False)
+    for line in lines[:-1]:
+        screen.line(screen.center(line))
+    print(screen.gutter + screen.center(lines[-1]), end=" ", flush=True)
+    response = tty.readline()
+    return response.strip().lower() if response else None
+
+
+def ask(screen, tty, prompt, choices):
     while True:
-        print()
-        lines = textwrap.wrap(prompt, width=max(screen.width, 16), break_on_hyphens=False)
-        for line in lines[:-1]:
-            screen.line(screen.center(line))
-        print(screen.gutter + screen.center(lines[-1]), end=" ", flush=True)
-        response = tty.readline()
-        if not response:
+        answer = read_answer(screen, tty, prompt)
+        if answer is None:
             return "e"
-        answer = response.strip().lower()
         if answer in choices:
             return answer
+
+
+def confirm_upgrade(installed, version, tty):
+    if tty is None:
+        raise SetupError("An upgrade needs a foreground terminal.")
+    metadata = installed / "metadata.json"
+    original = metadata.read_bytes()
+    try:
+        plugin = json.loads(original)["KPlugin"]
+        current = plugin["Version"]
+        if plugin["Id"] != "ktiler" or not re.fullmatch(r"[0-9]{1,9}(\.[0-9]{1,9}){2}", current):
+            raise ValueError
+    except (KeyError, TypeError, ValueError) as error:
+        raise SetupError("Could not verify the installed ktiler package and version.") from error
+    if tuple(map(int, current.split("."))) > tuple(map(int, version.split("."))):
+        raise SetupError(f"Installed ktiler {current} is newer than {version}.")
+    if not enabled("Plugins", "ktilerEnabled") or not loaded():
+        raise SetupError("Could not confirm that ktiler is enabled and running.")
+
+    screen = Screen(True)
+    screen.section(f"ktiler {current} is currently running.")
+    screen.note("The installer will back up your files and settings, then re-enable ktiler after setup. "
+                "Reloading resets session-only layouts and may rearrange open windows.")
+    action = "reinstall" if current == version else "upgrade to"
+    answer = ask(screen, tty, f"Temporarily disable it and {action} {version}? [Y/n]", {"y", "yes", "n", "no", ""})
+    if answer not in ("y", "yes", ""):
+        screen.note("Upgrade cancelled. Nothing was changed.")
+        sys.exit(2)
+    if installed.is_symlink() or metadata.read_bytes() != original:
+        raise SetupError("The installed package changed during setup. Run the installer again.")
+
+
+def stop_for_upgrade(marker):
+    # Recheck after the prompt and backup, before changing any live settings.
+    if not enabled("Plugins", "ktilerEnabled") or not loaded():
+        raise SetupError("The running state changed during setup. Run the installer again.")
+    marker.touch(exist_ok=False)
+    configure(False)
+    wait_until_stopped()
+    print("Temporarily disabled ktiler.")
+
+
+def restore_upgrade(backup, installed, icon, launcher, replacing):
+    if replacing:
+        # Never replace a package that KWin might still be executing.
+        wait_until_stopped()
+        if installed.is_symlink() or (backup / "ktiler").is_symlink() or not (backup / "ktiler").is_dir():
+            raise SetupError("Cannot safely restore the package directory.")
+        # Prepare a complete copy on the installation filesystem first. A
+        # failed KPackage upgrade may leave a partial package or none at all.
+        with tempfile.TemporaryDirectory(dir=installed.parent) as staging:
+            saved = Path(staging) / "saved"
+            shutil.copytree(backup / "ktiler", saved, symlinks=True)
+            if installed.exists():
+                installed.rename(Path(staging) / "failed")
+            saved.rename(installed)
+        for target in (icon, launcher):
+            saved = backup / target.name
+            try:
+                if saved.exists() or saved.is_symlink():
+                    with tempfile.TemporaryDirectory(dir=target.parent) as staging:
+                        pending = Path(staging) / target.name
+                        shutil.copy2(saved, pending, follow_symlinks=False)
+                        pending.replace(target)
+                else:
+                    target.unlink(missing_ok=True)
+            except OSError:
+                # A missing icon or launcher must not prevent restarting ktiler.
+                print(f"Could not restore {target.name}. See the backup above.", file=sys.stderr)
+    configure(True)
+    deadline = time.monotonic() + 6
+    while not loaded():
+        if time.monotonic() >= deadline:
+            raise SetupError("KWin did not reload the previous ktiler package.")
+        time.sleep(0.1)
+    print("Restored the previous ktiler installation and re-enabled it.")
+
+
+def choose_gap(screen, tty):
+    if tty is None:
+        return None
+
+    def valid(value):
+        return re.fullmatch(r"[0-9]{1,3}", value) and int(value) <= 256
+
+    previous = setting("Script-ktiler", "WindowGap", "")
+    default = int(previous) if valid(previous) else 0
+    screen.section("Window gap")
+    screen.note("Set the space between windows on the same screen (0 to 256 px). Screen edges stay flush.")
+    while True:
+        answer = read_answer(screen, tty, f"Gap between windows in pixels [{default}]:")
+        if answer is None:
+            raise SetupError("Setup was cancelled.")
+        if not answer:
+            return None
+        if valid(answer):
+            value = str(int(answer))
+            return (previous, value) if value != previous else None
+        screen.note("Enter a whole number from 0 to 256, or press Enter to keep the value shown.")
+
+
+def write_gap(value):
+    args = ("--", value) if value else ("--delete",)
+    run("kwriteconfig6", "--file", "kwinrc", "--group", "Script-ktiler", "--key", "WindowGap", *args)
 
 
 def open_settings(screen):
@@ -433,15 +558,18 @@ def finish(screen, tty, desired, *, already_running=False):
         open_settings(screen)
 
 
-def setup(backup, tty):
+def setup(backup, tty, restart_marker=None):
     screen = Screen(tty is not None)
     screen.welcome()
     undo = []
+    gap_change = None
     changed_enablement = False
     disabled = False
     try:
         is_enabled = enabled("Plugins", "ktilerEnabled")
         is_loaded = loaded()
+        if restart_marker and (tty is None or is_enabled or is_loaded):
+            raise SetupError("Lost the terminal or ktiler changed state during the upgrade.")
         if is_enabled and is_loaded:
             desired = bindings()
             rows, _, _ = conflicts(desired)
@@ -493,6 +621,12 @@ def setup(backup, tty):
                 unbind(targets, backup, undo)
                 screen.note("Removed the approved bindings. Checking KDE again.")
 
+        gap_change = choose_gap(screen, tty)
+        if gap_change:
+            previous, chosen = gap_change
+            write_gap(chosen)
+            if setting("Script-ktiler", "WindowGap", "") != chosen:
+                raise SetupError("Could not save the window gap.")
         changed_enablement = True
         disabled = False
         configure(True)
@@ -503,18 +637,27 @@ def setup(backup, tty):
             time.sleep(0.2)
         else:
             raise SetupError("KWin did not load ktiler with all its expected shortcuts.")
+        if restart_marker:
+            restart_marker.unlink()
     except (SetupError, OSError, KeyboardInterrupt) as error:
         if changed_enablement:
             try:
                 configure(False)
-                deadline = time.monotonic() + 3
-                while loaded() and time.monotonic() < deadline:
-                    time.sleep(0.2)
-                disabled = not loaded() and not enabled("Plugins", "ktilerEnabled")
+                wait_until_stopped()
+                disabled = True
             except SetupError:
                 pass
+        if gap_change:
+            previous, chosen = gap_change
+            try:
+                if setting("Script-ktiler", "WindowGap", "") == chosen:
+                    write_gap(previous)
+            except SetupError:
+                screen.note("Could not restore the previous window gap. See the backup above.")
         if undo:
             restore_keys(undo)
+        if restart_marker:
+            raise SetupError(clean(str(error)) or "Upgrade cancelled.") from error
         warn(screen, clean(str(error)) or "Setup was cancelled.", disabled)
         return
     try:
@@ -526,5 +669,16 @@ def setup(backup, tty):
 if __name__ == "__main__":
     if not BINDINGS:
         sys.exit("Run the generated install.sh, not the setup template.")
-    signal.signal(signal.SIGTERM, lambda *_: signal.default_int_handler(signal.SIGINT, None))
-    setup(Path(sys.argv[1]), terminal())
+    for signum in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(signum, signal.default_int_handler)
+    try:
+        if sys.argv[1] == "--confirm-upgrade":
+            confirm_upgrade(Path(sys.argv[2]), sys.argv[3], terminal())
+        elif sys.argv[1] == "--stop-for-upgrade":
+            stop_for_upgrade(Path(sys.argv[2]))
+        elif sys.argv[1] == "--restore-upgrade":
+            restore_upgrade(*map(Path, sys.argv[2:6]), sys.argv[6] == "true")
+        else:
+            setup(Path(sys.argv[1]), terminal(), Path(sys.argv[2]) if len(sys.argv) > 2 else None)
+    except (SetupError, OSError, KeyboardInterrupt) as error:
+        sys.exit(f"ktiler: {clean(str(error)) or 'Setup was cancelled.'}")
