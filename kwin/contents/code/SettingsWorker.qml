@@ -114,7 +114,7 @@ QtObject {
     }
 
     function reload(force) {
-        const next = JSON.stringify([readKeys(), config.value("DefaultLayout", "binary"),
+        const next = JSON.stringify([readKeys(), config.value("DefaultLayout", "binary"), config.value("WindowGap", 0),
             config.value("SpreadResize", true), config.value("DebugLogging", false)])
         if (!force && (!initialized || observed === next)) return
         if (busy) {

@@ -163,7 +163,26 @@
           <property name="openExternalLinks"><bool>true</bool></property>
          </widget></item>
         </layout></item>
-        <item row="1" column="1"><layout class="QHBoxLayout" name="spreadRow">
+        <item row="1" column="0"><widget class="QLabel" name="gapLabel">
+         <property name="text"><string>Window &amp;gap:</string></property>
+         <property name="buddy"><cstring>kcfg_WindowGap</cstring></property>
+        </widget></item>
+        <item row="1" column="1"><layout class="QHBoxLayout" name="gapRow">
+         <property name="spacing"><number>10</number></property>
+         <item><widget class="QSpinBox" name="kcfg_WindowGap">
+          <property name="accessibleName"><string>Window gap</string></property>
+          <property name="toolTip"><string>Space between tiled windows on the same screen. Screen edges stay flush.</string></property>
+          <property name="suffix"><string> px</string></property>
+          <property name="maximum"><number>256</number></property>
+         </widget></item>
+         <item><widget class="QLabel" name="gapHelp">
+          <property name="text"><string>&lt;a href="https://ktiler.org/help#window-gap"&gt;?&lt;/a&gt;</string></property>
+          <property name="toolTip"><string>Window gap help on ktiler.org</string></property>
+          <property name="accessibleName"><string>Learn more about window gaps</string></property>
+          <property name="openExternalLinks"><bool>true</bool></property>
+         </widget></item>
+        </layout></item>
+        <item row="2" column="1"><layout class="QHBoxLayout" name="spreadRow">
          <property name="spacing"><number>10</number></property>
          <item><widget class="QCheckBox" name="kcfg_SpreadResize">
           <property name="text"><string>Spread resize</string></property>
@@ -176,7 +195,7 @@
           <property name="openExternalLinks"><bool>true</bool></property>
          </widget></item>
         </layout></item>
-        <item row="2" column="1"><layout class="QHBoxLayout" name="debugRow">
+        <item row="3" column="1"><layout class="QHBoxLayout" name="debugRow">
          <property name="spacing"><number>10</number></property>
          <item><widget class="QCheckBox" name="kcfg_DebugLogging">
           <property name="text"><string>Debug logging</string></property>

@@ -45,6 +45,24 @@ the running desktop.
 The website installer checks the Plasma version and session before downloading
 the release archive. KDE's graphical installer does not enforce this minimum.
 
+### Reinstall from a checkout with the interactive installer
+
+To try the installer before a release is published, save your work and close
+any open ktiler Settings dialog. From the repository root in your Plasma
+Wayland session, run:
+
+```sh
+npm ci
+npm run build:kwin
+sh dist/install.sh --local
+```
+
+`--local` uses the matching archive under `dist/releases/` and verifies the same
+checksum as the download. Leave ktiler running to test the upgrade prompt.
+Confirm the upgrade, follow the checks, and enter a gap in pixels or press
+**Enter** to keep the displayed value. An identical running installation skips
+activation and the gap prompt.
+
 ## Isolated branding/configuration test
 
 ```sh
@@ -123,7 +141,8 @@ To configure it, search KDE's Application Launcher for **ktiler Settings**.
 This opens the same Shortcuts and General tabs as the KWin Scripts Configure
 button. The launcher can open the settings even when ktiler is disabled.
 
-The installer handles both installation and upgrades. It backs up the previous
+The `npm run install:kwin` development installer handles both installation and
+upgrades. It backs up the previous
 package, icon, settings launcher, `kwinrc`, and `kglobalshortcutsrc` under
 `$XDG_STATE_HOME/ktiler/backups/` (normally `~/.local/state/ktiler/backups/`).
 It does not modify configuration, shortcut registrations, or plugin enablement.
@@ -166,20 +185,37 @@ For user-facing changes, bump the patch version in `package.json`,
   tiling. To restore the original geometry and pause, open **Alt+F3 →
   Extensions → ktiler**.
 
-### Application Launcher and icon
+### Terminal installation and upgrades
 
 The script ID remains `ktiler`; no migration is needed for a branding upgrade.
 
-The website’s [installation section](https://ktiler.org/#install) offers both a
-per-user terminal installer and a no-terminal **Install from File** download.
-The terminal installer checks the published archive against its pinned SHA-256,
-backs up existing files, and checks that ktiler is disabled and unloaded before
-replacing a different installed package. It then checks for known auto-tilers
-and shortcut conflicts before enabling ktiler. Automatic setup uses Python 3 and
-`busctl`; without them, enable ktiler manually. The installer never disables
-other tilers and removes conflicting shortcuts only with explicit approval.
+Use the same [terminal command](https://ktiler.org/#install) to install or
+update a per-user copy:
+
+```sh
+curl -fsSL https://ktiler.org/install.sh | sh
+```
+
+The installer checks the archive against its pinned SHA-256. If a different
+package is running, it asks before temporarily disabling ktiler. Press **N**
+to leave it running unchanged. Press **Enter** to back up the installation and
+settings, unload ktiler, and install the update. Reloading resets session-only
+layouts and may rearrange open windows.
+
+The installer checks for known auto-tilers and shortcut conflicts, offers the
+window gap setting, then re-enables ktiler and verifies its shortcuts. It leaves
+other tilers alone and removes conflicting shortcuts only with explicit approval.
+If an approved upgrade fails or you cancel during setup, it tries to restore the
+previous package, settings and shortcuts and start it again. If recovery fails,
+check **KWin Scripts** and the backup path printed by the installer.
+
+Upgrading a running copy requires an interactive terminal, Python 3, `busctl`
+and the KDE configuration tools. If the installer cannot verify ktiler's state,
+restore or pause it, untick it in **KWin Scripts**, click **Apply** and retry.
 **Install from File** and the development installer still require manual
 activation.
+
+### Application Launcher and icon
 
 Only the website’s terminal installer adds the optional **ktiler Tray** companion. It
 requires Python 3 with PyGObject and the Gio typelib; if those are missing, the
@@ -225,10 +261,9 @@ source checkout or relative image-path resolution. A light header keeps its dark
 lettering readable on both light and dark themes. The dialog uses native Qt/KDE
 controls. KDE controls the stock About dialog's layout.
 
-Option help links point to `https://ktiler.org/help#shortcuts`, `#layouts`, and
-`#spread-resize` as subtle `?` links; concise tooltips also work offline. Configure
-links to the project website and a single GitHub (PRs & Issues) entry. The option
-links resolve to sections of the website's Help page once deployed.
+The `?` links open the relevant section of the Help page: `#shortcuts`,
+`#layouts`, `#window-gap`, or `#spread-resize`. Tooltips also work offline.
+Configure links to the project website and a single GitHub (PRs & Issues) entry.
 
 ### KDE Store distribution
 
@@ -271,6 +306,11 @@ The script's configuration button provides persistent defaults for:
 
 - **Spread resize**, on by default.
 - Initial mode: `binary`, `columns`, or `horizontal`.
+- **Window gap**, 0–256 logical pixels, default **0**. The value is the total
+  space between adjacent frames on the same display. All layouts stay flush
+  with the usable screen edges, including where monitors meet. A single tile
+  fills its work area. The interactive terminal installer offers the same
+  setting before activation. Noninteractive installs keep the saved value.
 - **Debug logging**, off by default. When off, diagnostics never include window
   titles or other user content. When on, diagnostics additionally log window
   titles with their size limits. Rejected-move feedback never includes titles
@@ -283,8 +323,9 @@ triggering it. Clear a field to leave the action unbound. **Reset** discards
 unsaved edits; **Defaults** restores factory settings.
 
 Click **Apply** or **OK**. Saved changes normally take effect without restarting
-ktiler, moving windows, or losing custom split sizes. The initial layout setting
-only applies to new displays or desktop contexts, not existing layouts. If
+ktiler. Changing the gap resizes the current tiles while keeping their preferred
+proportions. If paused or resizing, ktiler applies it on resume or when the drag
+ends. The initial layout setting applies only to new displays or desktop contexts. If
 automatic updates are unavailable, use **ktiler → Reload settings** in the window
 menu. Use distinct key combinations and avoid keys assigned to other global
 shortcuts.
@@ -341,7 +382,7 @@ to remove the Application Launcher entry.
 - Window movement is via the configured shortcuts. Free dragging is snapped back;
   drag-to-reorder is not implemented.
 - Window frames include decorations; available areas exclude panels. Adjacent
-  edges are rounded together so ordinary integer-coordinate layouts have no holes.
+  edges are rounded together to keep the chosen gap exact, even for odd values.
 - Actual application minimum/maximum sizes constrain tiling and interactive
   resizing. ktiler tries the preferred proportions first, then redistributes
   space within the same layout before moving or resizing any windows. For
@@ -353,7 +394,7 @@ to remove the Application Launcher entry.
   layout change. If no layout fits, that output's windows are left unmanaged
   until something changes, rather than endlessly fighting applications. It does
   **not** yet implement a stacked/tabbed fallback for impossible layouts.
-  Strict gap-free coverage cannot be promised for apps that refuse requested
+  Exact spacing cannot be promised for apps that refuse requested
   sizes or enforce incompatible aspect/increment constraints.
 - Moves and swaps that no destination layout can satisfy are rejected up front,
   so window management state never silently diverges from the visible desktop.

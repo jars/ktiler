@@ -40,6 +40,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   const [primary, file] = install.split('<div class="install-file">');
   assert.match(primary, /Install from a terminal[\s\S]*Recommended/);
   assert.match(primary, /backs up existing settings[\s\S]*app launcher[\s\S]*shortcut conflicts before enabling ktiler/);
+  assert.match(primary, /same command to update[\s\S]*asks before temporarily disabling/);
   assert.match(primary, /adds a <strong>system tray toggle<\/strong>[\s\S]*click to switch/);
   assert.match(primary, /rearrange your open windows[\s\S]*without <code>sudo<\/code>/);
   assert.match(primary, /<code>curl -fsSL https:\/\/ktiler\.org\/install\.sh <span[^>]*>\| sh<\/span><\/code>[\s\S]*href="\/install\.sh"/);
@@ -62,7 +63,8 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   assert.deepEqual([...monitorShortcuts.matchAll(/<span class="keycap-face">([^<]+)<\/span>/g)].map((match) => match[1]),
     ["Alt", "Shift", "W", "A", "S", "D"]);
   assert.match(home, /Install <strong>ktiler<\/strong>/);
-  assert.match(home, /<nav aria-label="Main">\s*<a href="\/" aria-current="page">Home<\/a>\s*<a href="#install">Install<\/a>/);
+  assert.match(home, /<h2 id="install-title">Install or Upgrade <strong>ktiler<\/strong><\/h2>/);
+  assert.match(home, /<nav aria-label="Main">\s*<a href="\/" aria-current="page">Home<\/a>\s*<a href="#install">Install\/Upgrade<\/a>/);
   assert.match(home, /class="tiling-tip showcase-keypress" hidden/);
   assert.match(home, /href="\/window-apps\.css"/);
   assert.doesNotMatch(home, /showcase-controls|Play demo|Pause animation/);
@@ -107,7 +109,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
     assert.match(footer, /© 2026 <a href="https:\/\/jordanarseno\.com">Jordan Arsenault<\/a>/);
     assert.match(footer, /href="\/LICENSE\.md">MIT License<\/a>/);
   }
-  for (const id of ["compatibility", "setup", "shortcuts", "layouts", "spread-resize"]) {
+  for (const id of ["compatibility", "setup", "shortcuts", "layouts", "window-gap", "spread-resize"]) {
     assert.ok(help.includes(`id="${id}"`), `Missing help section: ${id}`);
   }
   assert.match(help, /To enable manually:[\s\S]*tick <strong>ktiler<\/strong>[\s\S]*close and reopen System Settings/);

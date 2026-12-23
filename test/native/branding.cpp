@@ -20,6 +20,7 @@
 #include <QLineEdit>
 #include <QRegularExpression>
 #include <QSignalSpy>
+#include <QSpinBox>
 #include <QTabWidget>
 #include <QTest>
 #include <QTextDocument>
@@ -93,6 +94,9 @@ static void testKWinLoading(const QString &package, const QString &directory)
     auto *shortcut = child<QLineEdit>(form, "kcfg_ShortcutLayoutColumns");
     auto *focusUp = child<QLineEdit>(form, "kcfg_ShortcutFocusUp");
     auto *canonical = child<QComboBox>(form, "kcfg_DefaultLayout");
+    auto *gap = child<QSpinBox>(form, "kcfg_WindowGap");
+    check(gap->value() == 0 && gap->minimum() == 0 && gap->maximum() == 256 && gap->suffix() == " px",
+        "Wrong window gap default, range or unit");
     check(shortcut->text() == "Meta+X" && canonical->currentText() == "columns" && !manager.hasChanged(),
         "Existing settings did not load through KWin's loading sequence");
     const auto *tabs = child<QTabWidget>(form, "settingsTabs");
@@ -129,6 +133,7 @@ static void testSettings(const QString &package, const QString &directory, const
     KConfigGroup group(config, "Script-ktiler");
     group.writeEntry("ShortcutLayoutColumns", "Meta+X");
     group.writeEntry("DefaultLayout", mode);
+    group.writeEntry("WindowGap", 7);
     group.writeEntry("SpreadResize", false);
     group.writeEntry("RegisterShortcuts", false);
     group.writeEntry("UnrelatedFutureSetting", "keep");
@@ -144,11 +149,13 @@ static void testSettings(const QString &package, const QString &directory, const
     const QString defaultColumns = "Alt+@";
     auto *canonical = child<QComboBox>(form.get(), "kcfg_DefaultLayout");
     auto *choice = child<QComboBox>(form.get(), "layoutChoice");
+    auto *gap = child<QSpinBox>(form.get(), "kcfg_WindowGap");
     auto *spread = child<QCheckBox>(form.get(), "kcfg_SpreadResize");
     check(!choice->isEditable(), "Layout dropdown must not accept free text");
     check(shortcut->text() == "Meta+X", "Existing shortcut did not load");
     check(canonical->currentText() == mode, "Existing lowercase layout did not load");
     check(choice->currentIndex() == canonical->currentIndex(), "Friendly label did not synchronize on load");
+    check(gap->value() == 7, "Saved window gap did not load");
     check(!spread->isChecked() && !manager.hasChanged(), "Opening settings marked them dirty");
     QSignalSpy modified(&manager, &KConfigDialogManager::widgetModified);
 
@@ -178,17 +185,24 @@ static void testSettings(const QString &package, const QString &directory, const
     manager.updateSettings();
     config->reparseConfiguration();
     check(group.readEntry("SpreadResize", true), "Checkbox did not save");
+    gap->setValue(12);
+    check(manager.hasChanged(), "Window gap change did not enable Apply");
+    manager.updateSettings();
+    config->reparseConfiguration();
+    check(group.readEntry("WindowGap", 0) == 12, "Window gap did not save");
 
     choice->setCurrentIndex(0);
+    gap->setValue(3);
     shortcut->setText("Meta+X");
     manager.updateWidgets(); // Reset/cancel path: restore last applied values.
+    check(gap->value() == 12, "Reset did not restore the saved window gap");
     check(choice->currentIndex() == 2 && shortcut->text().isEmpty() && !manager.hasChanged(), "Reset failed");
     manager.updateWidgetsDefault();
     check(choice->currentIndex() == 0 && canonical->currentText() == "binary", "Defaults did not synchronize labels");
     check(child<QLineEdit>(form.get(), "kcfg_ShortcutLayoutBinary")->text() == "Alt+!"
             && shortcut->text() == defaultColumns
             && child<QLineEdit>(form.get(), "kcfg_ShortcutLayoutHorizontal")->text() == "Alt+#"
-            && spread->isChecked() && manager.isDefault(),
+            && spread->isChecked() && gap->value() == 0 && manager.isDefault(),
         "Wrong factory defaults");
     check(manager.hasChanged(), "Defaults did not enable Apply");
     config->reparseConfiguration();
@@ -199,6 +213,7 @@ static void testSettings(const QString &package, const QString &directory, const
     manager.updateSettings();
     config->reparseConfiguration();
     check(group.readEntry("DefaultLayout", QString("binary")) == "binary", "Applying Defaults failed");
+    check(group.readEntry("WindowGap", 0) == 0, "Applying the default window gap failed");
     check(group.readEntry("ShortcutLayoutColumns", defaultColumns) == defaultColumns, "Applying default shortcut failed");
     check(!group.readEntry("RegisterShortcuts", true), "Hidden existing setting was overwritten");
     check(group.readEntry("UnrelatedFutureSetting", QString()) == "keep", "Unrelated setting was overwritten");

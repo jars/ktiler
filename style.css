@@ -17,7 +17,7 @@
 :where(.simulator) button:disabled { opacity: .45; cursor: default; }
 :where(.simulator) button:focus-visible { outline-offset: 2px; }
 .workspace-pane { min-width: 0; }
-.workspace-heading h1 { font-size: 26px; }
+.workspace-heading h1 { max-inline-size: none; font-size: 26px; }
 .workspace-heading p { max-width: none; }
 .shortcuts-below { display: none; }
 .shortcuts h2 { font-size: 1rem; }

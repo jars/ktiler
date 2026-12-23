@@ -71,6 +71,52 @@ test("binary uses alternating 50/50 splits", () => {
   ]);
 });
 
+test("every internal edge gets exactly one gap and the outer edges stay flush", () => {
+  for (const mode of ["binary", "columns", "horizontal"]) {
+    for (const gap of [0, 1, 7, 16]) {
+      for (const count of [1, 2, 3, 5, 9]) {
+        const windows = Array.from({ length: count }, (_, i) => i + 1);
+        const [display] = fixture([{ mode, windows, gap, x: -1281, y: 29, width: 1281, height: 771 }]).displays;
+        const tiles = getTiles(display);
+        const frames = tiles.map((tile) => tilePixels(display, tile));
+        for (const [axis, size] of [["x", "width"], ["y", "height"]]) {
+          for (const tile of tiles) {
+            const frame = frames[tile.index];
+            const end = frame[axis] + frame[size];
+            if (tile[axis] === 0) assert.equal(frame[axis], display[axis]);
+            if (Math.abs(tile[axis] + tile[size] - 1) < 1e-9) assert.equal(end, display[axis] + display[size]);
+            for (const next of tiles) {
+              if (Math.abs(tile[axis] + tile[size] - next[axis]) < 1e-9) {
+                assert.equal(frames[next.index][axis] - end, gap);
+              }
+            }
+          }
+          if (mode !== "binary") {
+            const sizes = frames.map((frame) => frame[size]);
+            assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, "equal tiles should stay equal");
+          }
+        }
+      }
+    }
+  }
+});
+
+test("fitting accounts for the gap in both minimum and maximum frame sizes", () => {
+  const [display] = fixture([{ mode: "columns", width: 1001, windows: [1, 2, 3], gap: 7 }]).displays;
+  const limits = new Map([420, 205, 362].map((width, i) =>
+    [i + 1, { minWidth: width, maxWidth: width, minHeight: 800, maxHeight: 800 }]));
+  const fitted = fitDisplay(display, limits);
+  assert.ok(fitted && layoutFits(fitted, limits));
+  assert.deepEqual(getTiles(fitted).map((tile) => tilePixels(fitted, tile)), [
+    { x: 0, y: 0, width: 420, height: 800 },
+    { x: 427, y: 0, width: 205, height: 800 },
+    { x: 639, y: 0, width: 362, height: 800 },
+  ]);
+  assert.equal(fitDisplay({ ...display, gap: 8 }, limits), null);
+  assert.equal(fitDisplay({ ...display, gap: 6 }, limits), null);
+  assert.equal(fitDisplay({ ...display, width: 400, gap: 256 }, new Map()), null);
+});
+
 test("uneven rows honor exact limits and share rounded edges at odd sizes", () => {
   const [display] = fixture([{ mode: "horizontal", x: -999, y: -801, height: 801, windows: [1, 2, 3] }]).displays;
   const limits = new Map([[2, { minWidth: 1, maxWidth: Infinity, minHeight: 400, maxHeight: 400 }]]);

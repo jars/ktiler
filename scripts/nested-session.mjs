@@ -623,6 +623,24 @@ testTimer.start();
   const savedState = report.state;
   const invokeReload = () => dbus("org.kde.kglobalaccel", "/component/kwin", "invokeShortcut", "ktiler-internal-reload");
 
+  await saveSetting("WindowGap", "7");
+  if (manualSettings) await invokeReload();
+  await waitFor(async () => {
+    const snapshot = await request();
+    const columns = snapshot.state.displays.find(display => display.id === target.id);
+    const frames = columns.windows.map(id => frame(snapshot, id).geometry);
+    return columns.gap === 7 && frames.length >= 2 && frames[0].x === columns.x
+      && frames.at(-1).x + frames.at(-1).width === columns.x + columns.width
+      && frames.every(({ x, y, height }, i) => y === columns.y && height === columns.height
+        && (!i || x === frames[i - 1].x + frames[i - 1].width + 7));
+  }, "Saving the window gap did not space the columns exactly 7px apart");
+  await saveSetting("WindowGap", "0");
+  if (manualSettings) await invokeReload();
+  const resetGap = await settled(snapshot => snapshot.state.displays.every(display => display.gap === 0));
+  assert.deepEqual(resetGap.state, savedState);
+  assert.deepEqual(resetGap.windows.map(({ id, geometry }) => ({ id, geometry })), savedGeometry);
+  console.log("PASS: a live 7px window gap leaves screen edges flush, and resetting it restores the custom split");
+
   await saveSetting("ShortcutLayoutHorizontal", "", "ok");
   if (manualSettings) {
     await waitFor(() => kwinLog.includes("Automatic settings detection unavailable"), "Missing watcher did not report its fallback");
@@ -691,6 +709,11 @@ testTimer.start();
   const setupBackup = path.join(directory, "setup-backup");
   await writeFile(setupScript, setup);
   await mkdir(setupBackup);
+  const installedMetadata = path.join(process.env.XDG_DATA_HOME, "kwin/scripts/ktiler/metadata.json");
+  const installedPlugin = JSON.parse(await readFile(installedMetadata, "utf8"));
+  const releaseVersion = installedPlugin.KPlugin.Version;
+  installedPlugin.KPlugin.Version = "0.1.58";
+  await writeFile(installedMetadata, JSON.stringify(installedPlugin));
   const accel = ["org.kde.kglobalaccel", "/kglobalaccel", "org.kde.KGlobalAccel"];
   const closeAction = ["kwin|default", "Window Close", "KWin", "Close Window"];
   const closeShortcut = 0x09000033; // Alt+F4
@@ -703,13 +726,16 @@ testTimer.start();
     4, pauseChord, 0, 0, 0, 4, closeShortcut, 0, 0, 0, 4, ...alternateSequence);
   const getCloseKeys = () => JSON.parse(bus("shortcutKeys", "as", 4, ...closeAction)).data[0].map(([keys]) => keys);
   assert.ok(getCloseKeys().some(([key]) => key === pauseChord), "Could not seed a real shortcut conflict");
-  const answers = JSON.stringify([["[U] Unbind", "u"], ["Open ktiler Settings to change shortcuts now?", ""]]);
+  const answers = JSON.stringify([["[U] Unbind", "u"], ["Gap between windows in pixels [0]:", "9"],
+    ["Open ktiler Settings to change shortcuts now?", ""]]);
   const { stdout: setupOutput } = await exec("python3", [
     fileURLToPath(new URL("../test/native/installer-pty.py", import.meta.url)), answers,
     "python3", "-u", setupScript, setupBackup,
   ], { timeout: 30000 });
   assert.match(setupOutput, /✓ ktiler is installed and enabled/);
   assert.match(setupOutput, /Alt\+Shift\+K[^\r\n]*KWin: Close Window/);
+  await waitFor(async () => (await request()).state.displays.every(display => display.gap === 9),
+    "KWin did not load the window gap chosen during setup");
   assert.deepEqual(new Set(getCloseKeys().map((sequence) => JSON.stringify(sequence))),
     new Set([[closeShortcut, 0, 0, 0], alternateSequence].map((sequence) => JSON.stringify(sequence))));
   assert.equal(await actionFor(pauseChord), "ktiler-Pause");
@@ -720,9 +746,39 @@ testTimer.start();
   assert.equal((await request()).diagnostics.enabled, true);
   console.log("PASS: installer unbinds one real KWin shortcut, preserves the action's alternate sequence, and enables ktiler");
 
+  const scriptStatus = () => dbus("org.kde.KWin", "/Scripting", "isScriptLoaded", "ktiler");
+  const transport = path.join(directory, "web-transport");
+  await mkdir(transport);
+  await writeFile(path.join(transport, "curl"), `#!/bin/sh
+while [ "$1" != -o ]; do shift; done
+cp -- "$KTILER_TEST_DOWNLOAD" "$2"
+`, { mode: 0o700 });
+  // Only KWin runs in the isolated display; there is no Plasma shell.
+  await writeFile(path.join(transport, "plasmashell"), "#!/bin/sh\nprintf 'plasmashell 6.6.6\\n'\n", { mode: 0o700 });
+  const webInstall = steps => exec("python3", [
+    fileURLToPath(new URL("../test/native/installer-pty.py", import.meta.url)),
+    JSON.stringify(steps), "sh", "-c", 'cat "$1" | sh', "installer-pipe", release.installer,
+  ], { timeout: 30000, env: {
+    ...process.env, PATH: `${transport}:${process.env.PATH}`, KTILER_TEST_DOWNLOAD: release.brandedArchive,
+    XDG_CURRENT_DESKTOP: "KDE", XDG_SESSION_TYPE: "wayland", QT_QPA_PLATFORM: "offscreen", COLUMNS: "80",
+  } });
+  const upgradePrompt = `Temporarily disable it and upgrade to ${releaseVersion}? [Y/n]`;
+  const gapPrompt = "Gap between windows in pixels [9]:";
+  await assert.rejects(webInstall([[upgradePrompt, "y"], [gapPrompt, "\x03"]]),
+    error => /Restored the previous ktiler installation and re-enabled it/.test(error.stdout));
+  await waitFor(async () => await actionFor(pauseChord) === "ktiler-Pause", "Rollback did not restore the shortcut");
+  assert.equal((await request()).diagnostics.enabled, true, "Rollback should reload the old controller with the test bridge");
+  const { stdout: upgraded } = await webInstall([[upgradePrompt, ""], [gapPrompt, "7"], ["Open ktiler Settings", ""]]);
+  assert.match(upgraded, /Temporarily disabled ktiler[\s\S]*✓ ktiler is installed and enabled/);
+  assert.equal(await scriptStatus(), "true");
+  assert.equal(JSON.parse(await readFile(installedMetadata, "utf8")).KPlugin.Version, releaseVersion);
+  assert.equal(run("kreadconfig6", ["--file", "kwinrc", "--group", "Script-ktiler", "--key", "WindowGap"]), "7");
+  assert.equal(await actionFor(pauseChord), "ktiler-Pause");
+  await trayStatus("Tiling is on");
+  console.log("PASS: the piped installer rolls back an interrupted upgrade and upgrades a running KWin script after approval");
+
   // Reproduce installing again after removal while the old enable flag is
   // still set. Use the actual shell wizard, package manager, and live KDE bus.
-  const scriptStatus = () => dbus("org.kde.KWin", "/Scripting", "isScriptLoaded", "ktiler");
   await exec("kwriteconfig6", ["--file", "kwinrc", "--group", "Plugins", "--key", "ktilerEnabled", "false"]);
   await dbus("org.kde.KWin", "/Scripting", "start");
   await waitFor(async () => await scriptStatus() === "false", "Could not unload ktiler before testing removal");
@@ -734,24 +790,11 @@ testTimer.start();
   bus("setForeignShortcutKeys", "asa(ai)", 4, ...closeAction, 2,
     4, pauseChord, 0, 0, 0, 4, closeShortcut, 0, 0, 0);
   assert.ok(getCloseKeys().some(([key]) => key === pauseChord));
-  const transport = path.join(directory, "web-transport");
-  await mkdir(transport);
-  await writeFile(path.join(transport, "curl"), `#!/bin/sh
-while [ "$1" != -o ]; do shift; done
-cp -- "$KTILER_TEST_DOWNLOAD" "$2"
-`, { mode: 0o700 });
-  // Only KWin runs in the isolated display; there is no Plasma shell.
-  await writeFile(path.join(transport, "plasmashell"), "#!/bin/sh\nprintf 'plasmashell 6.6.6\\n'\n", { mode: 0o700 });
-  const { stdout: reinstall } = await exec("python3", [
-    fileURLToPath(new URL("../test/native/installer-pty.py", import.meta.url)),
-    JSON.stringify([["[U] Unbind", "e"]]), "sh", "-c", 'cat "$1" | sh', "installer-pipe", release.installer,
-  ], { timeout: 30000, env: {
-    ...process.env, PATH: `${transport}:${process.env.PATH}`, KTILER_TEST_DOWNLOAD: release.brandedArchive,
-    XDG_CURRENT_DESKTOP: "KDE", XDG_SESSION_TYPE: "wayland", QT_QPA_PLATFORM: "offscreen", COLUMNS: "80",
-  } });
+  const previousTrayCount = trayItems.length;
+  const { stdout: reinstall } = await webInstall([["[U] Unbind", "e"]]);
   assert.match(reinstall, /Cleared the enable setting[\s\S]*KWin: Close Window[\s\S]*SETUP NOT FINISHED/);
   assert.match(reinstall, /Installed the ktiler system tray toggle/);
-  await waitFor(() => trayItems.length >= 2, "The installer did not launch the installed tray companion");
+  await waitFor(() => trayItems.length > previousTrayCount, "The installer did not launch the installed tray companion");
   await trayStatus("KWin script is disabled");
   assert.equal(await scriptStatus(), "false", "ktiler loaded despite exiting the wizard");
   assert.equal(await actionFor(pauseChord), "Window Close", "exit should not change the existing binding");

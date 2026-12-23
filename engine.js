@@ -75,10 +75,17 @@ function syncLayout(display, removedIndex) {
   display.layout = buildLayout(display.windows.length, display.mode, display.layout);
 }
 
+// Each slot includes a trailing gap on both axes. Extending the work area by
+// one gap cancels the last one at each screen edge. Logical slots still touch
+// for navigation, and equal splits give equally sized frames (within a pixel).
+export function slotSpace({ width, height, gap = 0 }) {
+  return { width: width + gap, height: height + gap, gap };
+}
+
 // Virtual minimum tile size; scale it down when too many windows make it impossible.
-function minimumSize(node) {
-  if (!node) return { width: 96, height: 64 };
-  const sizes = node.children.map(minimumSize);
+function minimumSize(node, gap) {
+  if (!node) return { width: 96 + gap, height: 64 + gap };
+  const sizes = node.children.map((child) => minimumSize(child, gap));
   return {
     width: node.axis === "x"
       ? Math.max(...sizes.map((size, index) => size.width / node.weights[index]))
@@ -94,9 +101,10 @@ function layoutGeometry(display) {
   const boundaries = [];
   if (!display.windows.length) return { tiles, boundaries };
   const root = buildLayout(display.windows.length, display.mode, display.layout);
-  const minimum = minimumSize(root);
-  const scaleX = Math.min(1, display.width / minimum.width) / display.width;
-  const scaleY = Math.min(1, display.height / minimum.height) / display.height;
+  const space = slotSpace(display);
+  const minimum = minimumSize(root, space.gap);
+  const scaleX = Math.min(1, space.width / minimum.width) / space.width;
+  const scaleY = Math.min(1, space.height / minimum.height) / space.height;
 
   function visit(node, x, y, width, height, path) {
     if (!node) {
@@ -119,8 +127,8 @@ function layoutGeometry(display) {
     });
     // Ancestor dividers are last, so they win hit testing at T-junctions.
     for (let index = 0; index < node.children.length - 1; index++) {
-      const first = minimumSize(node.children[index]);
-      const second = minimumSize(node.children[index + 1]);
+      const first = minimumSize(node.children[index], space.gap);
+      const second = minimumSize(node.children[index + 1], space.gap);
       const min = edges[index] + (horizontal ? first.width * scaleX : first.height * scaleY);
       const max = edges[index + 2] - (horizontal ? second.width * scaleX : second.height * scaleY);
       boundaries.push({
@@ -144,14 +152,15 @@ export function getTiles(display) {
   return layoutGeometry(display).tiles;
 }
 
-// Round shared edges, not the widths/heights of individual tiles.
+// Round each shared edge before removing the gap, including for odd gaps.
 export function tilePixels(display, tile) {
-  const x = Math.round(display.x + tile.x * display.width);
-  const y = Math.round(display.y + tile.y * display.height);
+  const { width, height, gap } = slotSpace(display);
+  const x = Math.round(display.x + tile.x * width);
+  const y = Math.round(display.y + tile.y * height);
   return {
     x, y,
-    width: Math.round(display.x + (tile.x + tile.width) * display.width) - x,
-    height: Math.round(display.y + (tile.y + tile.height) * display.height) - y,
+    width: Math.round(display.x + (tile.x + tile.width) * width) - x - gap,
+    height: Math.round(display.y + (tile.y + tile.height) * height) - y - gap,
   };
 }
 
@@ -215,11 +224,12 @@ function distribute(size, weights, ranges) {
 export function fitDisplay(display, limits) {
   if (layoutFits(display, limits)) return display;
   const root = buildLayout(display.windows.length, display.mode, display.layout);
+  const gap = display.gap ?? 0;
   let index = 0;
   function measure(node) {
     if (!node) {
       const bounds = limits.get(display.windows[index++]) ?? defaultLimits;
-      return { ranges: sizeKeys.map((key) => [bounds[`min${key}`], bounds[`max${key}`]]) };
+      return { ranges: sizeKeys.map((key) => [bounds[`min${key}`] + gap, bounds[`max${key}`] + gap]) };
     }
     const axis = node.axis === "x" ? 0 : 1;
     const children = node.children.map(measure);
@@ -240,7 +250,7 @@ export function fitDisplay(display, limits) {
   }
   const measured = measure(root);
   const area = tilePixels(display, { x: 0, y: 0, width: 1, height: 1 });
-  const extent = [area.width, area.height];
+  const extent = [area.width + gap, area.height + gap];
   if (!measured || measured.ranges.some(([min, max], i) => extent[i] < min || extent[i] > max)) return null;
 
   function arrange(node, { axis, children }, space) {
@@ -287,8 +297,10 @@ function spreadContext(display, boundary, anchorWindowId = display.activeWindowI
   const before = anchor === boundary.index;
   const peers = weights.map((_, index) => index)
     .filter((index) => before ? index > anchor : index < anchor);
+  const space = slotSpace(display);
+  const leaf = minimumSize(null, space.gap);
   const minimum = Math.min(
-    display.mode === "columns" ? 96 / display.width : 64 / display.height,
+    display.mode === "columns" ? leaf.width / space.width : leaf.height / space.height,
     ...weights,
   );
   const capacity = peers.reduce((sum, index) => sum + Math.max(0, weights[index] - minimum), 0);
@@ -630,6 +642,7 @@ export function isValidState(state) {
       || !MODES.includes(display.mode) || !Array.isArray(display.windows)
       || !["x", "y", "width", "height"].every((key) => Number.isSafeInteger(display[key]))
       || display.width < 320 || display.height < 240
+      || (display.gap !== undefined && (!Number.isSafeInteger(display.gap) || display.gap < 0))
       || (display.layout !== undefined && !isValidLayout(display.layout, display.mode, display.windows.length))) return false;
     displayIds.add(display.id);
     for (const id of display.windows) {

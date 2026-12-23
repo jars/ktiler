@@ -107,6 +107,38 @@ test("KWin adapter tiles windows using usable output areas and leaves built-in t
   assert.equal(environment.controller.getState().displays[0].y, 30);
 });
 
+test("window gaps follow the tiles across outputs without insetting monitor or panel edges", () => {
+  const { controller, windows, workspace, flush } = setup([
+    {}, {}, { frameGeometry: { x: 1400, y: 20, width: 300, height: 200 } },
+  ], { WindowGap: 7 });
+  workspace.screens[0].workArea = { x: 0, y: 30, width: 1280, height: 770 };
+  workspace.screens[0].geometryChanged.emit();
+  flush();
+  const frames = () => windows.map((window) => window.frameGeometry);
+  assert.deepEqual(frames(), [
+    { x: 0, y: 30, width: 637, height: 770 },
+    { x: 644, y: 30, width: 636, height: 770 },
+    { x: 1280, y: 0, width: 1280, height: 800 },
+  ]);
+  controller.perform({ type: "focus", direction: "right" });
+  assert.equal(workspace.activeWindow, windows[1]);
+  controller.perform({ type: "move", direction: "right" });
+  flush();
+  assert.deepEqual(frames(), [
+    workspace.screens[0].workArea,
+    { x: 1280, y: 0, width: 637, height: 800 },
+    { x: 1924, y: 0, width: 636, height: 800 },
+  ]);
+  windows[1].minimized = true;
+  windows[1].minimizedChanged.emit();
+  flush();
+  assert.deepEqual(windows[2].frameGeometry, workspace.screens[1].geometry);
+});
+
+test("invalid saved window gaps use the zero default", () => {
+  for (const WindowGap of [-5, 1.5, "12px", 257]) assertCovered(setup(3, { WindowGap }));
+});
+
 test("KWin adapter filters dialogs, fixed-size windows, fullscreen and unrelated desktops", () => {
   const environment = setup(0);
   environment.add({ dialog: true });
@@ -203,6 +235,38 @@ test("saved settings update resize behavior and future layouts without reflowing
   flush();
   assert.equal(controller.getState().displays[0].mode, "columns");
   assert.equal(controller.getState().spreadResize, false);
+});
+
+test("a live gap change preserves custom splits and waits for drag completion or resume", () => {
+  const environment = setup(4, { DefaultLayout: "columns", WindowGap: "24" });
+  const { controller, windows, flush } = environment;
+  const widths = () => windows.map((window) => window.frameGeometry.width);
+  assert.deepEqual(widths(), [302, 302, 302, 302]);
+  const window = windows[1];
+  window.resize = true;
+  window.interactiveMoveResizeStarted.emit();
+  controller.updateSettings({ gap: 7 });
+  flush();
+  window.interactiveMoveResizeStepped.emit({ ...window.frameGeometry, width: 402 });
+  assert.deepEqual(widths(), [302, 402, 252, 252]);
+  const custom = controller.getState().displays[0].layout;
+  window.interactiveMoveResizeFinished.emit();
+  window.resize = false;
+  flush();
+  const frames = windows.map((item) => item.frameGeometry);
+  for (let i = 1; i < frames.length; i++) {
+    assert.equal(frames[i].x - frames[i - 1].x - frames[i - 1].width, 7);
+  }
+  controller.perform({ type: "pause" });
+  controller.updateSettings({ gap: 0 });
+  flush();
+  assert.deepEqual(windows.map((item) => item.frameGeometry), frames);
+  controller.perform({ type: "pause" });
+  assertCovered(environment);
+  controller.updateSettings({ gap: 24 });
+  flush();
+  assert.deepEqual(widths(), [302, 402, 252, 252]);
+  assert.deepEqual(controller.getState().displays[0].layout, custom);
 });
 
 test("live native resize signals preserve the fixed side and reverse from the same baseline", () => {
@@ -462,6 +526,22 @@ test("a transfer that no destination layout can fit is rejected without changing
   assert.deepEqual(feedback, [["ktiler: move blocked because a window has dimension constraints."]]);
   environment.controller.perform({ type: "move", direction: "left" });
   assert.equal(feedback.length, 1, "repeated key presses should not spam feedback");
+});
+
+test("a move must leave room for the gap as well as the windows on the destination", () => {
+  const minSize = { width: 640, height: 400 };
+  const environment = setup([
+    { minSize }, { minSize, frameGeometry: { x: 1400, y: 20, width: 640, height: 400 } },
+  ], { WindowGap: 1 });
+  const { controller, workspace, windows, flush } = environment;
+  controller.perform({ type: "move", direction: "right" });
+  assert.deepEqual(windows.map((window) => window.frameGeometry), workspace.screens.map((screen) => screen.geometry));
+  assert.match(environment.warnings[0], /Cannot complete that move/);
+  controller.updateSettings({ gap: 0 });
+  flush();
+  controller.perform({ type: "move", direction: "right" });
+  assert.equal(controller.getState().displays[1].windows.length, 2);
+  assertCovered(environment);
 });
 
 test("a move that a window persistently refuses is rolled back to the previous arrangement", () => {
