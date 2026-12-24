@@ -28,7 +28,10 @@ int main(int argc, char **argv)
     dialog.show();
     QTest::qWait(50); // The stock dialog schedules its initial load.
     if (auto *field = dialog.findChild<QLineEdit *>(key)) field->setText(value);
-    else if (auto *field = dialog.findChild<QCheckBox *>(key)) field->setChecked(value == "true");
+    else if (auto *field = dialog.findChild<QCheckBox *>(key)) {
+        if (!field->isEnabled()) qFatal("Settings checkbox is disabled: %s", argv[2]);
+        field->setChecked(value == "true");
+    }
     else if (auto *field = dialog.findChild<QSpinBox *>(key)) field->setValue(value.toInt());
     else qFatal("Settings field not found: %s", argv[2]);
     const auto role = action == "apply" ? QDialogButtonBox::Apply : action == "ok" ? QDialogButtonBox::Ok : QDialogButtonBox::Cancel;

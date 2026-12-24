@@ -97,6 +97,11 @@ static void testKWinLoading(const QString &package, const QString &directory)
     auto *gap = child<QSpinBox>(form, "kcfg_WindowGap");
     check(gap->value() == 0 && gap->minimum() == 0 && gap->maximum() == 256 && gap->suffix() == " px",
         "Wrong window gap default, range or unit");
+    auto *edge = child<QSpinBox>(form, "kcfg_DisplayEdgeGap");
+    auto *doubleGap = child<QCheckBox>(form, "kcfg_DoubleDisplayGap");
+    check(edge->value() == 0 && edge->minimum() == 0 && edge->maximum() == 256 && edge->suffix() == " px",
+        "Wrong edge gap default, range or unit");
+    check(doubleGap->isChecked() && !doubleGap->isEnabled(), "Doubling should start checked but inactive");
     check(shortcut->text() == "Meta+X" && canonical->currentText() == "columns" && !manager.hasChanged(),
         "Existing settings did not load through KWin's loading sequence");
     const auto *tabs = child<QTabWidget>(form, "settingsTabs");
@@ -134,6 +139,8 @@ static void testSettings(const QString &package, const QString &directory, const
     group.writeEntry("ShortcutLayoutColumns", "Meta+X");
     group.writeEntry("DefaultLayout", mode);
     group.writeEntry("WindowGap", 7);
+    group.writeEntry("DisplayEdgeGap", 8);
+    group.writeEntry("DoubleDisplayGap", false);
     group.writeEntry("SpreadResize", false);
     group.writeEntry("RegisterShortcuts", false);
     group.writeEntry("UnrelatedFutureSetting", "keep");
@@ -150,12 +157,15 @@ static void testSettings(const QString &package, const QString &directory, const
     auto *canonical = child<QComboBox>(form.get(), "kcfg_DefaultLayout");
     auto *choice = child<QComboBox>(form.get(), "layoutChoice");
     auto *gap = child<QSpinBox>(form.get(), "kcfg_WindowGap");
+    auto *edge = child<QSpinBox>(form.get(), "kcfg_DisplayEdgeGap");
+    auto *doubleGap = child<QCheckBox>(form.get(), "kcfg_DoubleDisplayGap");
     auto *spread = child<QCheckBox>(form.get(), "kcfg_SpreadResize");
     check(!choice->isEditable(), "Layout dropdown must not accept free text");
     check(shortcut->text() == "Meta+X", "Existing shortcut did not load");
     check(canonical->currentText() == mode, "Existing lowercase layout did not load");
     check(choice->currentIndex() == canonical->currentIndex(), "Friendly label did not synchronize on load");
     check(gap->value() == 7, "Saved window gap did not load");
+    check(edge->value() == 8 && !doubleGap->isChecked() && doubleGap->isEnabled(), "Saved edge settings did not load");
     check(!spread->isChecked() && !manager.hasChanged(), "Opening settings marked them dirty");
     QSignalSpy modified(&manager, &KConfigDialogManager::widgetModified);
 
@@ -190,14 +200,28 @@ static void testSettings(const QString &package, const QString &directory, const
     manager.updateSettings();
     config->reparseConfiguration();
     check(group.readEntry("WindowGap", 0) == 12, "Window gap did not save");
+    edge->setValue(0);
+    check(!doubleGap->isEnabled() && !doubleGap->isChecked(), "Zero gap should disable and preserve the checkbox");
+    edge->setValue(1);
+    edge->setValue(9);
+    check(doubleGap->isEnabled() && manager.hasChanged(), "Nonzero gap should enable the checkbox and Apply");
+    doubleGap->click();
+    manager.updateSettings();
+    config->reparseConfiguration();
+    check(group.readEntry("DisplayEdgeGap", 0) == 9 && group.readEntry("DoubleDisplayGap", true),
+        "Display gap settings did not save");
 
     choice->setCurrentIndex(0);
     gap->setValue(3);
+    doubleGap->click();
+    edge->setValue(0);
     shortcut->setText("Meta+X");
     manager.updateWidgets(); // Reset/cancel path: restore last applied values.
     check(gap->value() == 12, "Reset did not restore the saved window gap");
+    check(edge->value() == 9 && doubleGap->isEnabled() && doubleGap->isChecked(), "Reset did not restore edge settings");
     check(choice->currentIndex() == 2 && shortcut->text().isEmpty() && !manager.hasChanged(), "Reset failed");
     manager.updateWidgetsDefault();
+    check(edge->value() == 0 && !doubleGap->isEnabled() && doubleGap->isChecked(), "Wrong edge gap defaults");
     check(choice->currentIndex() == 0 && canonical->currentText() == "binary", "Defaults did not synchronize labels");
     check(child<QLineEdit>(form.get(), "kcfg_ShortcutLayoutBinary")->text() == "Alt+!"
             && shortcut->text() == defaultColumns
@@ -316,7 +340,7 @@ int main(int argc, char **argv)
         document.setHtml(header->text());
         const auto resource = document.resource(QTextDocument::ImageResource, QUrl(match.captured(1)));
         check(!resource.isNull(), "Qt could not decode embedded wordmark");
-        for (const auto *name : {"shortcutHelp", "layoutHelp", "spreadHelp", "projectLinks"}) {
+        for (const auto *name : {"shortcutHelp", "layoutHelp", "gapHelp", "edgeGapHelp", "spreadHelp", "projectLinks"}) {
             check(child<QLabel>(form.get(), name)->openExternalLinks(), "Help link cannot open a browser");
         }
         screenshot(package, directory, false);

@@ -4,6 +4,8 @@ function settingsSnapshot() {
     debug: readConfig("DebugLogging", false) === true,
     layout: readConfig("DefaultLayout", "binary"),
     gap: readConfig("WindowGap", 0),
+    edgeGap: readConfig("DisplayEdgeGap", 0),
+    doubleGap: readConfig("DoubleDisplayGap", true) !== false,
     spread: readConfig("SpreadResize", true) !== false,
   };
 }

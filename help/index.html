@@ -53,7 +53,7 @@
       <a href="#setup">Setup</a>
       <a href="#shortcuts">Shortcuts</a>
       <a href="#layouts">Layouts</a>
-      <a href="#window-gap">Window gap</a>
+      <a href="#window-gap">Gaps</a>
       <a href="#spread-resize">Spread Resize</a>
       <a href="#pause">Pause or remove</a>
     </nav>
@@ -83,7 +83,7 @@ printf 'Session: %s\n' "${XDG_SESSION_TYPE:-unknown}"</code></pre>
     <section id="setup" aria-labelledby="setup-title">
       <h2 id="setup-title">Finish setup</h2>
       <p>The terminal installer enables ktiler after checking for known auto-tilers and conflicting global shortcuts. Enabling ktiler can rearrange open windows. The installer won’t turn off another tiler or remove a shortcut without your approval.</p>
-      <p>Before enabling ktiler, the interactive installer asks for the <a href="#window-gap">gap between windows</a> in pixels. Press <strong>Enter</strong> to keep the displayed value. It starts at 0 on a fresh install.</p>
+      <p>The installer asks about <a href="#window-gap">window and display edge gaps</a>. Press <strong>Enter</strong> to keep each displayed value.</p>
       <p><strong>To update:</strong> Save your work and run the <a href="/#install">terminal install command</a> again. If ktiler is running, press <strong>Enter</strong> to approve the upgrade or <strong>N</strong> to leave it running unchanged. The installer backs up your files, temporarily disables ktiler, and re-enables it after setup. Reloading resets session-only layouts and may move open windows.</p>
       <p>If you cancel or the upgrade fails after ktiler stops, the installer tries to restore and restart the previous version. If recovery fails, check <strong>KWin Scripts</strong> and the backup location printed in the terminal.</p>
       <p><strong>If setup stops:</strong> Disable other auto-tilers in <strong>KWin Scripts</strong> or <strong>Desktop Effects</strong>. For a shortcut conflict, change the binding in <strong>ktiler Settings → Shortcuts</strong> or <strong>System Settings → Shortcuts</strong>. KDE’s built-in snapping and tile editor aren’t separate auto-tilers.</p>
@@ -132,8 +132,9 @@ printf 'Session: %s\n' "${XDG_SESSION_TYPE:-unknown}"</code></pre>
     </section>
 
     <section id="window-gap" aria-labelledby="window-gap-title">
-      <h2 id="window-gap-title">Window gap</h2>
-      <p>In <strong>ktiler Settings → General</strong>, set <strong>Window gap</strong> in pixels and click <strong>Apply</strong>. The default is <strong>0 px</strong>. Gaps appear only between windows on the same screen. Screen edges stay flush.</p>
+      <h2 id="window-gap-title">Gaps</h2>
+      <p>In <strong>ktiler Settings → General</strong>, set <strong>Window gap</strong> for space between tiles and <strong>Display edge gap</strong> for space around each display’s work area. Both default to <strong>0 px</strong>. Click <strong>Apply</strong> to see the change.</p>
+      <p>With an 8 px edge gap, windows are 16 px apart where displays meet. Uncheck <strong>Double gap between adjacent displays</strong> to keep them 8 px apart.</p>
     </section>
 
     <section id="spread-resize" aria-labelledby="spread-resize-title">

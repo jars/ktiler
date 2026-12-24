@@ -135,8 +135,84 @@ test("window gaps follow the tiles across outputs without insetting monitor or p
   assert.deepEqual(windows[2].frameGeometry, workspace.screens[1].geometry);
 });
 
-test("invalid saved window gaps use the zero default", () => {
-  for (const WindowGap of [-5, 1.5, "12px", 257]) assertCovered(setup(3, { WindowGap }));
+test("edge gaps respect panels, single tiles and each side of a shared display edge", () => {
+  const { controller, windows, workspace, flush } = setup([
+    {}, {}, { frameGeometry: { x: 1400, y: 20, width: 300, height: 200 } },
+  ], { WindowGap: 7, DisplayEdgeGap: "8" });
+  workspace.screens[0].workArea = { x: 0, y: 30, width: 1280, height: 770 };
+  workspace.screens[0].geometryChanged.emit();
+  flush();
+  const frames = () => windows.map(window => window.frameGeometry);
+  assert.deepEqual(frames(), [
+    { x: 8, y: 38, width: 629, height: 754 },
+    { x: 644, y: 38, width: 628, height: 754 },
+    { x: 1288, y: 8, width: 1264, height: 784 },
+  ]);
+  controller.updateSettings({ doubleGap: false });
+  flush();
+  assert.deepEqual(frames(), [
+    { x: 8, y: 38, width: 631, height: 754 },
+    { x: 646, y: 38, width: 630, height: 754 },
+    { x: 1284, y: 8, width: 1268, height: 784 },
+  ]);
+  controller.perform({ type: "focus", direction: "right" });
+  controller.perform({ type: "move", direction: "right" });
+  flush();
+  assert.equal(windows[1].output, workspace.screens[1]);
+  assert.deepEqual(windows[0].frameGeometry, { x: 8, y: 38, width: 1268, height: 754 });
+  assert.ok(isValidState(controller.getState()));
+  controller.updateSettings({ edgeGap: 0 });
+  flush();
+  assert.deepEqual(windows[0].frameGeometry, workspace.screens[0].workArea);
+  assert.equal(controller.getState().displays[1].gap, 7);
+});
+
+test("a stacked seam shares an odd gap and returns to full spacing when the neighbor disconnects", () => {
+  const { workspace, windows, flush } = setup([{}, { frameGeometry: { x: 1300, y: 0, width: 300, height: 200 } }],
+    { DisplayEdgeGap: 7, DoubleDisplayGap: false });
+  workspace.screens[1].geometry = { x: 0, y: 800, width: 1280, height: 800 };
+  workspace.screens[1].geometryChanged.emit();
+  flush();
+  assert.deepEqual(windows.map(window => window.frameGeometry), [
+    { x: 7, y: 7, width: 1266, height: 790 },
+    { x: 7, y: 804, width: 1266, height: 789 },
+  ]);
+  workspace.screens.pop();
+  workspace.screensChanged.emit();
+  flush();
+  for (const window of windows) assert.equal(window.frameGeometry.height, 786);
+});
+
+test("invalid saved gaps use the zero default", () => {
+  for (const invalid of [-5, 1.5, "12px", 257]) {
+    assertCovered(setup(3, { WindowGap: invalid }));
+    assertCovered(setup(3, { DisplayEdgeGap: invalid }));
+  }
+});
+
+test("resizing uses the inset width and a paused edge change waits until resume", () => {
+  const { controller, windows, flush } = setup(2, { DisplayEdgeGap: 64, WindowGap: 8 });
+  const window = windows[0];
+  assert.equal(window.frameGeometry.width, 572);
+  window.resize = true;
+  window.interactiveMoveResizeStarted.emit();
+  controller.updateSettings({ edgeGap: 0 });
+  flush();
+  window.interactiveMoveResizeStepped.emit({ ...window.frameGeometry, width: 672 });
+  assert.equal(window.frameGeometry.width, 672);
+  assert.equal(windows[1].frameGeometry.x, 744);
+  window.interactiveMoveResizeFinished.emit();
+  window.resize = false;
+  flush();
+  const split = controller.getState().displays[0].layout;
+  assert.equal(window.frameGeometry.x, 0);
+  controller.perform({ type: "pause" });
+  controller.updateSettings({ edgeGap: 64 });
+  flush();
+  assert.equal(window.frameGeometry.x, 0);
+  controller.perform({ type: "pause" });
+  assert.equal(window.frameGeometry.width, 672);
+  assert.deepEqual(controller.getState().displays[0].layout, split);
 });
 
 test("KWin adapter filters dialogs, fixed-size windows, fullscreen and unrelated desktops", () => {
@@ -537,7 +613,11 @@ test("a move must leave room for the gap as well as the windows on the destinati
   controller.perform({ type: "move", direction: "right" });
   assert.deepEqual(windows.map((window) => window.frameGeometry), workspace.screens.map((screen) => screen.geometry));
   assert.match(environment.warnings[0], /Cannot complete that move/);
-  controller.updateSettings({ gap: 0 });
+  controller.updateSettings({ gap: 0, edgeGap: 1 });
+  flush();
+  controller.perform({ type: "move", direction: "right" });
+  assert.equal(windows[0].output, workspace.screens[0]);
+  controller.updateSettings({ edgeGap: 0 });
   flush();
   controller.perform({ type: "move", direction: "right" });
   assert.equal(controller.getState().displays[1].windows.length, 2);
