@@ -75,11 +75,35 @@ function syncLayout(display, removedIndex) {
   display.layout = buildLayout(display.windows.length, display.mode, display.layout);
 }
 
-// Each slot includes a trailing gap on both axes. Extending the work area by
-// one gap cancels the last one at each screen edge. Logical slots still touch
-// for navigation, and equal splits give equally sized frames (within a pixel).
-export function slotSpace({ width, height, gap = 0 }) {
-  return { width: width + gap, height: height + gap, gap };
+// Use output geometry for adjacency, before subtracting panels or margins.
+// Only a shared edge counts; corners and separated displays keep full margins.
+export function displayInsets(screen, screens, gap, doubleGap = true) {
+  const insets = { left: gap, right: gap, top: gap, bottom: gap };
+  if (doubleGap || !gap) return insets;
+  const half = Math.floor(gap / 2);
+  for (const other of screens) {
+    if (overlap(screen.y, screen.height, other.y, other.height) > EPSILON) {
+      if (Math.abs(screen.x - (other.x + other.width)) < EPSILON) insets.left = gap - half;
+      if (Math.abs(screen.x + screen.width - other.x) < EPSILON) insets.right = half;
+    }
+    if (overlap(screen.x, screen.width, other.x, other.width) > EPSILON) {
+      if (Math.abs(screen.y - (other.y + other.height)) < EPSILON) insets.top = gap - half;
+      if (Math.abs(screen.y + screen.height - other.y) < EPSILON) insets.bottom = half;
+    }
+  }
+  return insets;
+}
+
+// Inset the usable area without changing the display bounds used by navigation.
+// Each slot includes a trailing window gap; extend the area to cancel the last one.
+const noInsets = { left: 0, right: 0, top: 0, bottom: 0 };
+export function slotSpace({ x, y, width, height, gap = 0, insets = noInsets }) {
+  return {
+    x: x + insets.left, y: y + insets.top,
+    width: Math.max(0, width - insets.left - insets.right) + gap,
+    height: Math.max(0, height - insets.top - insets.bottom) + gap,
+    gap,
+  };
 }
 
 // Virtual minimum tile size; scale it down when too many windows make it impossible.
@@ -103,8 +127,8 @@ function layoutGeometry(display) {
   const root = buildLayout(display.windows.length, display.mode, display.layout);
   const space = slotSpace(display);
   const minimum = minimumSize(root, space.gap);
-  const scaleX = Math.min(1, space.width / minimum.width) / space.width;
-  const scaleY = Math.min(1, space.height / minimum.height) / space.height;
+  const scaleX = 1 / Math.max(space.width, minimum.width);
+  const scaleY = 1 / Math.max(space.height, minimum.height);
 
   function visit(node, x, y, width, height, path) {
     if (!node) {
@@ -154,13 +178,13 @@ export function getTiles(display) {
 
 // Round each shared edge before removing the gap, including for odd gaps.
 export function tilePixels(display, tile) {
-  const { width, height, gap } = slotSpace(display);
-  const x = Math.round(display.x + tile.x * width);
-  const y = Math.round(display.y + tile.y * height);
+  const space = slotSpace(display);
+  const x = Math.round(space.x + tile.x * space.width);
+  const y = Math.round(space.y + tile.y * space.height);
   return {
     x, y,
-    width: Math.round(display.x + (tile.x + tile.width) * width) - x - gap,
-    height: Math.round(display.y + (tile.y + tile.height) * height) - y - gap,
+    width: Math.round(space.x + (tile.x + tile.width) * space.width) - x - space.gap,
+    height: Math.round(space.y + (tile.y + tile.height) * space.height) - y - space.gap,
   };
 }
 
@@ -249,8 +273,16 @@ export function fitDisplay(display, limits) {
     return { axis, children, ranges };
   }
   const measured = measure(root);
-  const area = tilePixels(display, { x: 0, y: 0, width: 1, height: 1 });
-  const extent = [area.width + gap, area.height + gap];
+  // Round the original work area so the fitted layout applies its insets once.
+  const x = Math.round(display.x);
+  const y = Math.round(display.y);
+  const fitted = {
+    ...display, x, y,
+    width: Math.round(display.x + display.width) - x,
+    height: Math.round(display.y + display.height) - y,
+  };
+  const { width, height } = slotSpace(fitted);
+  const extent = [width, height];
   if (!measured || measured.ranges.some(([min, max], i) => extent[i] < min || extent[i] > max)) return null;
 
   function arrange(node, { axis, children }, space) {
@@ -266,7 +298,7 @@ export function fitDisplay(display, limits) {
       }),
     };
   }
-  return { ...display, ...area, layout: arrange(root, measured, extent) };
+  return { ...fitted, layout: arrange(root, measured, extent) };
 }
 
 // Save only splits the user actually resized, not unrelated automatic changes
@@ -643,6 +675,8 @@ export function isValidState(state) {
       || !["x", "y", "width", "height"].every((key) => Number.isSafeInteger(display[key]))
       || display.width < 320 || display.height < 240
       || (display.gap !== undefined && (!Number.isSafeInteger(display.gap) || display.gap < 0))
+      || (display.insets !== undefined && !Object.keys(noInsets).every((side) =>
+        Number.isSafeInteger(display.insets?.[side]) && display.insets[side] >= 0))
       || (display.layout !== undefined && !isValidLayout(display.layout, display.mode, display.windows.length))) return false;
     displayIds.add(display.id);
     for (const id of display.windows) {

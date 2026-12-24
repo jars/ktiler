@@ -634,6 +634,30 @@ testTimer.start();
       && frames.every(({ x, y, height }, i) => y === columns.y && height === columns.height
         && (!i || x === frames[i - 1].x + frames[i - 1].width + 7));
   }, "Saving the window gap did not space the columns exactly 7px apart");
+  const checkEdges = async (key, value, edge, seam) => {
+    await saveSetting(key, value);
+    if (manualSettings) await invokeReload();
+    await waitFor(async () => {
+      const snapshot = await request();
+      const [first, second] = [...snapshot.state.displays].sort((a, b) => a.x - b.x);
+      const frames = display => display.windows.map(id => frame(snapshot, id).geometry);
+      const left = frames(first);
+      const right = frames(second);
+      const columns = frames(first.id === target.id ? first : second);
+      const start = group => Math.min(...group.map(f => f.x));
+      const end = group => Math.max(...group.map(f => f.x + f.width));
+      return start(left) === first.x + edge && end(right) === second.x + second.width - edge
+        && start(right) - end(left) === seam
+        && columns.every(({ x, y, height }, i) => y === target.y + edge && height === target.height - 2 * edge
+          && (!i || x === columns[i - 1].x + columns[i - 1].width + 7));
+    }, `Expected ${edge}px outer edges and ${seam}px between displays after changing ${key}`);
+  };
+  await checkEdges("DisplayEdgeGap", "8", 8, 16);
+  await checkEdges("DoubleDisplayGap", "false", 8, 8);
+  await checkEdges("DisplayEdgeGap", "7", 7, 7);
+  await checkEdges("DoubleDisplayGap", "true", 7, 14);
+  await checkEdges("DisplayEdgeGap", "0", 0, 0);
+  console.log("PASS: live display edge gaps double or split across two Wayland outputs independently of window gaps");
   await saveSetting("WindowGap", "0");
   if (manualSettings) await invokeReload();
   const resetGap = await settled(snapshot => snapshot.state.displays.every(display => display.gap === 0));
@@ -712,7 +736,7 @@ testTimer.start();
   const installedMetadata = path.join(process.env.XDG_DATA_HOME, "kwin/scripts/ktiler/metadata.json");
   const installedPlugin = JSON.parse(await readFile(installedMetadata, "utf8"));
   const releaseVersion = installedPlugin.KPlugin.Version;
-  installedPlugin.KPlugin.Version = "0.1.58";
+  installedPlugin.KPlugin.Version = "0.1.60";
   await writeFile(installedMetadata, JSON.stringify(installedPlugin));
   const accel = ["org.kde.kglobalaccel", "/kglobalaccel", "org.kde.KGlobalAccel"];
   const closeAction = ["kwin|default", "Window Close", "KWin", "Close Window"];
@@ -727,6 +751,7 @@ testTimer.start();
   const getCloseKeys = () => JSON.parse(bus("shortcutKeys", "as", 4, ...closeAction)).data[0].map(([keys]) => keys);
   assert.ok(getCloseKeys().some(([key]) => key === pauseChord), "Could not seed a real shortcut conflict");
   const answers = JSON.stringify([["[U] Unbind", "u"], ["Gap between windows in pixels [0]:", "9"],
+    ["Display edge gap in pixels [0]:", "8"], ["Double gap between adjacent displays? [Y/n]", "n"],
     ["Open ktiler Settings to change shortcuts now?", ""]]);
   const { stdout: setupOutput } = await exec("python3", [
     fileURLToPath(new URL("../test/native/installer-pty.py", import.meta.url)), answers,
@@ -734,8 +759,9 @@ testTimer.start();
   ], { timeout: 30000 });
   assert.match(setupOutput, /✓ ktiler is installed and enabled/);
   assert.match(setupOutput, /Alt\+Shift\+K[^\r\n]*KWin: Close Window/);
-  await waitFor(async () => (await request()).state.displays.every(display => display.gap === 9),
-    "KWin did not load the window gap chosen during setup");
+  await waitFor(async () => (await request()).state.displays.every(({ gap, insets }) =>
+    gap === 9 && insets.top === 8 && insets.left + insets.right === 12),
+    "KWin did not load the gap settings chosen during setup");
   assert.deepEqual(new Set(getCloseKeys().map((sequence) => JSON.stringify(sequence))),
     new Set([[closeShortcut, 0, 0, 0], alternateSequence].map((sequence) => JSON.stringify(sequence))));
   assert.equal(await actionFor(pauseChord), "ktiler-Pause");
@@ -768,11 +794,15 @@ cp -- "$KTILER_TEST_DOWNLOAD" "$2"
     error => /Restored the previous ktiler installation and re-enabled it/.test(error.stdout));
   await waitFor(async () => await actionFor(pauseChord) === "ktiler-Pause", "Rollback did not restore the shortcut");
   assert.equal((await request()).diagnostics.enabled, true, "Rollback should reload the old controller with the test bridge");
-  const { stdout: upgraded } = await webInstall([[upgradePrompt, ""], [gapPrompt, "7"], ["Open ktiler Settings", ""]]);
+  const { stdout: upgraded } = await webInstall([[upgradePrompt, ""], [gapPrompt, "7"],
+    ["Display edge gap in pixels [8]:", ""], ["Double gap between adjacent displays? [y/N]", ""],
+    ["Open ktiler Settings", ""]]);
   assert.match(upgraded, /Temporarily disabled ktiler[\s\S]*✓ ktiler is installed and enabled/);
   assert.equal(await scriptStatus(), "true");
   assert.equal(JSON.parse(await readFile(installedMetadata, "utf8")).KPlugin.Version, releaseVersion);
   assert.equal(run("kreadconfig6", ["--file", "kwinrc", "--group", "Script-ktiler", "--key", "WindowGap"]), "7");
+  assert.equal(run("kreadconfig6", ["--file", "kwinrc", "--group", "Script-ktiler", "--key", "DisplayEdgeGap"]), "8");
+  assert.equal(run("kreadconfig6", ["--file", "kwinrc", "--group", "Script-ktiler", "--key", "DoubleDisplayGap"]), "false");
   assert.equal(await actionFor(pauseChord), "ktiler-Pause");
   await trayStatus("Tiling is on");
   console.log("PASS: the piped installer rolls back an interrupted upgrade and upgrades a running KWin script after approval");

@@ -171,7 +171,7 @@
          <property name="spacing"><number>10</number></property>
          <item><widget class="QSpinBox" name="kcfg_WindowGap">
           <property name="accessibleName"><string>Window gap</string></property>
-          <property name="toolTip"><string>Space between tiled windows on the same screen. Screen edges stay flush.</string></property>
+          <property name="toolTip"><string>Space between tiled windows on the same display.</string></property>
           <property name="suffix"><string> px</string></property>
           <property name="maximum"><number>256</number></property>
          </widget></item>
@@ -182,7 +182,31 @@
           <property name="openExternalLinks"><bool>true</bool></property>
          </widget></item>
         </layout></item>
-        <item row="2" column="1"><layout class="QHBoxLayout" name="spreadRow">
+        <item row="2" column="0"><widget class="QLabel" name="edgeGapLabel">
+         <property name="text"><string>Display &amp;edge gap:</string></property>
+         <property name="buddy"><cstring>kcfg_DisplayEdgeGap</cstring></property>
+        </widget></item>
+        <item row="2" column="1"><layout class="QHBoxLayout" name="edgeGapRow">
+         <property name="spacing"><number>10</number></property>
+         <item><widget class="QSpinBox" name="kcfg_DisplayEdgeGap">
+          <property name="accessibleName"><string>Display edge gap</string></property>
+          <property name="toolTip"><string>Space between tiled windows and the edges of each display’s work area, including panels.</string></property>
+          <property name="suffix"><string> px</string></property>
+          <property name="maximum"><number>256</number></property>
+         </widget></item>
+         <item><widget class="QLabel" name="edgeGapHelp">
+          <property name="text"><string>&lt;a href="https://ktiler.org/help#window-gap"&gt;?&lt;/a&gt;</string></property>
+          <property name="toolTip"><string>Display edge gap help on ktiler.org</string></property>
+          <property name="accessibleName"><string>Learn more about display edge gaps</string></property>
+          <property name="openExternalLinks"><bool>true</bool></property>
+         </widget></item>
+        </layout></item>
+        <item row="3" column="1"><widget class="QCheckBox" name="kcfg_DoubleDisplayGap">
+         <property name="enabled"><bool>false</bool></property>
+         <property name="text"><string>Double gap between adjacent displays</string></property>
+         <property name="toolTip"><string>Keep the full edge gap on both displays. Uncheck to split one gap between them, side by side or stacked.</string></property>
+        </widget></item>
+        <item row="4" column="1"><layout class="QHBoxLayout" name="spreadRow">
          <property name="spacing"><number>10</number></property>
          <item><widget class="QCheckBox" name="kcfg_SpreadResize">
           <property name="text"><string>Spread resize</string></property>
@@ -195,7 +219,7 @@
           <property name="openExternalLinks"><bool>true</bool></property>
          </widget></item>
         </layout></item>
-        <item row="3" column="1"><layout class="QHBoxLayout" name="debugRow">
+        <item row="5" column="1"><layout class="QHBoxLayout" name="debugRow">
          <property name="spacing"><number>10</number></property>
          <item><widget class="QCheckBox" name="kcfg_DebugLogging">
           <property name="text"><string>Debug logging</string></property>
@@ -214,7 +238,16 @@
     <item><property name="text"><string>columns</string></property></item>
     <item><property name="text"><string>horizontal</string></property></item>
    </widget></item>
-   <item><widget class="QLabel" name="reloadNotice">
+    <!-- Qt Designer connections cannot pass int to setEnabled(bool). Clamp
+         to 0/1 so the boolean toggles only when the edge gap crosses zero. -->
+    <item><widget class="QSlider" name="edgeGapThreshold">
+     <property name="visible"><bool>false</bool></property>
+     <property name="maximum"><number>1</number></property>
+    </widget></item>
+    <item><widget class="QCheckBox" name="edgeGapActive">
+     <property name="visible"><bool>false</bool></property>
+    </widget></item>
+    <item><widget class="QLabel" name="reloadNotice">
       <property name="text"><string>Changes take effect after saving. If not, use the ktiler window menu → Reload settings.</string></property>
       <property name="toolTip"><string>Press Alt+F3 on a normal window, then choose ktiler → Reload settings.</string></property>
     <property name="wordWrap"><bool>true</bool></property>
@@ -235,5 +268,8 @@
  <connections>
   <connection><sender>layoutChoice</sender><signal>currentIndexChanged(int)</signal><receiver>kcfg_DefaultLayout</receiver><slot>setCurrentIndex(int)</slot></connection>
   <connection><sender>kcfg_DefaultLayout</sender><signal>currentIndexChanged(int)</signal><receiver>layoutChoice</receiver><slot>setCurrentIndex(int)</slot></connection>
+  <connection><sender>kcfg_DisplayEdgeGap</sender><signal>valueChanged(int)</signal><receiver>edgeGapThreshold</receiver><slot>setValue(int)</slot></connection>
+  <connection><sender>edgeGapThreshold</sender><signal>valueChanged(int)</signal><receiver>edgeGapActive</receiver><slot>toggle()</slot></connection>
+  <connection><sender>edgeGapActive</sender><signal>toggled(bool)</signal><receiver>kcfg_DoubleDisplayGap</receiver><slot>setEnabled(bool)</slot></connection>
  </connections>
 </ui>

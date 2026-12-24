@@ -114,6 +114,8 @@ elif method == "start":
     state["loaded"] = state.get("stayLoaded", False) or (enabled and version != state.get("refuseVersion")
                                                        and os.environ.get("KTILER_TEST_ACTIVATION_FAIL") != "1")
     state["gap"] = setting("WindowGap", "0", "Script-ktiler")
+    state["edgeGap"] = setting("DisplayEdgeGap", "0", "Script-ktiler")
+    state["doubleGap"] = setting("DoubleDisplayGap", "true", "Script-ktiler")
     state_path.write_text(json.dumps(state))
 elif method == "globalShortcutsByKey":
     key = int(args[2])
@@ -225,8 +227,10 @@ assert.deepEqual(guide.split("\n\n").map((group) => [...group.matchAll(/^(Alt\+[
 ]);
 assert.doesNotMatch(guide, /US keyboard/);
 assert.doesNotMatch(output, /Open ktiler Settings to change shortcuts now\?/);
-assert.doesNotMatch(output, /Gap between windows/);
+assert.doesNotMatch(output, /Gap between windows|Display edge gap|Double gap/);
 assert.equal((await busState()).gap, "0");
+assert.equal((await busState()).edgeGap, "0");
+assert.equal((await busState()).doubleGap, "true");
 assert.doesNotMatch(output, /┌|make room for what's next|© \d{4} Jordan Arsenault|Built [A-Z]|ktiler\.org/);
 assert.equal((await busState()).starts, 1);
 const backup = output.match(/^Backup: (.+)$/m)[1];
@@ -264,7 +268,7 @@ assert.equal(await readFile(trayAutostart, "utf8"), hidden, "repair should prese
 assert.equal(await readFile(path.join(repairedBackup, "org.ktiler.Tray.desktop"), "utf8"), hidden);
 
 // Run the actual piped installer against an enabled, older user installation.
-const oldVersion = "0.1.58";
+const oldVersion = "0.1.60";
 const older = { ...branded, KPlugin: { ...branded.KPlugin, Version: oldVersion } };
 const live = { KTILER_TEST_LOADED: "true" };
 const prompt = `Temporarily disable it and upgrade to ${version}? [Y/n]`;
@@ -287,11 +291,12 @@ const assertOldRunning = async () => {
   const settings = await readFile(kwinrc, "utf8");
   assert.match(settings, /^ktilerEnabled=true$/m);
   assert.match(settings, /^WindowGap=11$/m);
+  assert.doesNotMatch(settings, /DisplayEdgeGap=|DoubleDisplayGap=/);
   assert.match(settings, /^DefaultLayout=columns$/m);
 };
 install(live, /interactive terminal/);
 const declined = withTerminal([[prompt, "n"]], live);
-assert.match(declined, /ktiler 0\.1\.58 is currently running\.[\s\S]*Upgrade cancelled/);
+assert.match(declined, /ktiler 0\.1\.60 is currently running\.[\s\S]*Upgrade cancelled/);
 assert.deepEqual(await readdir(backupRoot), oldBackups);
 assert.equal((await busState()).starts, 0);
 assert.equal(await readFile(kwinrc, "utf8"), oldConfig);
@@ -324,8 +329,11 @@ assert.deepEqual((await busState()).transitions, [[oldVersion, false], [oldVersi
 await assertOldRunning();
 
 const gap11 = "Gap between windows in pixels [11]:";
+const edgePrompt = "Display edge gap in pixels [0]:";
+const doublePrompt = "Double gap between adjacent displays? [Y/n]";
 await writeBus({ loaded: true, refuseVersion: version, foreign: [[pause, 0, 0, 0], alternate] });
-const rolledBack = withTerminal([[prompt, "y"], ["[U] Unbind", "u"], [gap11, "19"]], live, pipe, /did not load ktiler/);
+const rolledBack = withTerminal([[prompt, "y"], ["[U] Unbind", "u"], [gap11, "19"],
+  [edgePrompt, "8"], [doublePrompt, "n"]], live, pipe, /did not load ktiler/);
 assert.match(rolledBack, /Restored the previous ktiler installation and re-enabled it/);
 assert.doesNotMatch(rolledBack, /✓ ktiler is installed/);
 assert.deepEqual((await busState()).transitions, [[oldVersion, false], [version, true], [version, false], [oldVersion, true]]);
@@ -333,18 +341,23 @@ assert.deepEqual(new Set((await busState()).foreign.map(JSON.stringify)), new Se
 await assertOldRunning();
 
 await writeBus({ loaded: true });
-const interrupted = withTerminal([[prompt, "yes"], [gap11, "\x03"]], live, pipe, /Restored the previous ktiler installation/);
+const interrupted = withTerminal([[prompt, "yes"], [gap11, "3"], [edgePrompt, "6"], [doublePrompt, "\x03"]],
+  live, pipe, /Restored the previous ktiler installation/);
 assert.doesNotMatch(interrupted, /✓ ktiler is installed/);
 await assertOldRunning();
 
 await writeBus({ loaded: true });
-const upgraded = withTerminal([[prompt, ""], [gap11, "7"], ["Open ktiler Settings", ""]], live);
+const upgraded = withTerminal([[prompt, ""], [gap11, ""], [edgePrompt, "8"], [doublePrompt, ""],
+  ["Open ktiler Settings", ""]], live);
 assert.match(upgraded, /Backup: .+[\s\S]*Temporarily disabled ktiler[\s\S]*✓ ktiler is installed and enabled/);
 const liveUpgradeBackup = upgraded.match(/^Backup: (.+)$/m)[1];
 assert.deepEqual(await metadata(path.join(liveUpgradeBackup, "ktiler")), older);
 assert.match(await readFile(path.join(liveUpgradeBackup, "kwinrc"), "utf8"), /^ktilerEnabled=true$/m);
 assert.deepEqual((await busState()).transitions, [[oldVersion, false], [version, true]]);
-assert.equal((await busState()).gap, "7");
+assert.equal((await busState()).gap, "11");
+assert.equal((await busState()).edgeGap, "8");
+assert.equal((await busState()).doubleGap, "true");
+assert.match(upgraded, /16 px total \(yes\) or share 8 px \(no\)/);
 assert.equal((await busState()).loaded, true);
 assert.deepEqual(await metadata(installed), branded);
 assert.equal(await readFile(trayAutostart, "utf8"), hidden);
@@ -423,9 +436,12 @@ assert.match(noninteractive, /Shortcut conflicts need an interactive terminal/);
 assert.equal((await busState()).starts, 0);
 const gapPrompt = "Gap between windows in pixels [0]:";
 const confirmed = withTerminal([["[U] Unbind", "u"], [gapPrompt, "-1"], [gapPrompt, "2.5"],
-  [gapPrompt, "257"], [gapPrompt, "abc"], [gapPrompt, "7"], ["Open ktiler Settings to change shortcuts now?", "y"]]);
+  [gapPrompt, "257"], [gapPrompt, "abc"], [gapPrompt, "7"], [edgePrompt, "-1"], [edgePrompt, "257"],
+  [edgePrompt, "9"], [doublePrompt, "n"], ["Open ktiler Settings to change shortcuts now?", "y"]]);
 assert.match(confirmed, /Removed the approved bindings[\s\S]*✓ ktiler is installed and enabled/);
 assert.equal((await busState()).gap, "7", "the gap must be saved before enabling ktiler");
+assert.equal((await busState()).edgeGap, "9");
+assert.equal((await busState()).doubleGap, "false");
 assert.match(await readFile(kwinrc, "utf8"), /^WindowGap=7$/m);
 assert.equal(version, branded.KPlugin.Version);
 const confirmedLines = confirmed.split("\n");
@@ -451,12 +467,18 @@ assert.deepEqual((await busState()).foreign, [alternate], "unbinding must preser
 const liveBackup = path.join(confirmed.match(/^Backup: (.+)$/m)[1], "live-shortcuts-1.json");
 assert.match(await readFile(liveBackup, "utf8"), /test-app\|default/);
 
-await writeFile(kwinrc, disabled);
+const savedEdges = "DisplayEdgeGap=5\nDoubleDisplayGap=false\n";
+const edge5 = "Display edge gap in pixels [5]:";
+const singlePrompt = "Double gap between adjacent displays? [y/N]";
+await writeFile(kwinrc, disabled + savedEdges);
 await writeBus({ foreign: [[pause, 0, 0, 0], alternate] });
-const fail = withTerminal([["[U] Unbind", "u"], [gapPrompt, "12"]], { KTILER_TEST_ACTIVATION_FAIL: "1" });
+const fail = withTerminal([["[U] Unbind", "u"], [gapPrompt, "12"], [edge5, "8"], [singlePrompt, "yes"]],
+  { KTILER_TEST_ACTIVATION_FAIL: "1" });
 assert.match(fail, /SETUP NOT FINISHED[\s\S]*did not load ktiler/);
 assert.match(await readFile(kwinrc, "utf8"), /ktilerEnabled=false/);
 assert.doesNotMatch(await readFile(kwinrc, "utf8"), /WindowGap=/, "failed activation restores the unset gap");
+assert.match(await readFile(kwinrc, "utf8"), /^DisplayEdgeGap=5$/m);
+assert.match(await readFile(kwinrc, "utf8"), /^DoubleDisplayGap=false$/m);
 assert.deepEqual(new Set((await busState()).foreign.map(JSON.stringify)),
   new Set([[pause, 0, 0, 0], alternate].map(JSON.stringify)), "failed activation restores approved removals");
 await writeBus();
@@ -465,28 +487,35 @@ assert.match(install({ KTILER_TEST_BUS_OFFLINE: "1" }), /activation could not be
 await writeFile(kwinrc, disabled.replace("ktilerEnabled=false", "ktilerEnabled=false\nkrohnkiteEnabled=true"));
 assert.match(install(), /Krohnkite[\s\S]*SETUP NOT FINISHED/);
 assert.equal((await busState()).starts, 0);
-const skipTiler = withTerminal([["[S] Skip this check", "s"], [gapPrompt, ""], ["Open ktiler Settings to change shortcuts now?", ""]]);
+const skipTiler = withTerminal([["[S] Skip this check", "s"], [gapPrompt, ""], [edgePrompt, ""],
+  ["Open ktiler Settings to change shortcuts now?", ""]]);
+assert.doesNotMatch(skipTiler, /Double gap/);
 assert.match(skipTiler, /Both tilers may try to arrange the same windows[\s\S]*✓ ktiler is installed and enabled/);
 assert.match(await readFile(kwinrc, "utf8"), /krohnkiteEnabled=true/);
 assert.equal((await busState()).gap, "0");
 
-await writeFile(kwinrc, disabled + "WindowGap=13\n");
+await writeFile(kwinrc, disabled + "WindowGap=13\n" + savedEdges);
 await writeBus();
 await rm(env.KTILER_TEST_DOWNLOAD_LOG);
-const local = withTerminal([["Gap between windows in pixels [13]:", ""], ["Open ktiler Settings", ""]],
+const local = withTerminal([["Gap between windows in pixels [13]:", ""], [edge5, ""], [singlePrompt, ""],
+  ["Open ktiler Settings", ""]],
   {}, ["sh", release.installer, "--local"]);
 assert.match(local, /✓ ktiler is installed and enabled/);
 await assert.rejects(readFile(env.KTILER_TEST_DOWNLOAD_LOG), { code: "ENOENT" });
 assert.equal((await busState()).gap, "13", "Enter preserves a saved gap on reinstallation");
+assert.equal((await busState()).edgeGap, "5");
+assert.equal((await busState()).doubleGap, "false");
 const repair = withTerminal([["Open ktiler Settings", ""]]);
-assert.doesNotMatch(repair, /Gap between windows/);
+assert.doesNotMatch(repair, /Gap between windows|Display edge gap|Double gap/);
 assert.match(await readFile(kwinrc, "utf8"), /^WindowGap=13$/m);
 
-await writeFile(kwinrc, disabled + "ShortcutPause=Meta+J\nShortcutLayoutHorizontal=\nWindowGap=9\n");
+await writeFile(kwinrc, disabled + "ShortcutPause=Meta+J\nShortcutLayoutHorizontal=\nWindowGap=9\n" + savedEdges);
 await writeBus({ own: { ...defaults, "ktiler-Pause": 0x1000004a } });
 const custom = install();
 assert.match(custom, /Meta\+J.*Pause \/ resume tiling/);
 assert.match(custom, /Unbound.*Rows layout/);
 assert.doesNotMatch(custom, /Alt\+Shift\+K/);
 assert.equal((await busState()).gap, "9", "noninteractive setup preserves the saved gap");
+assert.equal((await busState()).edgeGap, "5");
+assert.equal((await busState()).doubleGap, "false");
 console.log("Verified fresh installs, confirmed live upgrades, cancellation and recovery, local installation, tray, gap prompts, activation, shortcut rollback, and the final guide.");

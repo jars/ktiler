@@ -475,32 +475,52 @@ def restore_upgrade(backup, installed, icon, launcher, replacing):
     print("Restored the previous ktiler installation and re-enabled it.")
 
 
-def choose_gap(screen, tty):
+def choose_gaps(screen, tty):
     if tty is None:
-        return None
+        return []
+    changes = []
 
     def valid(value):
         return re.fullmatch(r"[0-9]{1,3}", value) and int(value) <= 256
 
-    previous = setting("Script-ktiler", "WindowGap", "")
-    default = int(previous) if valid(previous) else 0
-    screen.section("Window gap")
-    screen.note("Set the space between windows on the same screen (0 to 256 px). Screen edges stay flush.")
-    while True:
-        answer = read_answer(screen, tty, f"Gap between windows in pixels [{default}]:")
-        if answer is None:
+    def pixels(key, prompt):
+        previous = setting("Script-ktiler", key, "")
+        default = int(previous) if valid(previous) else 0
+        while True:
+            answer = read_answer(screen, tty, f"{prompt} in pixels [{default}]:")
+            if answer is None:
+                raise SetupError("Setup was cancelled.")
+            if not answer:
+                return default
+            if valid(answer):
+                value = int(answer)
+                if str(value) != previous:
+                    changes.append((key, previous, str(value)))
+                return value
+            screen.note("Enter a whole number from 0 to 256, or press Enter to keep the value shown.")
+
+    screen.section("Gaps")
+    screen.note("Set the space between windows and around each display's work area. "
+                "Press Enter to keep the value shown.")
+    pixels("WindowGap", "Gap between windows")
+    edge = pixels("DisplayEdgeGap", "Display edge gap")
+    if edge:
+        previous = setting("Script-ktiler", "DoubleDisplayGap", "")
+        default = "y/N" if previous.lower() == "false" else "Y/n"
+        screen.note(f"Where displays meet, use {2 * edge} px total (yes) or share {edge} px (no).")
+        answer = ask(screen, tty, f"Double gap between adjacent displays? [{default}]", {"y", "yes", "n", "no", ""})
+        if answer == "e":
             raise SetupError("Setup was cancelled.")
-        if not answer:
-            return None
-        if valid(answer):
-            value = str(int(answer))
-            return (previous, value) if value != previous else None
-        screen.note("Enter a whole number from 0 to 256, or press Enter to keep the value shown.")
+        if answer:
+            value = "true" if answer in ("y", "yes") else "false"
+            if value != previous:
+                changes.append(("DoubleDisplayGap", previous, value))
+    return changes
 
 
-def write_gap(value):
+def write_gap(key, value):
     args = ("--", value) if value else ("--delete",)
-    run("kwriteconfig6", "--file", "kwinrc", "--group", "Script-ktiler", "--key", "WindowGap", *args)
+    run("kwriteconfig6", "--file", "kwinrc", "--group", "Script-ktiler", "--key", key, *args)
 
 
 def open_settings(screen):
@@ -562,7 +582,7 @@ def setup(backup, tty, restart_marker=None):
     screen = Screen(tty is not None)
     screen.welcome()
     undo = []
-    gap_change = None
+    gap_changes = []
     changed_enablement = False
     disabled = False
     try:
@@ -621,12 +641,11 @@ def setup(backup, tty, restart_marker=None):
                 unbind(targets, backup, undo)
                 screen.note("Removed the approved bindings. Checking KDE again.")
 
-        gap_change = choose_gap(screen, tty)
-        if gap_change:
-            previous, chosen = gap_change
-            write_gap(chosen)
-            if setting("Script-ktiler", "WindowGap", "") != chosen:
-                raise SetupError("Could not save the window gap.")
+        for key, previous, chosen in choose_gaps(screen, tty):
+            gap_changes.append((key, previous, chosen))
+            write_gap(key, chosen)
+            if setting("Script-ktiler", key, "") != chosen:
+                raise SetupError(f"Could not save {key}.")
         changed_enablement = True
         disabled = False
         configure(True)
@@ -647,13 +666,12 @@ def setup(backup, tty, restart_marker=None):
                 disabled = True
             except SetupError:
                 pass
-        if gap_change:
-            previous, chosen = gap_change
+        for key, previous, chosen in reversed(gap_changes):
             try:
-                if setting("Script-ktiler", "WindowGap", "") == chosen:
-                    write_gap(previous)
+                if setting("Script-ktiler", key, "") == chosen:
+                    write_gap(key, previous)
             except SetupError:
-                screen.note("Could not restore the previous window gap. See the backup above.")
+                screen.note(f"Could not restore {key}. See the backup above.")
         if undo:
             restore_keys(undo)
         if restart_marker:

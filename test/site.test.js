@@ -87,6 +87,8 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   }
   const help = await (await get("/help/")).text();
   assert.equal(header(help), header(home));
+  const gaps = help.match(/<section id="window-gap"[\s\S]*?<\/section>/)?.[0];
+  assert.match(gaps, /Window gap[\s\S]*Display edge gap[\s\S]*Double gap between adjacent displays/);
   assert.match(help, /href="\/keycaps\.css"/);
   const shortcuts = help.match(/<section id="shortcuts"[\s\S]*?<\/section>/)?.[0];
   assert.ok(shortcuts);

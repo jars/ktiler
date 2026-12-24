@@ -13,6 +13,8 @@ export function createController(host) {
   const outputs = new Map();
   let defaultMode = initialLayout(config("DefaultLayout", "binary"));
   let windowGap = readGap(config("WindowGap", 0));
+  let displayEdgeGap = readGap(config("DisplayEdgeGap", 0));
+  let doubleDisplayGap = config("DoubleDisplayGap", true) !== false;
   let debugLogging = debug;
   let nextWindowId = 1;
   let nextOutputId = 1;
@@ -54,11 +56,15 @@ export function createController(host) {
     const pixels = typeof value === "string" && /^\d{1,3}$/.test(value) ? Number(value) : value;
     return Number.isInteger(pixels) && pixels >= 0 && pixels <= 256 ? pixels : 0;
   }
-  function updateSettings({ layout, spread, debug, gap }) {
+  function updateSettings({ layout, spread, debug,
+    gap = windowGap, edgeGap = displayEdgeGap, doubleGap = doubleDisplayGap }) {
     if (layout !== undefined) defaultMode = initialLayout(layout);
-    const nextGap = gap === undefined ? windowGap : readGap(gap);
-    if (nextGap !== windowGap) {
+    const nextGap = readGap(gap);
+    const nextEdge = readGap(edgeGap);
+    if (nextGap !== windowGap || nextEdge !== displayEdgeGap || doubleGap !== doubleDisplayGap) {
       windowGap = nextGap;
+      displayEdgeGap = nextEdge;
+      doubleDisplayGap = doubleGap;
       // A paused session or an active drag picks this up on its next reconciliation.
       queue();
     }
@@ -201,14 +207,18 @@ export function createController(host) {
     state = contexts.get(key) || emptyState();
     state.spreadResize = spreadResize;
     const screens = outputList();
+    const geometries = screens.map((output) => output.geometry);
     const live = new Map();
-    for (const output of screens) {
+    for (const [index, output] of screens.entries()) {
       const name = outputName(output);
       if (!outputs.has(name)) {
         outputs.set(name, nextOutputId++);
         for (const signal of ["geometryChanged", "scaleChanged"]) connect(output[signal], queue);
       }
-      const geometry = { ...bounds(output), gap: windowGap };
+      const geometry = {
+        ...bounds(output), gap: windowGap,
+        insets: Engine.displayInsets(geometries[index], geometries, displayEdgeGap, doubleDisplayGap),
+      };
       if (geometry.width <= 0 || geometry.height <= 0) continue;
       const id = outputs.get(name);
       const old = state.displays.find((display) => display.id === id);

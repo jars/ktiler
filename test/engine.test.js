@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyAction, createState, fitDisplay, getActiveDisplay, getTiles, isValidState, layoutFits, tilePixels } from "../engine.js";
+import { applyAction, createState, displayInsets, fitDisplay, getActiveDisplay, getTiles, isValidState, layoutFits, tilePixels } from "../engine.js";
 
 test("set-layout can target a specific display without moving the active one", () => {
   const state = applyAction(createState(), { type: "set-layout", id: 2, mode: "horizontal" });
@@ -71,6 +71,38 @@ test("binary uses alternating 50/50 splits", () => {
   ]);
 });
 
+test("only touching display edges share a gap, including offset and stacked monitors", () => {
+  const center = { x: 0, y: 0, width: 1000, height: 800 };
+  const left = { ...center, x: -1000, y: -300 };
+  const top = { ...center, y: -800 };
+  const corner = { ...center, x: 1000, y: 800 };
+  const separate = { ...center, x: 1001 };
+  const screens = [top, corner, center, left, separate];
+  const full = { left: 7, right: 7, top: 7, bottom: 7 };
+  assert.deepEqual(displayInsets(center, screens, 7, true), full);
+  assert.deepEqual(displayInsets(center, screens, 7, false), { ...full, left: 4, top: 4 });
+  assert.equal(displayInsets(left, screens, 7, false).right, 3);
+  assert.equal(displayInsets(top, screens, 7, false).bottom, 3);
+  assert.deepEqual(displayInsets(center, screens.reverse(), 7, false), { ...full, left: 4, top: 4 });
+});
+
+test("all layouts use the inset area for one or many tiles without changing internal spacing", () => {
+  const insets = { left: 8, right: 4, top: 8, bottom: 8 };
+  for (const mode of ["binary", "columns", "horizontal"]) {
+    for (const count of [1, 2, 5, 9]) {
+      const windows = Array.from({ length: count }, (_, i) => i + 1);
+      const [display] = fixture([{ mode, windows, x: -1281, y: 30, width: 1281, height: 771 }]).displays;
+      for (const gap of [0, 1, 7, 16]) {
+        const inset = { ...display, insets, gap };
+        const expected = { ...display, gap, x: -1273, y: 38, width: 1269, height: 755 };
+        for (const tile of getTiles(inset)) {
+          assert.deepEqual(tilePixels(inset, tile), tilePixels(expected, tile));
+        }
+      }
+    }
+  }
+});
+
 test("every internal edge gets exactly one gap and the outer edges stay flush", () => {
   for (const mode of ["binary", "columns", "horizontal"]) {
     for (const gap of [0, 1, 7, 16]) {
@@ -115,6 +147,14 @@ test("fitting accounts for the gap in both minimum and maximum frame sizes", () 
   assert.equal(fitDisplay({ ...display, gap: 8 }, limits), null);
   assert.equal(fitDisplay({ ...display, gap: 6 }, limits), null);
   assert.equal(fitDisplay({ ...display, width: 400, gap: 256 }, new Map()), null);
+  const inset = { ...display, x: -8, y: -8, width: 1013, height: 816,
+    insets: { left: 8, right: 4, top: 8, bottom: 8 } };
+  const constrained = fitDisplay(inset, limits);
+  assert.ok(layoutFits(constrained, limits));
+  assert.deepEqual(getTiles(constrained).map(tile => tilePixels(constrained, tile)),
+    getTiles(fitted).map(tile => tilePixels(fitted, tile)));
+  assert.equal(fitDisplay({ ...inset, width: 1012 }, limits), null);
+  assert.equal(fitDisplay({ ...inset, height: 16, gap: 0 }, new Map()), null);
 });
 
 test("uneven rows honor exact limits and share rounded edges at odd sizes", () => {

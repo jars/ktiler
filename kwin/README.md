@@ -59,9 +59,9 @@ sh dist/install.sh --local
 
 `--local` uses the matching archive under `dist/releases/` and verifies the same
 checksum as the download. Leave ktiler running to test the upgrade prompt.
-Confirm the upgrade, follow the checks, and enter a gap in pixels or press
-**Enter** to keep the displayed value. An identical running installation skips
-activation and the gap prompt.
+Confirm the upgrade, follow the checks, and choose the window and display edge
+gaps. Press **Enter** to keep each displayed value. An identical running
+installation skips activation and the gap prompts.
 
 ## Isolated branding/configuration test
 
@@ -202,8 +202,8 @@ to leave it running unchanged. Press **Enter** to back up the installation and
 settings, unload ktiler, and install the update. Reloading resets session-only
 layouts and may rearrange open windows.
 
-The installer checks for known auto-tilers and shortcut conflicts, offers the
-window gap setting, then re-enables ktiler and verifies its shortcuts. It leaves
+The installer checks for known auto-tilers and shortcut conflicts, offers both
+gap settings, then re-enables ktiler and verifies its shortcuts. It leaves
 other tilers alone and removes conflicting shortcuts only with explicit approval.
 If an approved upgrade fails or you cancel during setup, it tries to restore the
 previous package, settings and shortcuts and start it again. If recovery fails,
@@ -306,15 +306,21 @@ The script's configuration button provides persistent defaults for:
 
 - **Spread resize**, on by default.
 - Initial mode: `binary`, `columns`, or `horizontal`.
-- **Window gap**, 0–256 logical pixels, default **0**. The value is the total
-  space between adjacent frames on the same display. All layouts stay flush
-  with the usable screen edges, including where monitors meet. A single tile
-  fills its work area. The interactive terminal installer offers the same
-  setting before activation. Noninteractive installs keep the saved value.
+- **Window gap** sets the space between tiled windows on the same display.
+- **Display edge gap** leaves space inside each display’s usable area, even
+  for a single tile. Both gaps default to **0** logical pixels.
+- **Double gap between adjacent displays** is checked by default. With an
+  8 px edge gap, each display contributes 8 px where they meet. Uncheck it to
+  share 8 px across both sides. This also works for stacked displays. For odd
+  gaps, the right or lower display gets the extra pixel. A partially shared
+  edge uses the same spacing along its full length.
 - **Debug logging**, off by default. When off, diagnostics never include window
   titles or other user content. When on, diagnostics additionally log window
   titles with their size limits. Rejected-move feedback never includes titles
   and works independently of this setting.
+
+The interactive installer asks about doubling only when the display edge gap
+is above zero. Noninteractive installs keep all saved gap settings.
 
 In **Configure ktiler → Shortcuts**, type or paste one key combination per field
 (for example, `Alt+W`, `Alt+@`, or `Ctrl+Alt+J`). Do not press the keys together:
@@ -323,7 +329,7 @@ triggering it. Clear a field to leave the action unbound. **Reset** discards
 unsaved edits; **Defaults** restores factory settings.
 
 Click **Apply** or **OK**. Saved changes normally take effect without restarting
-ktiler. Changing the gap resizes the current tiles while keeping their preferred
+ktiler. Changing either gap resizes the current tiles while keeping their preferred
 proportions. If paused or resizing, ktiler applies it on resume or when the drag
 ends. The initial layout setting applies only to new displays or desktop contexts. If
 automatic updates are unavailable, use **ktiler → Reload settings** in the window
