@@ -14,6 +14,7 @@ export const locales = [
   { code: "it", slug: "it", ogLocale: "it_IT", nativeName: "Italiano", dir: "ltr", file: "it.json" },
   { code: "ko", slug: "ko", ogLocale: "ko_KR", nativeName: "한국어", dir: "ltr", file: "ko.json" },
   { code: "ru", slug: "ru", ogLocale: "ru_RU", nativeName: "Русский", dir: "ltr", file: "ru.json" },
+  { code: "sv", slug: "sv", ogLocale: "sv_SE", nativeName: "Svenska", dir: "ltr", file: "sv.json" },
 ];
 
 export const defaultLocale = locales[0];

@@ -6,10 +6,52 @@ import subprocess
 import sys
 import tempfile
 
+
+TRAY_I18N = {}  # @@TRAY_I18N@@
+
+EN_TRAY = {
+    "desktopName": "ktiler Tray",
+    "descriptions": {
+        "running": "Tiling is on · Click to pause",
+        "paused": "Tiling is paused · Click to resume",
+        "disabled": "KWin script is disabled · Click to open KWin Scripts",
+        "waiting": "Waiting for ktiler · Click to open KWin Scripts",
+    },
+    "missingPyGObject": "The tray icon needs Python 3 with PyGObject and the Gio typelib.",
+    "installFailed": "Could not install the tray icon: {error}",
+}
+
+
+def detect_lang():
+    raw = (
+        os.environ.get("KTILER_LANG")
+        or os.environ.get("LC_ALL")
+        or os.environ.get("LC_MESSAGES")
+        or os.environ.get("LANG")
+        or ""
+    )
+    raw = raw.split(".", 1)[0].split("@", 1)[0].strip().lower().replace("_", "-")
+    if not raw or raw in ("c", "posix"):
+        return "en"
+    if raw.startswith(("zh-tw", "zh-hk", "zh-mo", "zh-hant")):
+        return "en"
+    if raw == "zh" or raw.startswith(("zh-cn", "zh-sg", "zh-hans")):
+        return "zh-CN"
+    if raw.startswith("pt"):
+        return "pt-BR"
+    base = raw.split("-", 1)[0]
+    if base in TRAY_I18N:
+        return base
+    return "en"
+
+
+ACTIVE_TRAY = TRAY_I18N.get(detect_lang(), EN_TRAY)
+DESCRIPTIONS = ACTIVE_TRAY.get("descriptions", EN_TRAY["descriptions"])
+
 try:
     from gi.repository import Gio, GLib
 except (ImportError, ValueError):
-    sys.exit("The tray icon needs Python 3 with PyGObject and the Gio typelib.")
+    sys.exit(ACTIVE_TRAY.get("missingPyGObject", EN_TRAY["missingPyGObject"]))
 
 
 SERVICE = "org.ktiler.Tray"
@@ -21,12 +63,6 @@ KWIN = "org.kde.KWin"
 ACCEL = "org.kde.kglobalaccel"
 APP = "Desktop Entry"
 LIVE = ("running", "paused")
-DESCRIPTIONS = {
-    "running": "Tiling is on · Click to pause",
-    "paused": "Tiling is paused · Click to resume",
-    "disabled": "KWin script is disabled · Click to open KWin Scripts",
-    "waiting": "Waiting for ktiler · Click to open KWin Scripts",
-}
 
 INTERFACES = Gio.DBusNodeInfo.new_for_xml(f"""<node>
   <interface name="{ITEM}">
@@ -246,7 +282,12 @@ def install():
         return '"' + "".join("\\" + c if c in '"\\$`' else c for c in text) + '"'
 
     entry.set_string(APP, "Type", "Application")
-    entry.set_string(APP, "Name", "ktiler Tray")
+    entry.set_string(APP, "Name", EN_TRAY["desktopName"])
+    for locale_data in TRAY_I18N.values():
+        kde_code = locale_data.get("kdeCode")
+        name = locale_data.get("desktopName")
+        if kde_code and name:
+            entry.set_locale_string(APP, "Name", kde_code, name)
     entry.set_string(APP, "Icon", "ktiler")
     entry.set_string(APP, "Exec", f"/usr/bin/env python3 {argument(tray)}")
     entry.set_string_list(APP, "OnlyShowIn", ["KDE"])
@@ -263,7 +304,7 @@ def main():
         try:
             install()
         except OSError as error:
-            sys.exit(f"Could not install the tray icon: {error}")
+            sys.exit(ACTIVE_TRAY.get("installFailed", EN_TRAY["installFailed"]).format(error=error))
     else:
         if not (data_home() / "kwin/scripts/ktiler/metadata.json").is_file():
             return

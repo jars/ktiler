@@ -4,40 +4,49 @@
 # Generated for ktiler.org by npm run build:kwin. Run as your regular desktop user.
 set -eu
 
+@@SHELL_I18N@@
+
+fmt() {
+    template=$1
+    shift
+    # shellcheck disable=SC2059
+    printf "$template" "$@"
+}
+
 fail() {
     printf 'ktiler: %s\n' "$*" >&2
     exit 1
 }
 
 need() {
-    command -v "$1" >/dev/null 2>&1 || fail "Required command not found: $1. Use Install from File in KWin Scripts instead."
+    command -v "$1" >/dev/null 2>&1 || fail "$(fmt "$M_NEED_CMD" "$1")"
 }
 
 check_session() {
-    requirement='Requires KDE Plasma 6.3 or newer in a Wayland session.'
+    requirement=$M_REQUIREMENT
     [ "${XDG_SESSION_TYPE:-}" = wayland ] ||
-        fail "$requirement Session type: ${XDG_SESSION_TYPE:-unknown}."
+        fail "$requirement $(fmt "$M_SESSION_TYPE" "${XDG_SESSION_TYPE:-unknown}")"
     case ":${XDG_CURRENT_DESKTOP:-}:" in
         *:KDE:*) ;;
-        *) fail "$requirement Current desktop: ${XDG_CURRENT_DESKTOP:-unknown}." ;;
+        *) fail "$requirement $(fmt "$M_CURRENT_DESKTOP" "${XDG_CURRENT_DESKTOP:-unknown}")" ;;
     esac
-    command -v plasmashell >/dev/null 2>&1 || fail "$requirement Could not find plasmashell."
+    command -v plasmashell >/dev/null 2>&1 || fail "$requirement $M_NO_PLASMASHELL"
     plasma_version=$(plasmashell --version 2>/dev/null) ||
-        fail "$requirement Could not read the Plasma version."
+        fail "$requirement $M_NO_PLASMA_VERSION"
     case $plasma_version in
         plasmashell\ *.*) plasma_version=${plasma_version#plasmashell } ;;
-        *) fail "$requirement Could not read the Plasma version." ;;
+        *) fail "$requirement $M_NO_PLASMA_VERSION" ;;
     esac
     major=${plasma_version%%.*}
     minor=${plasma_version#*.}
     minor=${minor%%.*}
     case "$major:$minor" in
-        :*|*:|*:*:*|*[!0-9:]*) fail "$requirement Could not read the Plasma version." ;;
+        :*|*:|*:*:*|*[!0-9:]*) fail "$requirement $M_NO_PLASMA_VERSION" ;;
     esac
     if [ "$major" -gt 6 ] || { [ "$major" -eq 6 ] && [ "$minor" -ge 3 ]; }; then
         return
     fi
-    fail "$requirement Detected Plasma $plasma_version."
+    fail "$requirement $(fmt "$M_DETECTED_PLASMA" "$plasma_version")"
 }
 
 xdg_home() {
@@ -74,24 +83,24 @@ read_enablement() {
 }
 
 check_upgrade() {
-    message='Before updating, restore/pause ktiler, then untick it in System Settings → KWin Scripts and click Apply.'
-    enabled=$(read_enablement) || fail "Could not read ktiler’s enablement. $message"
-    loaded=$(script_loaded) || fail "Could not verify that ktiler is unloaded. Run this in your Plasma Wayland session. $message"
+    message=$M_UPGRADE_HINT
+    enabled=$(read_enablement) || fail "$M_NO_READ_ENABLE $message"
+    loaded=$(script_loaded) || fail "$M_NO_VERIFY_UNLOADED $message"
     case "$enabled:$loaded" in
         false:false) return ;;
         true:true) ;;
-        *) fail "KWin’s configured and running states differ. $message" ;;
+        *) fail "$M_STATE_MISMATCH $message" ;;
     esac
-    [ -t 1 ] || fail "Upgrading a running copy requires an interactive terminal. $message"
+    [ -t 1 ] || fail "$M_NEED_TTY $message"
     for program in python3 busctl kwriteconfig6; do
-        command -v "$program" >/dev/null 2>&1 || fail "Automatic upgrades require $program. $message"
+        command -v "$program" >/dev/null 2>&1 || fail "$(fmt "$M_NEED_UPGRADE_PROG" "$program") $message"
     done
     if run_setup --confirm-upgrade "$installed" "$version"; then
         live_upgrade=true
     else
         # Declining the prompt leaves the running installation entirely alone.
         [ "$?" -ne 2 ] || exit 0
-        fail "Could not confirm the upgrade. $message"
+        fail "$M_NO_CONFIRM_UPGRADE $message"
     fi
 }
 
@@ -101,9 +110,9 @@ cleanup() {
     # The setup helper arms recovery before disabling ktiler and disarms it
     # once the new script and its shortcuts have been verified.
     if [ -f "$temporary/restart" ]; then
-        printf '\nRestoring the previous ktiler installation...\n' >&2
+        printf '\n%s\n' "$M_RESTORING_PREV" >&2
         run_setup --restore-upgrade "$backup" "$installed" "$icon" "$launcher" "$replacing" ||
-            printf 'ktiler: Automatic recovery failed. Check KWin Scripts and the backup: %s\n' "$backup" >&2
+            printf 'ktiler: %s\n' "$(fmt "$M_RECOVERY_FAILED" "$backup")" >&2
     fi
     rm -rf -- "$temporary"
 }
@@ -111,20 +120,19 @@ cleanup() {
 prepare_fresh_install() {
     # KDE can keep the enable flag after uninstalling a script. Do not expose
     # its replacement to KWin until the wizard can run the checks.
-    enabled=$(read_enablement) || fail "Could not read ktiler’s enablement."
+    enabled=$(read_enablement) || fail "$M_NO_READ_ENABLE"
     case "$enabled" in
         false) return ;;
         true) ;;
-        *) fail "Could not read ktiler’s enablement." ;;
+        *) fail "$M_NO_READ_ENABLE" ;;
     esac
-    loaded=$(script_loaded) || fail "Could not verify that ktiler is unloaded. Run this from your Plasma session."
-    [ "$loaded" = false ] ||
-        fail "KWin is still running the removed copy of ktiler. Log out and back in before reinstalling."
+    loaded=$(script_loaded) || fail "$M_NO_VERIFY_UNLOADED"
+    [ "$loaded" = false ] || fail "$M_STILL_RUNNING_REMOVED"
     need kwriteconfig6
     kwriteconfig6 --file kwinrc --group Plugins --key ktilerEnabled --type bool false ||
-        fail "Could not clear ktiler’s leftover enable setting. See the backup above."
-    [ "$(read_enablement)" = false ] || fail "Could not verify that ktiler is disabled. See the backup above."
-    printf 'Cleared the enable setting left by the previous installation.\n'
+        fail "$M_NO_CLEAR_ENABLE"
+    [ "$(read_enablement)" = false ] || fail "$M_NO_VERIFY_DISABLED"
+    printf '%s\n' "$M_CLEARED_ENABLE"
 }
 
 has_system_package() (
@@ -145,13 +153,13 @@ KTILER_SETUP
 setup_desktop() {
     for program in python3 busctl kreadconfig6 kwriteconfig6; do
         if ! command -v "$program" >/dev/null 2>&1; then
-            warning='⚠ SETUP NOT FINISHED — ktiler is installed, but its activation could not be verified.'
+            warning=$M_SETUP_NOT_VERIFIED
             if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ "${NO_COLOR+x}" != x ]; then
                 printf '\n\033[33m%s\033[0m\n' "$warning"
             else
                 printf '\n%s\n' "$warning"
             fi
-            printf 'Automatic setup requires %s.\nTo enable manually: System Settings → KWin Scripts → tick ktiler → Apply.\n' "$program"
+            printf '%s\n%s\n' "$(fmt "$M_AUTO_SETUP_NEEDS" "$program")" "$M_MANUAL_ENABLE"
             return
         fi
     done
@@ -165,23 +173,35 @@ install_tray() {
 KTILER_TRAY
         then
             if python3 "$temporary/tray.py" --install; then
-                printf 'Installed the ktiler system tray toggle.\n'
+                printf '%s\n' "$M_TRAY_INSTALLED"
                 return
             fi
         fi
     fi
-    printf 'Skipped the optional system tray toggle. ktiler works without it.\n' >&2
+    printf '%s\n' "$M_TRAY_SKIPPED" >&2
+}
+
+install_locales() {
+    if [ -d "$candidate/contents/locale" ]; then
+        for mo in "$candidate"/contents/locale/*/LC_MESSAGES/kwin_script_ktiler.mo; do
+            [ -f "$mo" ] || continue
+            rel=${mo#"$candidate/contents/"}
+            mkdir -p -- "$XDG_DATA_HOME/$(dirname -- "$rel")"
+            install -m 644 -- "$mo" "$XDG_DATA_HOME/$rel"
+        done
+    fi
 }
 
 main() {
-    [ "$(id -u)" -ne 0 ] || fail 'Run as your normal user, without sudo.'
+    init_messages
+    [ "$(id -u)" -ne 0 ] || fail "$M_NO_SUDO"
     check_session
     for command in sha256sum kpackagetool6 diff; do need "$command"; done
 
     download_url='@@DOWNLOAD_URL@@'
     archive_sha256='@@ARCHIVE_SHA256@@'
     version='@@VERSION@@'
-    case $download_url in https://ktiler.org/releases/*) ;; *) fail 'Use the generated installer from ktiler.org.' ;; esac
+    case $download_url in https://ktiler.org/releases/*) ;; *) fail "$M_USE_GENERATED" ;; esac
 
     XDG_DATA_HOME=$(xdg_home "${XDG_DATA_HOME:-}" .local/share)
     XDG_CONFIG_HOME=$(xdg_home "${XDG_CONFIG_HOME:-}" .config)
@@ -193,62 +213,62 @@ main() {
     icon=$theme/256x256/apps/ktiler.png
     launcher=$XDG_DATA_HOME/applications/org.ktiler.Settings.desktop
 
-    temporary=$(mktemp -d) || fail 'Could not create a temporary directory.'
+    temporary=$(mktemp -d) || fail "$M_NO_TMPDIR"
     trap cleanup EXIT
     trap 'exit 1' HUP INT TERM
     archive=$temporary/ktiler.kwinscript
     if [ "$#" -eq 1 ] && [ "$1" = --local ]; then
         cp -- "$(dirname -- "$0")/releases/$version/ktiler.kwinscript" "$archive" ||
-            fail 'Could not find the matching local release. Run npm run build:kwin first.'
+            fail "$M_NO_LOCAL_RELEASE"
     elif [ "$#" -eq 0 ]; then
         need curl
         curl -qfsSL --proto '=https' --connect-timeout 15 --max-time 120 -o "$archive" "$download_url" ||
-            fail 'Could not download the release archive. Try again from ktiler.org.'
+            fail "$M_DOWNLOAD_FAILED"
     else
-        fail 'Usage: sh install.sh [--local]'
+        fail "$M_USAGE"
     fi
     printf '%s  %s\n' "$archive_sha256" "$archive" | sha256sum --check --status ||
-        fail 'Release checksum mismatch. Nothing was installed; try again from ktiler.org.'
+        fail "$M_CHECKSUM_MISMATCH"
 
     # Let KPackage unpack and validate the archive without touching the live package or session bus.
     staged_root=$temporary/staged
     mkdir -p -- "$staged_root"
     DBUS_SESSION_BUS_ADDRESS=unix:path="$temporary/no-session-bus" \
         kpackagetool6 --type=KWin/Script --packageroot "$staged_root" --install "$archive" >/dev/null ||
-        fail 'KPackage could not unpack the release. Make sure KWin is installed.'
+        fail "$M_KPACKAGE_UNPACK_FAILED"
     candidate=$staged_root/ktiler
     [ -f "$candidate/contents/images/ktiler-icon.png" ] &&
-        [ -f "$candidate/contents/ui/org.ktiler.Settings.desktop" ] || fail 'The release is missing its icon or launcher.'
+        [ -f "$candidate/contents/ui/org.ktiler.Settings.desktop" ] || fail "$M_MISSING_ASSETS"
 
     action=--install
     live_upgrade=false
     replacing=false
-    [ ! -L "$installed" ] || fail "Refusing to replace a symlink: $installed"
+    [ ! -L "$installed" ] || fail "$(fmt "$M_REFUSE_SYMLINK" "$installed")"
     if [ -e "$installed" ]; then
-        [ -d "$installed" ] || fail "Not a package directory: $installed"
+        [ -d "$installed" ] || fail "$(fmt "$M_NOT_PACKAGE_DIR" "$installed")"
         if diff -qr --no-dereference -- "$installed" "$candidate" >/dev/null; then
             action=
         else
-            [ "$?" -eq 1 ] || fail 'Could not compare the installed package with the release.'
+            [ "$?" -eq 1 ] || fail "$M_COMPARE_FAILED"
             check_upgrade
             action=--upgrade
         fi
     elif has_system_package; then
-        fail 'A system-wide ktiler package is already installed. Update it through the same package manager instead.'
+        fail "$M_SYSTEM_PACKAGE"
     fi
 
     backup_root=$XDG_STATE_HOME/ktiler/backups
     mkdir -p -- "$backup_root"
-    backup=$(mktemp -d "$backup_root/web-XXXXXXXX") || fail 'Could not create a backup directory.'
+    backup=$(mktemp -d "$backup_root/web-XXXXXXXX") || fail "$M_NO_BACKUP_DIR"
     for source in "$installed" "$icon" "$launcher" "$XDG_CONFIG_HOME/kwinrc" "$XDG_CONFIG_HOME/kglobalshortcutsrc" \
         "$XDG_DATA_HOME/ktiler/tray.py" "$XDG_CONFIG_HOME/autostart/org.ktiler.Tray.desktop"; do
         if [ -e "$source" ] || [ -L "$source" ]; then cp -pPR -- "$source" "$backup/"; fi
     done
-    printf 'Backup: %s\n' "$backup"
+    printf '%s\n' "$(fmt "$M_BACKUP_LINE" "$backup")"
 
     if [ "$live_upgrade" = true ]; then
         [ ! -L "$installed" ] && [ -d "$backup/ktiler" ] && [ ! -L "$backup/ktiler" ] ||
-            fail 'The installed package changed during setup. Run the installer again.'
+            fail "$M_PACKAGE_CHANGED"
         run_setup --stop-for-upgrade "$temporary/restart"
         replacing=true
     elif [ "$action" = --install ]; then
@@ -260,21 +280,22 @@ main() {
             cat "$temporary/package.log" >&2
             if [ "$action" = --upgrade ] && [ "$live_upgrade" = false ] && [ ! -e "$installed" ] && [ ! -L "$installed" ]; then
                 if cp -pPR -- "$backup/ktiler" "$installed"; then
-                    printf 'Restored the previous ktiler package.\n' >&2
+                    printf '%s\n' "$M_RESTORED_PREV_PKG" >&2
                 fi
             fi
-            fail "KPackage failed. See backup: $backup"
+            fail "$(fmt "$M_KPACKAGE_FAILED" "$backup")"
         fi
         if [ "$live_upgrade" = true ]; then
             diff -qr --no-dereference -- "$installed" "$candidate" >/dev/null ||
-                fail 'The installed package does not match the verified release.'
+                fail "$M_VERIFY_MATCH_FAILED"
         fi
     fi
     mkdir -p -- "$theme/256x256/apps" "$XDG_DATA_HOME/applications"
     install -m 644 -- "$candidate/contents/images/ktiler-icon.png" "$icon"
     install -m 644 -- "$candidate/contents/ui/org.ktiler.Settings.desktop" "$launcher"
+    install_locales
     touch -- "$theme"
-    printf 'Installed ktiler %s and its Settings launcher.\n' "$version"
+    printf '%s\n' "$(fmt "$M_INSTALLED_SUMMARY" "$version")"
     if [ "$live_upgrade" = true ]; then
         # Keep the existing tray and its autostart preference until commit.
         run_setup "$backup" "$temporary/restart"

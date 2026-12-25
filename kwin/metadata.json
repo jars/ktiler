@@ -3,6 +3,17 @@
     "Id": "ktiler",
     "Name": "ktiler",
     "Description": "Keyboard-driven window tiling for KDE, with flexible layouts and seamless resizing.",
+    "Description[de]": "Tastaturgesteuertes Window-Tiling für KDE mit flexiblen Layouts und nahtloser Größenänderung.",
+    "Description[es]": "Mosaico de ventanas controlado por teclado para KDE, con diseños flexibles y redimensionamiento fluido.",
+    "Description[pt_BR]": "Mosaico de janelas controlado pelo teclado para KDE, com layouts flexíveis e redimensionamento fluido.",
+    "Description[fr]": "Pavage de fenêtres au clavier pour KDE, avec dispositions flexibles et redimensionnement fluide.",
+    "Description[zh_CN]": "面向 KDE 的键盘驱动自动平铺窗口脚本，支持灵活布局与无缝调整大小。",
+    "Description[ja]": "柔軟なレイアウトとシームレスなリサイズを備えた KDE 向けキーボード駆動ウィンドウタイリング。",
+    "Description[pl]": "Kafelkowanie okien sterowane klawiaturą dla KDE, z elastycznymi układami i płynną zmianą rozmiaru.",
+    "Description[it]": "Affiancamento finestre da tastiera per KDE, con layout flessibili e ridimensionamento fluido.",
+    "Description[ko]": "유연한 레이아웃과 매끄러운 크기 조절을 지원하는 KDE용 키보드 중심 창 타일링.",
+    "Description[ru]": "Тайлинг окон с клавиатуры для KDE с гибкими раскладками и плавным изменением размеров.",
+    "Description[sv]": "Tangentbordsdriven fönstertiling för KDE med flexibla layouter och följsam storleksändring.",
     "Icon": "ktiler",
     "Version": "0.1.61",
     "Authors": [
@@ -21,5 +32,6 @@
   "X-Plasma-API": "javascript",
   "X-Plasma-MainScript": "code/main.js",
   "KPackageStructure": "KWin/Script",
-  "X-KDE-ConfigModule": "kwin/effects/configs/kcm_kwin4_genericscripted"
+  "X-KDE-ConfigModule": "kwin/effects/configs/kcm_kwin4_genericscripted",
+  "X-KWin-Config-TranslationDomain": "kwin_script_ktiler"
 }

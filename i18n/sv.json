@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "switcherLabel": "Språk",
+    "footerLanguagesLabel": "Språk"
+  },
+  "banner": {
+    "message": "Den här sidan finns även på svenska.",
+    "action": "Byt till svenska",
+    "dismiss": "Stäng språkförslag"
+  },
+  "nav": {
+    "skipToContent": "Hoppa till innehåll",
+    "homeAriaLabel": "ktiler startsida",
+    "mainLabel": "Huvudmeny",
+    "footerLabel": "Sidfot",
+    "home": "Hem",
+    "install": "Installera/Uppdatera",
+    "simulator": "Simulator",
+    "help": "Hjälp",
+    "github": "GitHub",
+    "license": "MIT-licens",
+    "credits": "Bildkreditering",
+    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Skapad med <span role=\"img\" aria-label=\"kärlek\">♡</span> för KDE-gemenskapen."
+  },
+  "home": {
+    "title": "ktiler — Automatisk fönstertiling för KDE Plasma",
+    "description": "ktiler ordnar dina fönster automatiskt på KDE Plasma 6.3 eller nyare med Wayland. Installera via terminal eller Systeminställningar, eller testa direkt i webbläsaren.",
+    "schemaAppDescription": "Ett gratis KWin-skript med öppen källkod som automatiskt ordnar fönster i rutor på KDE Plasma.",
+    "schemaRequirements": "KDE Plasma 6.3 eller nyare i en Wayland-session",
+    "schemaSourceName": "ktilers källkod",
+    "heroTitle": "Automatisk fönstertiling för KDE Plasma",
+    "tagline": "Gör plats för nästa fönster.",
+    "ledeHtml": "Öppna ett fönster så ordnar <strong>ktiler</strong> automatiskt om de andra för att ge plats. Det är ett gratis KWin-skript med öppen källkod för det Plasma-skrivbord du redan använder.",
+    "installCtaHtml": "Installera <strong>ktiler</strong>",
+    "tryBrowser": "Testa i webbläsaren",
+    "compatibility": "För KDE Plasma 6.3 eller nyare på Wayland, inklusive Kubuntu 26.04 LTS.",
+    "layoutsTitle": "Välj hur fönster passar ihop",
+    "layoutsBody": "Placera appar sida vid sida, stapla dem på höjden eller dela upp skärmen i nästlade rutor. Dra i en delad kant för att ge ett fönster mer utrymme.",
+    "layoutSplits": "Uppdelning",
+    "layoutColumns": "Kolumner",
+    "layoutRows": "Rader",
+    "monitorsTitle": "Flytta ett fönster till nästa skärm",
+    "monitorsBodyHtml": "Använd {chord} med en riktningstangent för att byta plats på fönster. Vid skärmkanten flyttar samma genväg fönstret till nästa skärm i den riktningen. Du kan ändra alla genvägar.",
+    "directionKeysLabel": "Riktningstangenter",
+    "dirUp": "Upp",
+    "dirLeft": "Vänster",
+    "dirDown": "Ner",
+    "dirRight": "Höger",
+    "tryMovingSimulator": "Testa att flytta ett fönster i simulatorn",
+    "display1": "Skärm 1",
+    "display2": "Skärm 2",
+    "installTitleHtml": "Installera eller uppdatera <strong>ktiler</strong>",
+    "installRequirementsHtml": "Kräver KDE Plasma 6.3 eller nyare i en Wayland-session. <a href=\"{compatHref}\">Kontrollera kompatibilitet</a>.",
+    "terminalHeading": "Installera från en terminal",
+    "recommended": "Rekommenderat",
+    "terminalP1Html": "Installationsprogrammet säkerhetskopierar befintliga inställningar och lägger till <strong>ktiler Settings</strong> i programstartaren. Det kontrollerar din Plasma-session och letar efter andra tiling-skript och genvägskonflikter innan ktiler aktiveras.",
+    "terminalP2": "Kör samma kommando för att uppdatera. Om ktiler redan körs frågar installationsprogrammet innan det tillfälligt inaktiveras.",
+    "terminalP3Html": "Det lägger även till en <strong>ikon i systembrickan</strong>: se direkt om tiling är aktiv eller pausad och klicka för att växla.",
+    "terminalP4Html": "Att aktivera ktiler kan ordna om öppna fönster. Kör utan <code>sudo</code>:",
+    "terminalBarTitle": "Terminal",
+    "copyCommand": "Kopiera kommando",
+    "readScript": "Läs installationsskriptet",
+    "noscriptCopy": "Markera kommandot för att kopiera det manuellt.",
+    "fileHeading": "Installera från fil",
+    "fileP1Html": "Ingen terminal behövs. Detta installerar ktiler utan ikonen i systembrickan. För att ändra inställningar, klicka på <strong>Anpassa</strong> under <strong>KWin-skript</strong>.",
+    "fileNoteHtml": "<strong>Uppdaterar du från en fil?</strong> Återställ eller pausa ktiler, avmarkera det i <strong>KWin-skript</strong> och klicka på <strong>Verkställ</strong> innan du installerar uppdateringen.",
+    "fileStepsHtml": [
+      "<a href=\"/ktiler.kwinscript\" download>Ladda ner <strong>ktiler.kwinscript</strong></a>.",
+      "Öppna <strong>Systeminställningar</strong> och sök efter <strong>KWin-skript</strong>.",
+      "Välj <strong>Installera från fil…</strong> och välj den nedladdade filen.",
+      "Kryssa i <strong>ktiler</strong> och klicka på <strong>Verkställ</strong> för att börja."
+    ]
+  },
+  "help": {
+    "title": "ktiler Hjälp: KDE Plasma-kompatibilitet, installation och genvägar",
+    "description": "Kontrollera om ditt KDE Plasma-skrivbord kan köra ktiler, slutför konfigurationen och lär dig genvägarna för att flytta fönster, byta layout och pausa tiling.",
+    "schemaHeadline": "ktiler hjälp",
+    "schemaDescription": "Kompatibilitet, konfiguration, tangentbordsgenvägar, layouter och storleksändring för ktiler på KDE Plasma.",
+    "h1": "ktiler hjälp",
+    "onThisPageLabel": "På den här sidan",
+    "toc": {
+      "compatibility": "Kompatibilitet",
+      "setup": "Installation",
+      "shortcuts": "Genvägar",
+      "layouts": "Layouter",
+      "gaps": "Mellanrum",
+      "spreadResize": "Fördelad storleksändring",
+      "pause": "Pausa eller ta bort"
+    },
+    "compatibility": {
+      "title": "KDE Plasma-kompatibilitet",
+      "leadHtml": "<strong>ktiler kräver KDE Plasma 6.3 eller nyare i en Wayland-session.</strong> Plasma 5 och X11-sessioner stöds inte.",
+      "releasesHeading": "Vilka distributioner uppfyller kraven?",
+      "releasesHtml": [
+        "<strong>Kubuntu 26.04 LTS eller nyare:</strong> 26.04 LTS levereras med Plasma 6.6 och använder Wayland som standard. Kubuntu 24.04 LTS använder Plasma 5.27 och uppfyller inte kravet.",
+        "<strong>Fedora KDE Plasma Desktop eller Kinoite:</strong> Använd en version som stöds aktivt. Det gäller KDE-utgåvorna, inte Fedora Workstation.",
+        "<strong>KDE neon:</strong> Använd en fullt uppdaterad User Edition. Neon uppdaterar Plasma oberoende av sin Ubuntu LTS-bas.",
+        "<strong>openSUSE Leap 16.0 eller nyare:</strong> Välj KDE Plasma vid installationen. Leap 16.0 har Plasma 6.4 med Wayland-session.",
+        "<strong>Debian 13 eller nyare:</strong> Välj KDE Plasma vid installationen. Debian 13 har Plasma 6.3.",
+        "<strong>openSUSE Tumbleweed eller Arch Linux:</strong> Använd en fullt uppdaterad KDE Plasma-installation."
+      ],
+      "checkHeading": "Kontrollera ditt system",
+      "checkGuiHtml": "Sök efter <strong>Om det här systemet</strong> i Systeminställningar. Kontrollera <strong>KDE Plasma-version: 6.3 eller nyare</strong> och <strong>Grafikplattform: Wayland</strong>.",
+      "checkCliIntro": "Eller kör dessa kommandon i en terminal i din skrivbordssession:",
+      "checkCliOutroHtml": "Första raden visar din distribution. De andra två ska visa Plasma 6.3 eller nyare och <code>Session: wayland</code>.",
+      "nextLinksHtml": "<a href=\"{installHref}\">Se installationssteg</a> eller <a href=\"{simulatorHref}\">testa webbläsarsimulatorn</a>. Simulatorn kräver inte KDE och ändrar inte ditt skrivbord."
+    },
+    "setup": {
+      "title": "Slutför konfigurationen",
+      "paragraphsHtml": [
+        "Terminalinstallationsprogrammet aktiverar ktiler efter att ha kontrollerat kända automatiska tiling-skript och konflikter med globala genvägar. Aktivering kan ordna om öppna fönster. Installationsprogrammet stänger inte av andra tiler-skript och tar inte bort genvägar utan ditt godkännande.",
+        "Installationsprogrammet frågar om <a href=\"#window-gap\">mellanrum mellan fönster och skärmkanter</a>. Tryck på <strong>Retur</strong> för att behålla det visade värdet.",
+        "<strong>För att uppdatera:</strong> Spara ditt arbete och kör <a href=\"{installHref}\">terminalkommandot</a> igen. Om ktiler redan körs, tryck <strong>Retur</strong> för att godkänna uppdateringen eller <strong>N</strong> för att lämna det oförändrat. Programmet säkerhetskopierar dina filer, inaktiverar ktiler tillfälligt och aktiverar det igen efteråt. Omladdning återställer sessionslayouter och kan flytta öppna fönster.",
+        "Om du avbryter eller om uppdateringen misslyckas efter att ktiler stoppats försöker installationsprogrammet återställa och starta om föregående version. Om återställningen misslyckas, kontrollera <strong>KWin-skript</strong> och sökvägen till säkerhetskopian som skrevs ut i terminalen.",
+        "<strong>Om installationen stannar:</strong> Inaktivera andra auto-tilers under <strong>KWin-skript</strong> eller <strong>Skrivbordseffekter</strong>. Vid en genvägskonflikt ändrar du bindningen i <strong>ktiler-inställningar → Genvägar</strong> eller <strong>Systeminställningar → Genvägar</strong>. KDE:s inbyggda fönsterfästning och ruteditor är inte separata auto-tilers.",
+        "<strong>Aktivera manuellt:</strong> Öppna <strong>Systeminställningar → KWin-skript</strong>, kryssa i <strong>ktiler</strong> och klicka på <strong>Verkställ</strong>. Detta steg krävs också efter <strong>Installera från fil…</strong>. Om ktiler inte syns i listan, stäng och öppna Systeminställningar igen.",
+        "<strong>Systembricka:</strong> Terminalinstallationsprogrammet lägger till en ikon i systembrickan när Python 3 med PyGObject och Gio finns tillgängligt. Klicka på den för att pausa eller återuppta tiling. Om ktiler är inaktiverat i Systeminställningar öppnar den grå ikonen <strong>KWin-skript</strong> istället. Den fristående <code>.kwinscript</code>-filen installerar ingen systembricksikon."
+      ]
+    },
+    "shortcuts": {
+      "title": "Genvägar",
+      "directionsText": "Använd W, A, S eller D för att välja riktning. Vid skärmkanten flyttar bytet fönstret till nästa skärm.",
+      "wasdAriaLabel": "Riktningstangenter: W upp, A vänster, S ner, D höger",
+      "directionKeySuffix": "riktningstangent",
+      "rows": {
+        "focus": "Fokusera ett fönster",
+        "swap": "Byt plats eller flytta fönster",
+        "binary": "Binär layout",
+        "columns": "Kolumnlayout",
+        "rows": "Radlayout",
+        "rotateRight": "Rotera åt höger",
+        "rotateLeft": "Rotera åt vänster",
+        "pause": "Pausa / återuppta tiling"
+      },
+      "notesHtml": [
+        "Använd siffertangenterna i den översta raden för att byta layout. Om en genväg inte passar din tangentbordslayout kan du ändra den under Anpassa.",
+        "Öppna <strong>ktiler-inställningar</strong> från programstartaren, eller klicka på <strong>Anpassa</strong> bredvid <strong>ktiler</strong> i <strong>KWin-skript</strong>. På fliken <strong>Genvägar</strong> skriver eller klistrar du in en kombination som text, till exempel <code>Alt+W</code>. Töm ett fält för att ta bort genvägen och klicka på <strong>Verkställ</strong>.",
+        "Om en sparad ändring inte slår igenom direkt, öppna fönstermenyn med {altF3} och välj <strong>ktiler → Reload settings</strong>."
+      ]
+    },
+    "layouts": {
+      "title": "Layouter",
+      "paragraphsHtml": [
+        "<strong>Binär</strong> delar upp skärmen i nästlade rutor. <strong>Kolumner</strong> placerar fönster sida vid sida. <strong>Rader</strong> staplar dem på höjden. Varje skärm kan ha sin egen layout.",
+        "Dra i den delade kanten mellan två fönster för att ändra storlek på rutorna. Under <strong>Anpassa ktiler → Allmänt</strong> väljer du standardlayouten."
+      ]
+    },
+    "windowGap": {
+      "title": "Mellanrum",
+      "paragraphsHtml": [
+        "Under <strong>ktiler-inställningar → Allmänt</strong> anger du <strong>Fönstermellanrum</strong> för avståndet mellan rutor och <strong>Skärmkantsmellanrum</strong> för marginalen runt varje skärms arbetsyta. Båda har standardvärdet <strong>0 px</strong>. Klicka på <strong>Verkställ</strong> för att se ändringen.",
+        "Med 8 px kantmellanrum blir avståndet 16 px mellan fönster där två skärmar möts. Avmarkera <strong>Dubbla mellanrum mellan intilliggande skärmar</strong> för att behålla 8 px."
+      ]
+    },
+    "spreadResize": {
+      "title": "Fördelad storleksändring (Spread Resize)",
+      "paragraphsHtml": [
+        "När du ändrar storlek på en ruta i Rader eller Kolumner fördelar Spread Resize ändringen jämnt mellan fönstren på andra sidan kanten. När alternativet är av ändras bara de två intilliggande rutorna. Binära uppdelningar justerar alltid båda grenarna.",
+        "Ställ in standardvärdet i <strong>Anpassa ktiler → Allmänt</strong> eller växla det för den aktuella sessionen i fönsterundermenyn för <strong>ktiler</strong>."
+      ]
+    },
+    "pause": {
+      "titleHtml": "Pausa eller ta bort <strong>ktiler</strong>",
+      "paragraphsHtml": [
+        "Tryck på {altShiftK} för att pausa tiling utan att flytta dina fönster. Tryck igen för att återuppta.",
+        "Från ett vanligt fönster trycker du på {altF3} och väljer <strong>Utökningar → ktiler</strong> för att pausa, återuppta eller återställa ursprungliga fönsterpositioner där det går. För att inaktivera ktiler helt avmarkerar du det i KWin-skript och klickar på <strong>Verkställ</strong>."
+      ]
+    }
+  },
+  "simulator": {
+    "title": "Simulator för fönstertiling i KDE Plasma — ktiler",
+    "description": "Testa automatisk fönstertiling för KDE Plasma i din webbläsare. Byt layouter, ändra storlek på rutor och flytta fönster mellan skärmar utan att installera ktiler.",
+    "schemaName": "ktiler simulator",
+    "schemaDescription": "Testa ktilers layouter, ändra storlek på rutor och flytta fönster mellan simulerade skärmar. Varken KDE eller installation krävs.",
+    "h1": "Simulator för fönstertiling",
+    "intro": "Testa ktilers layouter och flytta fönster mellan simulerade skärmar. Du behöver varken KDE eller installation, och demon ändrar inte ditt skrivbord.",
+    "hintHtml": "Klicka på valfritt fönster för att aktivera det, använd genvägarna <span class=\"shortcuts-right\">till höger</span><span class=\"shortcuts-below\">nedan</span> eller dra i rutkanterna för att ändra storlek.",
+    "workspaceLabel": "Skärmyta",
+    "tryIt": "Testa",
+    "shortcutsTitle": "Genvägar",
+    "shortcutsHint": "Klicka på en åtgärd om ditt skrivbord eller din webbläsare fångar upp genvägen."
+  },
+  "runtime": {
+    "copy": {
+      "copied": "Kopierat",
+      "manualFallback": "Kunde inte kopiera. Markera kommandot och kopiera det manuellt.",
+      "selectedManual": "Kommandot markerat. Kopiera det manuellt."
+    },
+    "modes": {
+      "binary": "Binär",
+      "columns": "Kolumner",
+      "horizontal": "Rader",
+      "layoutDescription": "{mode}-layout"
+    },
+    "display": {
+      "name": "Skärm {n}",
+      "activate": "Aktivera skärm {n}",
+      "empty": "Tom",
+      "resizeVertical": "Ändra storlek på vertikal kant på skärm {n}",
+      "resizeHorizontal": "Ändra storlek på horisontell kant på skärm {n}",
+      "resizeTitle": "Dra för att ändra storlek på intilliggande rutor"
+    },
+    "directions": {
+      "up": "Upp",
+      "left": "Vänster",
+      "down": "Ner",
+      "right": "Höger"
+    },
+    "shortcutGroups": {
+      "focus": "Fokus",
+      "move": "Flytta",
+      "layout": "Layout",
+      "rotate": "Rotera",
+      "rotateRight": "Höger",
+      "rotateLeft": "Vänster"
+    },
+    "tutorial": {
+      "focusUp": "Fokusera {window} ovanför.",
+      "focusLeft": "Fokusera {window} till vänster.",
+      "focusDown": "Fokusera {window} nedanför.",
+      "focusRight": "Fokusera {window} till höger.",
+      "moveSelectedUp": "Flytta {window} uppåt till Skärm {display}.",
+      "moveSelectedLeft": "Flytta {window} åt vänster till Skärm {display}.",
+      "moveSelectedDown": "Flytta {window} nedåt till Skärm {display}.",
+      "moveSelectedRight": "Flytta {window} åt höger till Skärm {display}.",
+      "moveUnselectedUp": "Välj {window} och flytta sedan uppåt till Skärm {display}.",
+      "moveUnselectedLeft": "Välj {window} och flytta sedan åt vänster till Skärm {display}.",
+      "moveUnselectedDown": "Välj {window} och flytta sedan nedåt till Skärm {display}.",
+      "moveUnselectedRight": "Välj {window} och flytta sedan åt höger till Skärm {display}."
+    },
+    "status": {
+      "minDisplaySize": "Minsta skärmstorlek: 320 × 240.",
+      "noActiveWindow": "Inget aktivt fönster.",
+      "selectedWindow": "Valde fönster {window}.",
+      "swappedWindows": "Bytte plats på fönster {first} och {second}.",
+      "noDisplayUp": "Ingen skärm ovanför.",
+      "noDisplayLeft": "Ingen skärm till vänster.",
+      "noDisplayDown": "Ingen skärm nedanför.",
+      "noDisplayRight": "Ingen skärm till höger.",
+      "displayEmpty": "Skärm {display} är tom.",
+      "movedWindow": "Fönster {window} → skärm {display}.",
+      "rotatedClockwise": "Roterade medurs.",
+      "rotatedCounterclockwise": "Roterade moturs."
+    },
+    "apps": {
+      "names": {
+        "terminal": "Terminal",
+        "code": "Kodredigerare",
+        "browser": "Chrome",
+        "solitaire": "Patiens",
+        "sheet": "Kalkylark",
+        "image": "Bildredigerare",
+        "files": "Filhanterare",
+        "notes": "Anteckningar",
+        "music": "Musikspelare",
+        "calendar": "Kalender"
+      },
+      "numbered": "{name} {n}",
+      "browserTabShopping": "Fönstershopping",
+      "browserTabVim": "Hur man avslutar Vim",
+      "browserNav": ["Hem", "Installera", "Simulator", "Hjälp", "GitHub"],
+      "browserTitle": "Automatisk fönstertiling för KDE Plasma",
+      "browserTagline": "Gör plats för nästa fönster.",
+      "browserInstall": "Installera ktiler",
+      "sheetRows": ["Plan", "Utkast", "Granska"],
+      "filesHome": "Hem",
+      "filesNav": ["Hem", "Senaste", "Projekt"],
+      "filesFolders": ["Resurser", "Dokument", "Tester", "Layouter", "Teman", "Noter"],
+      "notesTitle": "Layoutidéer",
+      "musicTrack": "Blå timmen",
+      "musicGenre": "Instrumentalt",
+      "calendarMonth": "Juni 2026",
+      "calendarDays": ["M", "T", "O", "T", "F", "L", "S"]
+    }
+  },
+  "llms": {
+    "summary": "ktiler är ett gratis KWin-skript med öppen källkod som automatiskt ordnar fönster i rutor på KDE Plasma.",
+    "intro": "Skrivbordsskriptet kräver KDE Plasma 6.3 eller nyare i en Wayland-session.\nPlasma 5 och X11 stöds inte. ktiler stöder separata layouter per skärm,\nstorleksändring via delade kanter och anpassningsbara genvägar för att fokusera,\nbyta plats och flytta fönster mellan skärmar. Webbläsarsimulatorn kräver ingen\ninstallation och ändrar inte ditt skrivbord.",
+    "getStartedHeading": "Kom igång",
+    "installTitle": "Installera ktiler",
+    "installDesc": "Installationsalternativ via terminal och Systeminställningar.",
+    "compatTitle": "Kontrollera kompatibilitet",
+    "compatDesc": "Distributioner som stöds och hur du kontrollerar Plasma-version och sessionstyp.",
+    "helpTitle": "Läs hjälpguiden",
+    "helpDesc": "Installation, tangentbordsgenvägar, layouter, storleksändring samt hur man pausar eller inaktiverar tiling.",
+    "simulatorTitle": "Testa webbläsarsimulatorn",
+    "simulatorDesc": "Öva på tiling och fönsterflytt utan att installera ktiler.",
+    "sourceHeading": "Källkod och support",
+    "sourceTitle": "Källkod",
+    "sourceDesc": "Projektets källkod och utvecklardokumentation.",
+    "issuesTitle": "Rapportera ett problem",
+    "issuesDesc": "Felrapporter och funktionsförslag.",
+    "contactTitle": "Kontakta Jordan Arsenault",
+    "contactDesc": "Frågor och feedback (`jordan@ktiler.org`).",
+    "licenseTitle": "MIT-licens",
+    "licenseDesc": "Projektets programvarulicens.",
+    "languagesHeading": "Språk"
+  }
+}

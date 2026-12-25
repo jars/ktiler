@@ -3,6 +3,7 @@
 #include <KConfigDialogManager>
 #include <KConfigGroup>
 #include <KConfigLoader>
+#include <KLocalizedString>
 #include <KLocalizedTranslator>
 #include <KPluginMetaData>
 #include <KSharedConfig>
@@ -127,6 +128,50 @@ static void testKWinLoading(const QString &package, const QString &directory)
     check(group.readEntry("DefaultLayout", QString("binary")) == "columns", "Wrong layout saved through KWin-style form");
     QCoreApplication::removeTranslator(&translator);
     // KWin keeps this form alive for the dialog's lifetime; delete the same way.
+    form->deleteLater();
+    QApplication::processEvents();
+}
+
+static void testLocalizedUi(const QString &package, const QString &language,
+                            const QString &expectedShortcutsTab, const QString &expectedGeneralTab,
+                            const QString &expectedBinaryLabel, const QString &expectedHelpHref)
+{
+    const auto metadata = KPluginMetaData::fromJsonFile(package + "/metadata.json");
+    const auto domain = metadata.value("X-KWin-Config-TranslationDomain");
+    check(domain == "kwin_script_ktiler", "Unexpected translation domain");
+
+    KLocalizedString::setLanguages({language});
+    KLocalizedTranslator translator;
+    QCoreApplication::installTranslator(&translator);
+    translator.setTranslationDomain(domain);
+
+    QUiLoader uiLoader;
+    uiLoader.setLanguageChangeEnabled(true);
+    QFile file(package + "/contents/ui/config.ui");
+    check(file.open(QIODevice::ReadOnly), "Cannot open packaged config.ui for localization test");
+    auto *form = uiLoader.load(&file);
+    if (!form) throw std::runtime_error(uiLoader.errorString().toStdString());
+    translator.addContextToMonitor(form->objectName());
+    QEvent languageChange(QEvent::LanguageChange);
+    QCoreApplication::sendEvent(form, &languageChange);
+    QApplication::processEvents();
+
+    const auto *tabs = child<QTabWidget>(form, "settingsTabs");
+    const auto *choice = child<QComboBox>(form, "layoutChoice");
+    const auto *canonical = child<QComboBox>(form, "kcfg_DefaultLayout");
+    const auto *shortcutHelp = child<QLabel>(form, "shortcutHelp");
+    const auto *gap = child<QSpinBox>(form, "kcfg_WindowGap");
+
+    check(tabs->tabText(0) == expectedShortcutsTab, "Shortcuts tab was not translated");
+    check(tabs->tabText(1) == expectedGeneralTab, "General tab was not translated");
+    check(choice->itemText(0) == expectedBinaryLabel, "Binary layout label was not translated");
+    check(shortcutHelp->text().contains(expectedHelpHref), "Help link did not localize to language URL");
+    check(canonical->itemText(0) == "binary" && canonical->itemText(1) == "columns"
+        && canonical->itemText(2) == "horizontal", "Canonical layout keys must never be translated");
+    check(gap->suffix() == " px", "Spinbox unit suffix changed unexpectedly");
+
+    QCoreApplication::removeTranslator(&translator);
+    KLocalizedString::setLanguages({});
     form->deleteLater();
     QApplication::processEvents();
 }
@@ -291,6 +336,15 @@ int main(int argc, char **argv)
         const QString package = QString::fromLocal8Bit(argv[1]);
         const QString directory = QString::fromLocal8Bit(argv[2]);
         testKWinLoading(package, directory);
+        testLocalizedUi(package, QStringLiteral("de"),
+            QString::fromUtf8("Tastenkürzel"), QString::fromUtf8("Allgemein"),
+            QString::fromUtf8("Binär"), QStringLiteral("https://ktiler.org/de/help/#shortcuts"));
+        testLocalizedUi(package, QStringLiteral("ja"),
+            QString::fromUtf8("ショートカット"), QString::fromUtf8("一般"),
+            QString::fromUtf8("二分"), QStringLiteral("https://ktiler.org/ja/help/#shortcuts"));
+        testLocalizedUi(package, QStringLiteral("sv"),
+            QString::fromUtf8("Genvägar"), QString::fromUtf8("Allmänt"),
+            QString::fromUtf8("Binär"), QStringLiteral("https://ktiler.org/sv/help/#shortcuts"));
         for (const auto &mode : {"binary", "columns", "horizontal"}) testSettings(package, directory, mode);
         {
             QFile schema(package + "/contents/config/main.xml");

@@ -5,6 +5,15 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import vm from "node:vm";
 import { transform } from "esbuild";
+import {
+  KWIN_TRANSLATION_DOMAIN,
+  buildBundledTrayI18n,
+  buildBundledWizardI18n,
+  buildShellI18nSnippet,
+  compileConfigUiMo,
+  translatedDesktopLocales,
+  validateDesktopCatalogs,
+} from "../i18n/desktop/locales.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const settingsFiles = ["SettingsWorker.qml", "SettingsWatcher.qml", "bindings.js"];
@@ -16,6 +25,7 @@ const packageContents = [
 ];
 
 export async function buildKWin(destination = path.join(root, "dist/ktiler")) {
+  validateDesktopCatalogs({ fresh: true });
   const sourceRoot = await realpath(root);
   const publicInput = async (relative) => {
     const file = path.join(sourceRoot, relative);
@@ -68,6 +78,17 @@ export async function buildKWin(destination = path.join(root, "dist/ktiler")) {
   await writeFile(uiPath, ui.replace("@@KTILER_WORDMARK_DATA@@", wordmark));
   await cp(await publicInput("LICENSE.md"), path.join(destination, "LICENSE.md"));
   await writeFile(path.join(destination, "contents/code/main.js"), bundle);
+  for (const locale of translatedDesktopLocales) {
+    const moPath = path.join(
+      destination,
+      "contents/locale",
+      locale.kdeCode,
+      "LC_MESSAGES",
+      `${KWIN_TRANSLATION_DOMAIN}.mo`,
+    );
+    await mkdir(path.dirname(moPath), { recursive: true });
+    await writeFile(moPath, compileConfigUiMo(locale));
+  }
   return { directory: destination, script: path.join(destination, "contents/code/main.js"), worker, bundle };
 }
 
@@ -164,13 +185,22 @@ export async function buildKWinRelease(destination = path.join(root, "dist")) {
     const setup = await readFile(new URL("./installer-setup.py", import.meta.url), "utf8");
     const tray = await readFile(new URL("./kwin-tray.py", import.meta.url), "utf8");
     const { header, welcome } = installerBanner(version, new Date());
-    const generated = template.replace("# @@HEADER@@", () => header)
-      .replace("@@DOWNLOAD_URL@@", `https://ktiler.org/${releasePath}`)
-      .replace("@@ARCHIVE_SHA256@@", digest).replace("@@VERSION@@", version)
-      .replace("@@TRAY@@", () => tray.trimEnd())
-      .replace("@@SETUP@@", () => setup
-        .replace("[]  # @@WELCOME@@", JSON.stringify(welcome))
-        .replace("[]  # @@BINDINGS@@", JSON.stringify(installerBindings)));
+    const shellI18n = buildShellI18nSnippet();
+    const wizardI18n = JSON.stringify(buildBundledWizardI18n());
+    const trayI18n = JSON.stringify(buildBundledTrayI18n());
+    const renderedTray = tray.trimEnd().replace("{}  # @@TRAY_I18N@@", () => trayI18n);
+    const renderedSetup = setup
+      .replace("[]  # @@WELCOME@@", () => JSON.stringify(welcome))
+      .replace("[]  # @@BINDINGS@@", () => JSON.stringify(installerBindings))
+      .replace("{}  # @@WIZARD_I18N@@", () => wizardI18n);
+    const generated = template
+      .replace("# @@HEADER@@", () => header)
+      .replace("@@SHELL_I18N@@", () => shellI18n)
+      .replace("@@DOWNLOAD_URL@@", () => `https://ktiler.org/${releasePath}`)
+      .replace("@@ARCHIVE_SHA256@@", () => digest)
+      .replace("@@VERSION@@", () => version)
+      .replace("@@TRAY@@", () => renderedTray)
+      .replace("@@SETUP@@", () => renderedSetup);
     await writeFile(path.join(temporary, "install.sh"), generated);
     await mkdir(path.dirname(brandedArchive), { recursive: true });
     await rename(branded, brandedArchive);

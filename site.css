@@ -204,7 +204,8 @@ h1 { max-inline-size: 16ch; font-size: clamp(2.25rem, 4vw, 3.75rem); }
 h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 :lang(de) h1, :lang(de) h2,
 :lang(pl) h1, :lang(pl) h2,
-:lang(ru) h1, :lang(ru) h2 { hyphens: auto; }
+:lang(ru) h1, :lang(ru) h2,
+:lang(sv) h1, :lang(sv) h2 { hyphens: auto; }
 :lang(ko) { word-break: keep-all; }
 :lang(zh) h1, :lang(zh) h2,
 :lang(ja) h1, :lang(ja) h2,

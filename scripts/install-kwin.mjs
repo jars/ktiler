@@ -73,9 +73,10 @@ export async function planInstallation(directory, paths = installPaths()) {
     packageUnchanged = JSON.stringify(source) === JSON.stringify(previous);
     const oldMetadata = JSON.parse(await readFile(path.join(installed, "metadata.json"), "utf8"));
     if (oldMetadata.KPlugin?.Id !== "ktiler") throw new Error("Installed plugin has an unexpected identity.");
-    // Only presentation metadata, images, and UI may change while the instance is running.
+    // Only presentation metadata, images, UI, and translations may change while the instance is running.
     const runtime = (files) => Object.fromEntries(Object.entries(files).filter(([name]) =>
-      name.startsWith("contents/") && !name.startsWith("contents/images/") && !name.startsWith("contents/ui/")));
+      name.startsWith("contents/") && !name.startsWith("contents/images/")
+      && !name.startsWith("contents/ui/") && !name.startsWith("contents/locale/")));
     const runtimeMetadata = ({ KPlugin, ...rest }) => ({ ...rest, Id: KPlugin.Id, EnabledByDefault: KPlugin.EnabledByDefault });
     runtimeChanged = JSON.stringify(runtime(source)) !== JSON.stringify(runtime(previous))
       || JSON.stringify(runtimeMetadata(metadata)) !== JSON.stringify(runtimeMetadata(oldMetadata));
@@ -124,6 +125,12 @@ export async function installKWin(plan, { run = runCommand } = {}) {
   await cp(path.join(plan.directory, "contents/images/ktiler-icon.png"), plan.icon);
   await mkdir(path.dirname(plan.launcher), { recursive: true });
   await cp(path.join(plan.directory, launcherSource), plan.launcher);
+  const localeSource = path.join(plan.directory, "contents/locale");
+  if (await exists(localeSource)) {
+    const localeDest = path.resolve(plan.packageRoot, "../../locale");
+    await mkdir(localeDest, { recursive: true });
+    await cp(localeSource, localeDest, { recursive: true });
+  }
   // Qt/KDE watch theme-directory timestamps; no global theme/index files are modified.
   const now = new Date();
   await utimes(path.resolve(path.dirname(plan.icon), "../.."), now, now);

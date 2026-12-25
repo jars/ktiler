@@ -20,7 +20,8 @@ const data = path.join(temporary, "custom data");
 const config = path.join(home, ".config");
 const systemData = path.join(temporary, "system data");
 const env = {
-  ...process.env, HOME: home, XDG_SESSION_TYPE: "wayland", XDG_CURRENT_DESKTOP: "KDE",
+  ...process.env, HOME: home, LANG: "C.UTF-8", LC_ALL: "C.UTF-8", KTILER_LANG: "",
+  XDG_SESSION_TYPE: "wayland", XDG_CURRENT_DESKTOP: "KDE",
   XDG_DATA_HOME: data, XDG_DATA_DIRS: `${systemData}:${process.env.XDG_DATA_DIRS || "/usr/local/share:/usr/share"}`,
   XDG_CONFIG_HOME: "invalid-relative", XDG_CONFIG_DIRS: config,
   XDG_STATE_HOME: "also-relative", XDG_CACHE_HOME: path.join(temporary, "cache"),
@@ -244,10 +245,20 @@ assert.equal(run("diff", ["-qr", path.join(backup, "ktiler/contents"), path.join
 assert.deepEqual(await readFile(icon), await readFile(new URL("../ktiler-icon.png", import.meta.url)));
 assert.match(await readFile(launcher, "utf8"), /^Icon=ktiler$/m);
 const traySource = await readFile(new URL("./kwin-tray.py", import.meta.url), "utf8");
-assert.equal(await readFile(tray, "utf8"), traySource);
+const installedTray = await readFile(tray, "utf8");
+assert.ok(!installedTray.includes("@@TRAY_I18N@@"), "tray translations must be embedded");
+assert.ok(installedTray.includes("Tiling ist aktiv"), "tray must embed German tooltips");
+assert.equal(installedTray.replace(/^TRAY_I18N = \{.*\}$/m, "TRAY_I18N = {}  # @@TRAY_I18N@@"), traySource);
 const autostart = await readFile(trayAutostart, "utf8");
 assert.ok(autostart.includes(`Exec=/usr/bin/env python3 "${tray}"`), autostart);
 assert.match(autostart, /^OnlyShowIn=KDE;$/m);
+assert.match(autostart, /^Name\[de\]=ktiler-Systemabschnitt$/m);
+assert.match(autostart, /^Name\[ja\]=ktiler トレイ$/m);
+assert.match(autostart, /^Name\[sv\]=ktiler-systembricka$/m);
+for (const kdeCode of ["de", "es", "pt_BR", "fr", "zh_CN", "ja", "pl", "it", "ko", "ru", "sv"]) {
+  const mo = await readFile(path.join(data, "locale", kdeCode, "LC_MESSAGES/kwin_script_ktiler.mo"));
+  assert.equal(mo.readUInt32LE(0), 0x950412de, `installed ${kdeCode} .mo file`);
+}
 
 await writeFile(kwinrc, enabled);
 await writeBus({ loaded: true });
@@ -263,7 +274,7 @@ assert.equal(await readFile(kwinrc, "utf8"), enabled);
 assert.equal(await readFile(shortcuts, "utf8"), shortcutConfig);
 assert.deepEqual(await readFile(icon), await readFile(new URL("../ktiler-icon.png", import.meta.url)));
 assert.match(await readFile(launcher, "utf8"), /^Icon=ktiler$/m);
-assert.equal(await readFile(tray, "utf8"), traySource);
+assert.equal(await readFile(tray, "utf8"), installedTray);
 assert.equal(await readFile(trayAutostart, "utf8"), hidden, "repair should preserve the autostart opt-out");
 assert.equal(await readFile(path.join(repairedBackup, "org.ktiler.Tray.desktop"), "utf8"), hidden);
 
@@ -518,4 +529,39 @@ assert.doesNotMatch(custom, /Alt\+Shift\+K/);
 assert.equal((await busState()).gap, "9", "noninteractive setup preserves the saved gap");
 assert.equal((await busState()).edgeGap, "5");
 assert.equal((await busState()).doubleGap, "false");
-console.log("Verified fresh installs, confirmed live upgrades, cancellation and recovery, local installation, tray, gap prompts, activation, shortcut rollback, and the final guide.");
+
+// Verify localized CLI shell, interactive PTY wizard, and tray tooltip detection.
+install({ XDG_SESSION_TYPE: "x11", KTILER_LANG: "de" }, /Erfordert KDE Plasma 6\.3.*Sitzungstyp: x11/);
+install({ XDG_SESSION_TYPE: "x11", LANG: "ja_JP.UTF-8", LC_ALL: "" }, /Wayland セッション上の KDE Plasma 6\.3/);
+await writeFile(kwinrc, disabled);
+await writeBus();
+const germanRun = withTerminal([
+  ["Fensterabstand in Pixeln [0]:", "4"],
+  ["Bildschirmrand-Abstand in Pixeln [0]:", "6"],
+  ["Abstand zwischen benachbarten Bildschirmen verdoppeln? [J/n]", "j"],
+  ["ktiler-Einstellungen jetzt öffnen, um Tastenkürzel anzupassen? [j/N]", "n"],
+], { KTILER_LANG: "de" });
+assert.match(germanRun, /Sicherung: .+/);
+assert.match(germanRun, /ktiler\.org\/de\//);
+assert.match(germanRun, /✓ ktiler ist installiert und aktiviert\./);
+assert.match(germanRun, /IHRE TASTENKÜRZEL[\s\S]*Tiling pausieren \/ fortsetzen/);
+assert.equal((await busState()).gap, "4");
+assert.equal((await busState()).edgeGap, "6");
+assert.equal((await busState()).doubleGap, "true");
+
+const trayTooltipCheck = run("python3", ["-c", `
+import importlib.util, os, sys, types
+gi = types.ModuleType("gi")
+repo = types.ModuleType("gi.repository")
+repo.Gio = types.SimpleNamespace(DBusNodeInfo=types.SimpleNamespace(new_for_xml=lambda _: None))
+repo.GLib = types.SimpleNamespace()
+gi.repository = repo
+sys.modules["gi"] = gi
+sys.modules["gi.repository"] = repo
+spec = importlib.util.spec_from_file_location("ktiler_tray", sys.argv[1])
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+print(mod.DESCRIPTIONS["running"])
+`, tray], { KTILER_LANG: "ja" });
+assert.equal(trayTooltipCheck.trim(), "タイリング有効 · クリックで一時停止");
+console.log("Verified fresh installs, confirmed live upgrades, cancellation and recovery, local installation, tray, gap prompts, activation, shortcut rollback, localized CLI/tray/.mo installation, and the final guide.");

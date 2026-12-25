@@ -341,7 +341,8 @@ test("language banner matcher respects user language priority and avoids unwante
   assert.equal(matchSuggestedLocale(["it-IT"], suggestions)?.code, "it");
   assert.equal(matchSuggestedLocale(["ko-KR"], suggestions)?.code, "ko");
   assert.equal(matchSuggestedLocale(["ru-RU"], suggestions)?.code, "ru");
-  assert.equal(matchSuggestedLocale(["sv-SE", "nb-NO"], suggestions), null);
+  assert.equal(matchSuggestedLocale(["sv-SE"], suggestions)?.code, "sv");
+  assert.equal(matchSuggestedLocale(["nb-NO", "da-DK"], suggestions), null);
 });
 
 test("simulator engine status messages localize cleanly across supported languages", () => {
@@ -350,6 +351,7 @@ test("simulator engine status messages localize cleanly across supported languag
   const pl = loadCatalog("pl").runtime;
   const ko = loadCatalog("ko").runtime;
   const ru = loadCatalog("ru").runtime;
+  const sv = loadCatalog("sv").runtime;
   assert.equal(formatEngineStatus("Selected window 3.", de), "Fenster 3 ausgewählt.");
   assert.equal(formatEngineStatus("Swapped windows 1 and 2.", de), "Fenster 1 und 2 getauscht.");
   assert.equal(formatEngineStatus("No display to the right.", de), "Kein Bildschirm rechts.");
@@ -360,6 +362,7 @@ test("simulator engine status messages localize cleanly across supported languag
   assert.equal(formatEngineStatus("Swapped windows 1 and 2.", pl), "Zamieniono okna 1 i 2.");
   assert.equal(formatEngineStatus("Window 2 → display 3.", ko), "창 2 → 디스플레이 3.");
   assert.equal(formatEngineStatus("Rotated counterclockwise.", ru), "Повёрнуто против часовой стрелки.");
+  assert.equal(formatEngineStatus("Window 2 → display 3.", sv), "Fönster 2 → skärm 3.");
 });
 
 test("holiday schedule resolves exact browser-local dates including Chinese New Year, Nowruz, and Gregorian Easter", () => {
@@ -534,6 +537,7 @@ test("dev server --theme and --year flags parse overrides and inject HTML attrib
         ["/ja/help/", "ja"],
         ["/ko/", "ko"],
         ["/ru/help/", "ru"],
+        ["/sv/", "sv"],
         ["/404.html", "en"],
       ]) {
         const html = await (await fetch(`${origin}${pathname}`)).text();

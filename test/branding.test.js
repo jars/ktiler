@@ -30,7 +30,20 @@ test("branding package preserves identity and includes original artwork and MIT 
   assert.equal(lock.packages[""].version, pkg.version);
   assert.equal(metadata.KPlugin.License, "MIT");
   assert.equal(metadata.KPlugin.EnabledByDefault, false);
+  assert.equal(metadata["X-KWin-Config-TranslationDomain"], "kwin_script_ktiler");
   assert.deepEqual(metadata.KPlugin.Authors, [{ Name: "Jordan Arsenault", Email: "jordan@ktiler.org", Website: "https://jordanarseno.com" }]);
+  const desktopLocales = ["de", "es", "pt_BR", "fr", "zh_CN", "ja", "pl", "it", "ko", "ru", "sv"];
+  for (const locale of desktopLocales) {
+    assert.ok(metadata.KPlugin[`Description[${locale}]`]?.trim(), `Missing Description[${locale}] in metadata.json`);
+    const mo = await readFile(path.join(directory, "contents/locale", locale, "LC_MESSAGES/kwin_script_ktiler.mo"));
+    assert.equal(mo.readUInt32LE(0), 0x950412de, `Invalid Gettext .mo magic for ${locale}`);
+  }
+  const desktopFile = await readFile(path.join(directory, "contents/ui/org.ktiler.Settings.desktop"), "utf8");
+  for (const locale of desktopLocales) {
+    assert.match(desktopFile, new RegExp(`^Name\\[${locale}\\]=.+$`, "m"), `Missing Name[${locale}] in desktop launcher`);
+    assert.match(desktopFile, new RegExp(`^Comment\\[${locale}\\]=.+$`, "m"), `Missing Comment[${locale}] in desktop launcher`);
+    assert.match(desktopFile, new RegExp(`^Keywords\\[${locale}\\]=.*;$`, "m"), `Missing or unterminated Keywords[${locale}] in desktop launcher`);
+  }
   for (const name of ["ktiler-icon.png", "ktiler-logo-w-text.png"]) {
     assert.deepEqual(await readFile(path.join(directory, "contents/images", name)), await readFile(new URL(`../${name}`, import.meta.url)));
   }
@@ -106,6 +119,8 @@ test("installer backs up package, configuration, icon, and launcher without cont
   assert.deepEqual(await readFile(path.join(backup, "installed-ktiler/contents/code/main.js")), await readFile(path.join(directory, "contents/code/main.js")));
   assert.deepEqual(await readFile(paths.icon), await readFile(path.join(directory, "contents/images/ktiler-icon.png")));
   assert.deepEqual(await readFile(paths.launcher), await readFile(path.join(directory, "contents/ui", path.basename(paths.launcher))));
+  const installedDeMo = await readFile(path.join(paths.packageRoot, "../../locale/de/LC_MESSAGES/kwin_script_ktiler.mo"));
+  assert.deepEqual(installedDeMo, await readFile(path.join(directory, "contents/locale/de/LC_MESSAGES/kwin_script_ktiler.mo")));
 });
 
 test("reinstalling an identical package registers a missing icon and launcher without a KPackage upgrade", async () => {
