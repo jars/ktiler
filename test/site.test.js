@@ -3,6 +3,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createInterface } from "node:readline";
 import test from "node:test";
+import { getEasterDate, parseDevCliArgs, resolveThemeForDate, siteThemes } from "../site-files.mjs";
 
 test("the website serves a scripted preview, simulator, and Help with shared navigation", async (t) => {
   const server = spawn(process.execPath, [new URL("../server.mjs", import.meta.url).pathname], {
@@ -151,6 +152,18 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   assert.match(errorPage, /<h1>Page not found<\/h1>/);
   assert.match(errorPage, /<meta name="robots" content="noindex">/);
   assert.equal((await get("/package.json")).status, 404);
+  assert.equal((await get("/themes/index.mjs")).status, 404);
+  const loader = await get("/themes/loader.js");
+  assert.equal(loader.status, 200);
+  assert.match(loader.headers.get("content-type"), /^text\/javascript/);
+  for (const theme of siteThemes.keys()) {
+    assert.equal((await get(`/themes/${theme}/theme.css`, { method: "HEAD" })).status, 200);
+    assert.equal((await get(`/themes/${theme}/theme.js`, { method: "HEAD" })).status, 200);
+  }
+  for (const html of [home, simulator, help, errorPage]) {
+    assert.match(html, /<script src="\/themes\/loader\.js"><\/script>/);
+    assert.doesNotMatch(html, /data-theme-override=/);
+  }
 
   await t.test("crawler files and structured data agree on the canonical pages", async () => {
     const site = "https://ktiler.org";
@@ -220,4 +233,80 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
       assert.ok(text.includes(`](${site}${path})`), `Missing llms.txt link to ${path}`);
     }
   });
+});
+
+test("holiday schedule resolves exact browser-local dates including Gregorian Easter", () => {
+  const knownEasters = [
+    [2025, 4, 20],
+    [2026, 4, 5],
+    [2027, 3, 28],
+    [2028, 4, 16],
+    [2029, 4, 1],
+    [2030, 4, 21],
+  ];
+  for (const [year, month, day] of knownEasters) {
+    assert.deepEqual(getEasterDate(year), { month, day }, `Easter ${year}`);
+    assert.equal(resolveThemeForDate(new Date(year, month - 1, day)), "easter");
+    assert.equal(resolveThemeForDate(new Date(year, month - 1, day - 1)), null);
+    assert.equal(resolveThemeForDate(new Date(year, month - 1, day + 1)), null);
+  }
+
+  assert.equal(resolveThemeForDate(new Date(2026, 0, 1)), "new-years");
+  assert.equal(resolveThemeForDate(new Date(2026, 1, 14)), "valentines");
+  assert.equal(resolveThemeForDate(new Date(2026, 2, 17)), "st-patricks");
+  assert.equal(resolveThemeForDate(new Date(2026, 9, 31)), "halloween");
+  assert.equal(resolveThemeForDate(new Date(2026, 11, 25)), "christmas");
+
+  // Non-holidays return null, and every year has exactly 6 holiday dates.
+  for (const year of [2026, 2027, 2028]) {
+    const matched = new Map();
+    for (let d = new Date(year, 0, 1); d.getFullYear() === year; d.setDate(d.getDate() + 1)) {
+      const theme = resolveThemeForDate(d);
+      if (theme) matched.set(theme, (matched.get(theme) ?? 0) + 1);
+    }
+    assert.deepEqual([...matched.entries()].sort(), [...siteThemes.keys()].sort().map((name) => [name, 1]));
+  }
+});
+
+test("dev server --theme flag parses overrides and injects data-theme-override for off-holiday testing", async (t) => {
+  assert.deepEqual(parseDevCliArgs([]), { help: false, theme: null });
+  assert.deepEqual(parseDevCliArgs(["--help"]), { help: true, theme: null });
+  for (const theme of [...siteThemes.keys(), "none"]) {
+    assert.deepEqual(parseDevCliArgs(["--theme", theme]), { help: false, theme });
+    assert.deepEqual(parseDevCliArgs([`--theme=${theme}`]), { help: false, theme });
+  }
+  for (const invalid of [["--christmas"], ["--theme"], ["--theme="], ["--help", "--theme", "christmas"], ["--theme", "christmas", "--theme", "easter"]]) {
+    assert.throws(() => parseDevCliArgs(invalid), /Usage: bun run dev \[--theme <name\|none>\]/);
+  }
+  assert.throws(() => parseDevCliArgs(["--theme", "unknown"]), /Unknown theme "unknown"/);
+
+  for (const override of ["halloween", "none"]) {
+    await t.test(`--theme ${override}`, async (st) => {
+      const server = spawn(process.execPath, [new URL("../server.mjs", import.meta.url).pathname, "--theme", override], {
+        env: { ...process.env, HOST: "127.0.0.1", PORT: "0" },
+        stdio: ["ignore", "pipe", "inherit"],
+      });
+      st.after(async () => {
+        if (server.exitCode !== null || server.signalCode !== null) return;
+        const exited = once(server, "exit");
+        server.kill();
+        await exited;
+      });
+
+      const stdout = createInterface({ input: server.stdout });
+      const [message] = await Promise.race([
+        once(stdout, "line", { signal: AbortSignal.timeout(5000) }),
+        once(server, "exit").then(() => assert.fail(`Dev server (--theme ${override}) exited before listening`)),
+      ]);
+      assert.match(message, new RegExp(`\\(theme override: ${override}\\)$`));
+      const origin = message.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+      assert.ok(origin, message);
+
+      for (const pathname of ["/", "/simulator/", "/help/", "/404.html"]) {
+        const html = await (await fetch(`${origin}${pathname}`)).text();
+        assert.ok(html.includes(`<html lang="en" data-theme-override="${override}">`));
+        assert.ok(html.includes('<script src="/themes/loader.js"></script>'));
+      }
+    });
+  }
 });

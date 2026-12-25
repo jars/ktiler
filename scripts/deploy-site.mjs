@@ -10,6 +10,17 @@ import { brandedArchive } from "../site-files.mjs";
 const project = "ktiler";
 const domain = "ktiler.org";
 const wranglerVersion = "4.166.0";
+const deployUsage = "Usage: bun run deploy [--dry-run]";
+
+export function parseDeployArgs(args) {
+  if (args.length > 1 || args.some((arg) => !["--dry-run", "--help"].includes(arg))) {
+    throw new Error(deployUsage);
+  }
+  return {
+    help: args.includes("--help"),
+    dryRun: args.includes("--dry-run"),
+  };
+}
 
 export async function verifySite(directory) {
   const expected = new Set(publicFiles.keys());
@@ -25,6 +36,14 @@ export async function verifySite(directory) {
   }
   await visit();
   if (expected.size) throw new Error(`Missing site output: ${[...expected].join(", ")}`);
+
+  for (const name of publicFiles.keys()) {
+    if (!name.endsWith(".html")) continue;
+    const html = await readFile(path.join(directory, name), "utf8");
+    if (/data-theme-override=/.test(html)) {
+      throw new Error(`Unexpected dev theme override in ${name}`);
+    }
+  }
 
   const installer = await readFile(path.join(directory, "install.sh"), "utf8");
   const download = installer.match(/^ +download_url='([^']+)'$/m)?.[1];
@@ -91,13 +110,10 @@ export async function deploySite({
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2);
   try {
-    if (args.length > 1 || args.some((arg) => !["--dry-run", "--help"].includes(arg))) {
-      throw new Error("Usage: bun run site:deploy [--dry-run]");
-    }
-    if (args.includes("--help")) console.log("Usage: bun run site:deploy [--dry-run] (see docs/deploy.md)");
-    else await deploySite({ dryRun: args.includes("--dry-run") });
+    const { help, dryRun } = parseDeployArgs(process.argv.slice(2));
+    if (help) console.log(`${deployUsage} (see docs/deploy.md)`);
+    else await deploySite({ dryRun });
   } catch (error) {
     console.error(`Site deploy: ${error.message}`);
     process.exitCode = 1;

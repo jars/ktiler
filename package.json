@@ -21,6 +21,7 @@
     "start": "node server.mjs",
     "dev": "node server.mjs",
     "build:site": "node scripts/build-site.mjs",
+    "deploy": "node scripts/deploy-site.mjs",
     "site:deploy": "node scripts/deploy-site.mjs",
     "generate:gallery": "node scripts/generate-gallery.mjs",
     "build:kwin": "node scripts/build-kwin.mjs",

@@ -1,0 +1,190 @@
+:root[data-theme="st-patricks"] {
+  --paper: #f6faf6;
+  --surface: #e2efe4;
+  --ink: #1a3324;
+  --action: #17693a;
+  --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  --rule: color-mix(in srgb, #17693a 18%, var(--surface));
+  --stp-emerald: #17693a;
+  --stp-emerald-dark: #104e2a;
+  --stp-emerald-soft: #e9f6ec;
+  --stp-gold: #c88f12;
+}
+
+/* Header spacing for the leprechaun hat and shamrock/gold garland. */
+[data-theme="st-patricks"] .site-header {
+  position: relative;
+  padding-top: 27px;
+  border-bottom-color: color-mix(in srgb, var(--stp-emerald) 28%, var(--surface));
+}
+[data-theme="st-patricks"] .site-header:has(.st-patricks-garland) {
+  border-bottom-color: transparent;
+}
+[data-theme="st-patricks"] .site-header .brand {
+  position: relative;
+  overflow: visible;
+}
+.st-patricks-hat {
+  position: absolute;
+  top: -19px;
+  left: -8px;
+  width: 38px;
+  height: auto;
+  transform: rotate(-14deg);
+  transform-origin: 55% 80%;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgb(26 51 36 / 18%));
+}
+
+.st-patricks-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: 24px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+.st-patricks-garland svg {
+  display: block;
+  width: 100%;
+  height: 24px;
+  overflow: visible;
+}
+.st-patricks-charm {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-patricks-charm[data-phase="0"] { animation: stp-shimmer 3.8s ease-in-out infinite; }
+  .st-patricks-charm[data-phase="1"] { animation: stp-shimmer 4.4s ease-in-out -1.5s infinite; }
+}
+@keyframes stp-shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .74; }
+}
+
+/* Homepage greeting pill. */
+.st-patricks-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 4px 12px 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--stp-emerald) 28%, var(--paper));
+  border-radius: 999px;
+  background: var(--stp-emerald-soft);
+  color: var(--stp-emerald-dark);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.st-patricks-clover { flex: none; }
+.clover-leaf { fill: #1f8047; }
+.clover-stem { stroke: #17693a; }
+
+/* Festive accents that preserve high contrast. */
+[data-theme="st-patricks"] .button:hover {
+  background: var(--stp-emerald-dark);
+}
+[data-theme="st-patricks"] .tile-active {
+  fill: var(--stp-emerald);
+}
+[data-theme="st-patricks"] .monitor-move .move-arrow {
+  stroke: var(--stp-gold);
+}
+[data-theme="st-patricks"] .install-section {
+  background: linear-gradient(180deg, #e5f1e7 0%, #dcebe0 100%);
+  border-top-color: color-mix(in srgb, var(--stp-emerald) 24%, var(--surface));
+}
+[data-theme="st-patricks"] .install-recommended {
+  background: var(--stp-emerald-soft);
+  border-color: color-mix(in srgb, var(--stp-emerald) 30%, var(--paper));
+  color: var(--stp-emerald-dark);
+}
+[data-theme="st-patricks"] .install-terminal {
+  --terminal-chrome: #d2e6d7;
+  --terminal-edge: #92b89d;
+  --terminal-controls: #456e52;
+  --terminal-pane: #10261b;
+  --terminal-text: #eaf6ee;
+  --terminal-prompt: #f0c044;
+}
+[data-theme="st-patricks"] .install-terminal-copy {
+  background: #1b3d2b;
+}
+[data-theme="st-patricks"] .install-terminal-copy:enabled:hover {
+  background: #27543c;
+}
+[data-theme="st-patricks"] .footer-credit span[role="img"] {
+  color: var(--stp-emerald);
+  font-weight: 700;
+}
+
+/* Emerald Isle styling for the showcase and browser simulator. */
+[data-theme="st-patricks"] .tiling-dots::before {
+  background: radial-gradient(circle, #6da37ecc 1px, transparent 1px) center / 20px 20px, #e8f3ea;
+}
+[data-theme="st-patricks"] .tiling-tip {
+  --tip-bg: #fdf9e8;
+  --tip-line: #dbc06e;
+  color: #5c4207;
+  box-shadow: 0 2px 6px rgb(92 66 7 / 15%);
+}
+[data-theme="st-patricks"] .window {
+  --preview-terminal: #12291d;
+  --preview-image: #e6f5ea;
+}
+[data-theme="st-patricks"] .browser-home-monitors path[fill="#cf984c"] {
+  fill: #4f9466;
+}
+[data-theme="st-patricks"] .browser-home-monitors path[stroke="#d9b5ea"] {
+  stroke: #f0c044;
+}
+[data-theme="st-patricks"] .window[data-app="terminal"] {
+  --app-edge: #3d7053;
+  --app-ink: #e8f6ed;
+  --prompt: #f0c044;
+}
+[data-theme="st-patricks"] .window[data-app="image"] {
+  --app-paper: #e6f5ea;
+  --app-chrome: #cce6d4;
+  --app-divider: #8ab599;
+  --app-edge: var(--app-divider);
+  --app-ink: #1c3d2a;
+  --ridge-line: #2d6342;
+  --ridge-light: #fff6cf;
+}
+[data-theme="st-patricks"] .window[data-app="image"] .image-ridge {
+  fill: #4f9466;
+}
+[data-theme="st-patricks"] .window[data-app="image"] .image-guides path {
+  stroke: #2d634240;
+}
+[data-theme="st-patricks"] .simulator {
+  --accent: #17693a;
+  --line: #b2cbb9;
+  padding-top: 34px;
+}
+[data-theme="st-patricks"] #shortcut-list .shortcut-actions button[aria-pressed="true"] {
+  background: #e1f1e6;
+  border-color: #a4ccaf;
+}
+
+.st-patricks-ambient {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@media (max-width: 820px) {
+  [data-theme="st-patricks"] .site-header { padding-top: 22px; }
+  [data-theme="st-patricks"] .hero { padding-top: 38px; }
+  [data-theme="st-patricks"] .simulator { padding-top: 28px; }
+  .st-patricks-hat { width: 34px; top: -17px; left: -7px; }
+}
