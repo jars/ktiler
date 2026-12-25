@@ -1,0 +1,195 @@
+:root[data-theme="halloween"] {
+  --paper: #f9f5f0;
+  --surface: #ece3da;
+  --ink: #241b2e;
+  --action: #b54509;
+  --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  --rule: color-mix(in srgb, #633594 22%, var(--surface));
+  --hw-pumpkin: #b54509;
+  --hw-pumpkin-dark: #8c3305;
+  --hw-pumpkin-soft: #fdf0e5;
+  --hw-violet: #633594;
+  --hw-amber: #e8962e;
+}
+
+/* Header spacing for the witch hat and spooky lantern garland. */
+[data-theme="halloween"] .site-header {
+  position: relative;
+  padding-top: 28px;
+  border-bottom-color: color-mix(in srgb, var(--hw-violet) 28%, var(--surface));
+}
+[data-theme="halloween"] .site-header:has(.halloween-garland) {
+  border-bottom-color: transparent;
+}
+[data-theme="halloween"] .site-header .brand {
+  position: relative;
+  overflow: visible;
+}
+.halloween-hat {
+  position: absolute;
+  top: -22px;
+  left: -12px;
+  width: 44px;
+  height: auto;
+  transform: rotate(-14deg);
+  transform-origin: 55% 80%;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgb(36 27 46 / 22%));
+}
+
+.halloween-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: 26px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+.halloween-garland svg {
+  display: block;
+  width: 100%;
+  height: 26px;
+  overflow: visible;
+}
+.halloween-glow { opacity: .24; }
+@media (prefers-reduced-motion: no-preference) {
+  .halloween-charm[data-phase="0"] .halloween-glow { animation: hw-flicker 3.2s ease-in-out infinite; }
+  .halloween-charm[data-phase="1"] .halloween-glow { animation: hw-flicker 4s ease-in-out -1.3s infinite; }
+  .halloween-charm[data-phase="2"] { animation: hw-bob 4.4s ease-in-out -0.8s infinite; }
+}
+@keyframes hw-flicker {
+  0%, 100% { opacity: .34; }
+  45% { opacity: .14; }
+  65% { opacity: .28; }
+}
+@keyframes hw-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1.8px); }
+}
+
+/* Homepage greeting pill. */
+.halloween-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 4px 12px 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--hw-pumpkin) 30%, var(--paper));
+  border-radius: 999px;
+  background: var(--hw-pumpkin-soft);
+  color: var(--hw-pumpkin-dark);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.halloween-pumpkin { flex: none; }
+.pumpkin-stem { stroke: #3d6b2c; }
+.pumpkin-body { fill: #e06514; }
+.pumpkin-face { fill: #2b1830; }
+
+/* Festive accents that preserve high contrast. */
+[data-theme="halloween"] .button:hover {
+  background: var(--hw-pumpkin-dark);
+}
+[data-theme="halloween"] .tile-active {
+  fill: var(--hw-pumpkin);
+}
+[data-theme="halloween"] .monitor-move .move-arrow {
+  stroke: var(--hw-violet);
+}
+[data-theme="halloween"] .install-section {
+  background: linear-gradient(180deg, #efe7df 0%, #e7ddd3 100%);
+  border-top-color: color-mix(in srgb, var(--hw-violet) 24%, var(--surface));
+}
+[data-theme="halloween"] .install-recommended {
+  background: var(--hw-pumpkin-soft);
+  border-color: color-mix(in srgb, var(--hw-pumpkin) 32%, var(--paper));
+  color: var(--hw-pumpkin-dark);
+}
+[data-theme="halloween"] .install-terminal {
+  --terminal-chrome: #ddd5e6;
+  --terminal-edge: #ad9ec2;
+  --terminal-controls: #615078;
+  --terminal-pane: #1a1426;
+  --terminal-text: #f5effa;
+  --terminal-prompt: #f2923d;
+}
+[data-theme="halloween"] .install-terminal-copy {
+  background: #2f2345;
+}
+[data-theme="halloween"] .install-terminal-copy:enabled:hover {
+  background: #423261;
+}
+[data-theme="halloween"] .footer-credit span[role="img"] {
+  color: var(--hw-pumpkin);
+  font-weight: 700;
+}
+
+/* Harvest-moon twilight styling for the showcase and browser simulator. */
+[data-theme="halloween"] .tiling-dots::before {
+  background: radial-gradient(circle, #8a73a8cc 1px, transparent 1px) center / 20px 20px, #efe8f2;
+}
+[data-theme="halloween"] .tiling-tip {
+  --tip-bg: #fff3e6;
+  --tip-line: #dea371;
+  color: #782b04;
+  box-shadow: 0 2px 6px rgb(120 43 4 / 15%);
+}
+[data-theme="halloween"] .window {
+  --preview-terminal: #1b1429;
+  --preview-image: #e8dff2;
+}
+[data-theme="halloween"] .browser-home-monitors path[fill="#cf984c"] {
+  fill: #4f3c6b;
+}
+[data-theme="halloween"] .browser-home-monitors path[stroke="#d9b5ea"] {
+  stroke: #f2923d;
+}
+[data-theme="halloween"] .window[data-app="terminal"] {
+  --app-edge: #6b4b8f;
+  --app-ink: #f5effa;
+  --prompt: #f2923d;
+}
+[data-theme="halloween"] .window[data-app="image"] {
+  --app-paper: #e8dff2;
+  --app-chrome: #d7cae6;
+  --app-divider: #9d89b5;
+  --app-edge: var(--app-divider);
+  --app-ink: #2c1e3d;
+  --ridge-line: #3a2654;
+  --ridge-light: #ffe7a6;
+}
+[data-theme="halloween"] .window[data-app="image"] .image-ridge {
+  fill: #4f3c6b;
+}
+[data-theme="halloween"] .window[data-app="image"] .image-guides path {
+  stroke: #3a265442;
+}
+[data-theme="halloween"] .simulator {
+  --accent: #b54509;
+  --line: #cbbeb2;
+  padding-top: 34px;
+}
+[data-theme="halloween"] #shortcut-list .shortcut-actions button[aria-pressed="true"] {
+  background: #faebde;
+  border-color: #e0b38d;
+}
+
+.halloween-ambient {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@media (max-width: 820px) {
+  [data-theme="halloween"] .site-header { padding-top: 23px; }
+  [data-theme="halloween"] .hero { padding-top: 38px; }
+  [data-theme="halloween"] .simulator { padding-top: 28px; }
+  .halloween-hat { width: 39px; top: -19px; left: -10px; }
+}

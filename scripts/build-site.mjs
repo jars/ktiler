@@ -1,4 +1,4 @@
-import { copyFile, mkdir, realpath } from "node:fs/promises";
+import { copyFile, mkdir, realpath, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { buildKWinRelease } from "./build-kwin.mjs";
@@ -15,9 +15,13 @@ export async function buildSite({
   destination = path.join(root, "dist/site"),
   releaseDirectory = path.join(root, "dist"),
 } = {}) {
-  const release = await buildKWinRelease(releaseDirectory);
   const sourceRoot = await realpath(root);
+  if (path.resolve(destination) === sourceRoot) {
+    throw new Error("Refusing to build the site directly into the repository root.");
+  }
+  const release = await buildKWinRelease(releaseDirectory);
   const releaseRoot = await realpath(releaseDirectory);
+  await rm(path.join(destination, "themes"), { recursive: true, force: true });
   for (const [pathname, source] of publicFiles) {
     const input = source.startsWith("dist/")
       ? path.join(releaseRoot, source.slice("dist/".length))

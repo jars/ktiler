@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { publicFiles } from "../scripts/build-site.mjs";
-import { deploySite } from "../scripts/deploy-site.mjs";
-import { brandedArchive } from "../site-files.mjs";
+import { buildSite, publicFiles } from "../scripts/build-site.mjs";
+import { deploySite, parseDeployArgs, verifySite } from "../scripts/deploy-site.mjs";
+import { brandedArchive, siteThemes } from "../site-files.mjs";
 
 const accountId = "a".repeat(32);
 const archive = "test archive";
@@ -95,4 +96,41 @@ test("site deploy scopes Wrangler to the configured account and stages outside t
     GIT_CEILING_DIRECTORIES: path.dirname(cwd), CI: "true",
   });
   await assert.rejects(readFile(path.join(cwd, "wrangler.env")), { code: "ENOENT" });
+});
+
+test("deploy CLI argument parser accepts only --dry-run and --help", () => {
+  assert.deepEqual(parseDeployArgs([]), { help: false, dryRun: false });
+  assert.deepEqual(parseDeployArgs(["--dry-run"]), { help: false, dryRun: true });
+  assert.deepEqual(parseDeployArgs(["--help"]), { help: true, dryRun: false });
+  for (const invalid of [["--theme", "christmas"], ["--christmas"], ["--dry-run", "--help"]]) {
+    assert.throws(() => parseDeployArgs(invalid), /Usage: bun run deploy \[--dry-run\]/);
+  }
+});
+
+test("site deploy rejects dev theme overrides and bundles automatic holiday themes without node registry files", async (t) => {
+  await assert.rejects(deploySite({
+    dryRun: true,
+    env: {},
+    build: async (options) => {
+      await buildFixture(options);
+      await writeFile(path.join(options.destination, "index.html"), '<html lang="en" data-theme-override="christmas">');
+    },
+    wrangler: unexpectedCLI,
+  }), /Unexpected dev theme override in index\.html/);
+
+  const scratch = await mkdtemp(path.join(tmpdir(), "ktiler-site-build-"));
+  t.after(() => rm(scratch, { recursive: true, force: true }));
+  const siteDir = path.join(scratch, "site");
+  const releaseDir = path.join(scratch, "release");
+
+  await buildSite({ destination: siteDir, releaseDirectory: releaseDir });
+  await verifySite(siteDir);
+
+  assert.ok(publicFiles.has("themes/loader.js"));
+  assert.ok(!publicFiles.has("themes/index.mjs"));
+  for (const theme of siteThemes.keys()) {
+    assert.ok(publicFiles.has(`themes/${theme}/theme.css`));
+    assert.ok(publicFiles.has(`themes/${theme}/theme.js`));
+  }
+  await assert.rejects(stat(path.join(siteDir, "themes/index.mjs")), { code: "ENOENT" });
 });

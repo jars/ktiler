@@ -1,6 +1,20 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { siteFiles } from "./site-files.mjs";
+import { applyThemeOverride, parseDevCliArgs, resolveThemeOverride, siteFiles } from "./site-files.mjs";
+
+const usage = "Usage: bun run dev [--theme <name|none>]";
+let theme = null;
+try {
+  const parsed = parseDevCliArgs(process.argv.slice(2), { usage });
+  if (parsed.help) {
+    console.log(usage);
+    process.exit(0);
+  }
+  theme = parsed.theme ?? resolveThemeOverride(process.env.KTILER_THEME || null);
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
 
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 5173);
@@ -8,14 +22,18 @@ const port = Number(process.env.PORT || 5173);
 const server = createServer(async (request, response) => {
   const { pathname } = new URL(request.url, "http://localhost");
   const directory = pathname.endsWith("/") ? pathname : `${pathname}/`;
-  const file = siteFiles.get(pathname) ?? siteFiles.get(`${directory}index.html`);
+  const resolved = siteFiles.has(pathname) ? pathname : `${directory}index.html`;
+  const file = siteFiles.get(resolved);
   if (!file || !["GET", "HEAD"].includes(request.method)) {
     response.writeHead(404);
     response.end("Not found");
     return;
   }
   try {
-    const body = await readFile(new URL(file.source, import.meta.url));
+    let body = await readFile(new URL(file.source, import.meta.url));
+    if (theme && resolved.endsWith(".html")) {
+      body = applyThemeOverride(resolved, body.toString("utf8"), theme);
+    }
     response.writeHead(200, {
       "Content-Type": file.mime,
       "Cache-Control": "no-store",
@@ -36,4 +54,4 @@ server.on("error", (error) => {
   console.error(error.message);
   process.exitCode = 1;
 });
-server.listen(port, host, () => console.log(`ktiler website: http://${host}:${server.address().port}`));
+server.listen(port, host, () => console.log(`ktiler website: http://${host}:${server.address().port}${theme ? ` (theme override: ${theme})` : ""}`));
