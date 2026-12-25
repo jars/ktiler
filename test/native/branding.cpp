@@ -321,6 +321,7 @@ int main(int argc, char **argv)
         check(metadata.copyrightText() == QString::fromUtf8("© 2026 Jordan Arsenault"), "Wrong copyright");
         check(metadata.authors().size() == 1, "Missing author");
         check(metadata.authors().first().name() == "Jordan Arsenault", "Wrong author");
+        check(metadata.authors().first().emailAddress() == "jordan@ktiler.org", "Wrong author email");
         check(metadata.authors().first().webAddress() == "https://jordanarseno.com", "Wrong author website");
         check(metadata.website() == "https://ktiler.org", "Wrong project website");
         check(metadata.bugReportUrl() == "https://github.com/jars/ktiler/issues", "Wrong bug report URL");

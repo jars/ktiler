@@ -30,7 +30,7 @@ test("branding package preserves identity and includes original artwork and MIT 
   assert.equal(lock.packages[""].version, pkg.version);
   assert.equal(metadata.KPlugin.License, "MIT");
   assert.equal(metadata.KPlugin.EnabledByDefault, false);
-  assert.deepEqual(metadata.KPlugin.Authors, [{ Name: "Jordan Arsenault", Website: "https://jordanarseno.com" }]);
+  assert.deepEqual(metadata.KPlugin.Authors, [{ Name: "Jordan Arsenault", Email: "jordan@ktiler.org", Website: "https://jordanarseno.com" }]);
   for (const name of ["ktiler-icon.png", "ktiler-logo-w-text.png"]) {
     assert.deepEqual(await readFile(path.join(directory, "contents/images", name)), await readFile(new URL(`../${name}`, import.meta.url)));
   }

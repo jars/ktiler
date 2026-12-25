@@ -109,7 +109,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
     const footer = page.match(/<footer class="site-footer page-width">[\s\S]*?<\/footer>/)?.[0];
     assert.ok(footer);
     assert.match(footer, /class="brand"[\s\S]*?<p class="footer-credit">[\s\S]*?<nav aria-label="Footer">/);
-    assert.match(footer, /© 2026 <a href="https:\/\/jordanarseno\.com">Jordan Arsenault<\/a>/);
+    assert.match(footer, /© 2026 <a href="https:\/\/jordanarseno\.com">Jordan Arsenault<\/a> · <a href="mailto:jordan@ktiler\.org">jordan@ktiler\.org<\/a>/);
     assert.match(footer, /href="\/LICENSE\.md">MIT License<\/a>/);
   }
   for (const id of ["compatibility", "setup", "shortcuts", "layouts", "window-gap", "spread-resize"]) {
@@ -202,6 +202,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
       "@id": `${site}/#jordan-arsenault`,
       name: "Jordan Arsenault",
       url: "https://jordanarseno.com",
+      email: "mailto:jordan@ktiler.org",
     });
     assert.deepEqual(guide.author, desktop.author);
     assert.equal(source.codeRepository, "https://github.com/jars/ktiler");
@@ -232,6 +233,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
     for (const path of ["/#install", "/simulator/", "/help/", "/help/#compatibility"]) {
       assert.ok(text.includes(`](${site}${path})`), `Missing llms.txt link to ${path}`);
     }
+    assert.ok(text.includes("(mailto:jordan@ktiler.org)"), "Missing llms.txt contact email");
   });
 });
 

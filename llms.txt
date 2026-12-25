@@ -19,4 +19,5 @@ and does not change your desktop.
 
 - [Source code](https://github.com/jars/ktiler): Project source and development documentation.
 - [Report an issue](https://github.com/jars/ktiler/issues): Bug reports and feature requests.
+- [Contact Jordan Arsenault](mailto:jordan@ktiler.org): Questions and feedback (`jordan@ktiler.org`).
 - [MIT license](https://ktiler.org/LICENSE.md): Project software license.
