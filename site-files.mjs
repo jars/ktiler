@@ -2,7 +2,9 @@ import { extname } from "node:path";
 import { readFileSync } from "node:fs";
 import {
   applyThemeOverride,
+  getChineseNewYearDate,
   getEasterDate,
+  getPersianNewYearDate,
   resolveThemeForDate,
   resolveThemeOverride,
   siteThemes,
@@ -11,7 +13,15 @@ import {
 
 const { KPlugin: { Version: version } } = JSON.parse(readFileSync(new URL("./kwin/metadata.json", import.meta.url)));
 export const brandedArchive = `releases/${version}/ktiler.kwinscript`;
-export { applyThemeOverride, getEasterDate, resolveThemeForDate, resolveThemeOverride, siteThemes };
+export {
+  applyThemeOverride,
+  getChineseNewYearDate,
+  getEasterDate,
+  getPersianNewYearDate,
+  resolveThemeForDate,
+  resolveThemeOverride,
+  siteThemes,
+};
 
 const mime = {
   ".html": "text/html; charset=utf-8",

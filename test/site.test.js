@@ -3,7 +3,14 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createInterface } from "node:readline";
 import test from "node:test";
-import { getEasterDate, parseDevCliArgs, resolveThemeForDate, siteThemes } from "../site-files.mjs";
+import {
+  getChineseNewYearDate,
+  getEasterDate,
+  getPersianNewYearDate,
+  parseDevCliArgs,
+  resolveThemeForDate,
+  siteThemes,
+} from "../site-files.mjs";
 
 test("the website serves a scripted preview, simulator, and Help with shared navigation", async (t) => {
   const server = spawn(process.execPath, [new URL("../server.mjs", import.meta.url).pathname], {
@@ -237,7 +244,40 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   });
 });
 
-test("holiday schedule resolves exact browser-local dates including Gregorian Easter", () => {
+test("holiday schedule resolves exact browser-local dates including Chinese New Year, Nowruz, and Gregorian Easter", () => {
+  const knownChineseNewYears = [
+    [2025, 1, 29],
+    [2026, 2, 17],
+    [2027, 2, 6],
+    [2028, 1, 26],
+    [2029, 2, 13],
+    [2030, 2, 3],
+    [2034, 2, 19],
+  ];
+  for (const [year, month, day] of knownChineseNewYears) {
+    assert.deepEqual(getChineseNewYearDate(year), { month, day }, `Chinese New Year ${year}`);
+    assert.equal(resolveThemeForDate(new Date(year, month - 1, day)), "chinese-new-year");
+    assert.equal(resolveThemeForDate(new Date(year, month - 1, day - 1)), null);
+    const nextDayExpected = month === 2 && day + 1 === 14 ? "valentines" : null;
+    assert.equal(resolveThemeForDate(new Date(year, month - 1, day + 1)), nextDayExpected);
+  }
+
+  const knownPersianNewYears = [
+    [2025, 3, 21],
+    [2026, 3, 21],
+    [2027, 3, 21],
+    [2028, 3, 20],
+    [2029, 3, 20],
+    [2030, 3, 21],
+    [2032, 3, 20],
+  ];
+  for (const [year, month, day] of knownPersianNewYears) {
+    assert.deepEqual(getPersianNewYearDate(year), { month, day }, `Nowruz ${year}`);
+    assert.equal(resolveThemeForDate(new Date(year, month - 1, day)), "persian-new-year");
+    assert.equal(resolveThemeForDate(new Date(year, month - 1, day - 1)), null);
+    assert.equal(resolveThemeForDate(new Date(year, month - 1, day + 1)), null);
+  }
+
   const knownEasters = [
     [2025, 4, 20],
     [2026, 4, 5],
@@ -259,7 +299,7 @@ test("holiday schedule resolves exact browser-local dates including Gregorian Ea
   assert.equal(resolveThemeForDate(new Date(2026, 9, 31)), "halloween");
   assert.equal(resolveThemeForDate(new Date(2026, 11, 25)), "christmas");
 
-  // Non-holidays return null, and every year has exactly 6 holiday dates.
+  // Non-holidays return null, and every year has exactly 8 distinct holiday dates.
   for (const year of [2026, 2027, 2028]) {
     const matched = new Map();
     for (let d = new Date(year, 0, 1); d.getFullYear() === year; d.setDate(d.getDate() + 1)) {

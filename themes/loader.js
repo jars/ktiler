@@ -1,4 +1,72 @@
 (() => {
+  // Official Purple Mountain / Hong Kong Observatory Chinese New Year dates (MMDD) for 2000-2100.
+  const chineseNewYearMMDD = [
+    205, 124, 212, 201, 122, 209, 129, 218, 207, 126, // 2000-2009
+    214, 203, 123, 210, 131, 219, 208, 128, 216, 205, // 2010-2019
+    125, 212, 201, 122, 210, 129, 217, 206, 126, 213, // 2020-2029
+    203, 123, 211, 131, 219, 208, 128, 215, 204, 124, // 2030-2039
+    212, 201, 122, 210, 130, 217, 206, 126, 214, 202, // 2040-2049
+    123, 211, 201, 219, 208, 128, 215, 204, 124, 212, // 2050-2059
+    202, 121, 209, 129, 217, 205, 126, 214, 203, 123, // 2060-2069
+    211, 131, 219, 207, 127, 215, 205, 124, 212, 202, // 2070-2079
+    122, 209, 129, 217, 206, 126, 214, 203, 124, 210, // 2080-2089
+    130, 218, 207, 127, 215, 205, 125, 212, 201, 121, // 2090-2099
+    209, // 2100
+  ];
+
+  function getChineseNewYearDate(year) {
+    const entry = chineseNewYearMMDD[year - 2000];
+    if (entry) {
+      return { month: Math.floor(entry / 100), day: entry % 100 };
+    }
+    if (typeof Intl === "object" && typeof Intl.DateTimeFormat === "function") {
+      try {
+        const fmt = new Intl.DateTimeFormat("en-u-ca-chinese", {
+          timeZone: "UTC",
+          month: "numeric",
+          day: "numeric",
+        });
+        for (let offset = 0; offset <= 32; offset++) {
+          const dt = new Date(Date.UTC(year, 0, 20 + offset, 12));
+          const parts = fmt.formatToParts(dt);
+          const m = Number(parts.find((p) => p.type === "month")?.value);
+          const d = Number(parts.find((p) => p.type === "day")?.value);
+          if (m === 1 && d === 1) {
+            return { month: dt.getUTCMonth() + 1, day: dt.getUTCDate() };
+          }
+        }
+      } catch {
+        // Ignore unsupported Intl calendar environments.
+      }
+    }
+    return null;
+  }
+
+  // Kazimierz Borkowski's Solar Hijri algorithm for Nowruz (1 Farvardin).
+  const persianBreaks = [
+    -61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181,
+    1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178,
+  ];
+
+  function getPersianNewYearDate(year) {
+    const jy = year - 621;
+    let leapJ = -14;
+    let jp = persianBreaks[0];
+    let jump = 0;
+    for (let i = 1; i < persianBreaks.length; i++) {
+      const jm = persianBreaks[i];
+      jump = jm - jp;
+      if (jy < jm) break;
+      leapJ += Math.trunc(jump / 33) * 8 + Math.trunc((jump % 33) / 4);
+      jp = jm;
+    }
+    const n = jy - jp;
+    leapJ += Math.trunc(n / 33) * 8 + Math.trunc(((n % 33) + 3) / 4);
+    if (jump % 33 === 4 && jump - n === 4) leapJ += 1;
+    const leapG = Math.trunc(year / 4) - Math.trunc((Math.trunc(year / 100) + 1) * 3 / 4) - 150;
+    return { month: 3, day: 20 + leapJ - leapG };
+  }
+
   // Anonymous Gregorian (Meeus/Jones/Butcher) algorithm for Easter Sunday.
   function getEasterDate(year) {
     const a = year % 19;
@@ -23,6 +91,13 @@
       assets: ["theme.css", "theme.js"],
       matches: (month, day) => month === 1 && day === 1,
     },
+    "chinese-new-year": {
+      assets: ["theme.css", "theme.js"],
+      matches: (month, day, year) => {
+        const cny = getChineseNewYearDate(year);
+        return Boolean(cny && month === cny.month && day === cny.day);
+      },
+    },
     valentines: {
       assets: ["theme.css", "theme.js"],
       matches: (month, day) => month === 2 && day === 14,
@@ -30,6 +105,13 @@
     "st-patricks": {
       assets: ["theme.css", "theme.js"],
       matches: (month, day) => month === 3 && day === 17,
+    },
+    "persian-new-year": {
+      assets: ["theme.css", "theme.js"],
+      matches: (month, day, year) => {
+        const nowruz = getPersianNewYearDate(year);
+        return month === nowruz.month && day === nowruz.day;
+      },
     },
     easter: {
       assets: ["theme.css", "theme.js"],
@@ -60,7 +142,13 @@
 
   // Expose registry and schedule helpers when evaluated by Node tooling/tests.
   if (typeof globalThis === "object" && typeof document === "undefined") {
-    globalThis.__ktilerThemes = { themes, getEasterDate, resolveThemeForDate };
+    globalThis.__ktilerThemes = {
+      themes,
+      getChineseNewYearDate,
+      getPersianNewYearDate,
+      getEasterDate,
+      resolveThemeForDate,
+    };
     return;
   }
 

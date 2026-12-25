@@ -14,7 +14,18 @@ const loaderSource = readFileSync(new URL("./loader.js", import.meta.url), "utf8
 const sandbox = {};
 sandbox.globalThis = sandbox;
 vm.runInNewContext(loaderSource, sandbox, { filename: "themes/loader.js" });
-const { themes: rawThemes, getEasterDate: rawGetEasterDate, resolveThemeForDate } = sandbox.__ktilerThemes;
+const {
+  themes: rawThemes,
+  getChineseNewYearDate: rawGetChineseNewYearDate,
+  getPersianNewYearDate: rawGetPersianNewYearDate,
+  getEasterDate: rawGetEasterDate,
+  resolveThemeForDate,
+} = sandbox.__ktilerThemes;
+export const getChineseNewYearDate = (year) => {
+  const date = rawGetChineseNewYearDate(year);
+  return date ? { ...date } : null;
+};
+export const getPersianNewYearDate = (year) => ({ ...rawGetPersianNewYearDate(year) });
 export const getEasterDate = (year) => ({ ...rawGetEasterDate(year) });
 export { resolveThemeForDate };
 

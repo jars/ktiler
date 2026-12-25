@@ -1,0 +1,199 @@
+:root[data-theme="chinese-new-year"] {
+  --paper: #fdf9f3;
+  --surface: #f5e9db;
+  --ink: #321818;
+  --action: #b31e24;
+  --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  --rule: color-mix(in srgb, #c98f16 26%, var(--surface));
+  --cny-crimson: #b31e24;
+  --cny-crimson-dark: #871419;
+  --cny-soft: #fdf0e4;
+  --cny-gold: #c98f16;
+  --cny-gold-dark: #784f05;
+}
+
+/* Header spacing for the silk lantern logo accessory and lantern-and-coin garland. */
+[data-theme="chinese-new-year"] .site-header {
+  position: relative;
+  padding-top: 26px;
+  border-bottom-color: color-mix(in srgb, var(--cny-gold) 36%, var(--surface));
+}
+[data-theme="chinese-new-year"] .site-header:has(.chinese-new-year-garland) {
+  border-bottom-color: transparent;
+}
+[data-theme="chinese-new-year"] .site-header .brand {
+  position: relative;
+  overflow: visible;
+}
+.chinese-new-year-lantern {
+  position: absolute;
+  top: -19px;
+  left: -10px;
+  width: 38px;
+  height: auto;
+  transform: rotate(-14deg);
+  transform-origin: 55% 78%;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgb(50 24 24 / 20%));
+}
+
+.chinese-new-year-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: 28px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+.chinese-new-year-garland svg {
+  display: block;
+  width: 100%;
+  height: 28px;
+  overflow: visible;
+}
+.chinese-new-year-charm {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+.chinese-new-year-glow { opacity: .24; }
+@media (prefers-reduced-motion: no-preference) {
+  .chinese-new-year-charm[data-phase="0"] .chinese-new-year-glow { animation: cny-glow 3.5s ease-in-out infinite; }
+  .chinese-new-year-charm[data-phase="1"] .chinese-new-year-glow { animation: cny-glow 4.2s ease-in-out -1.3s infinite; }
+  .chinese-new-year-charm[data-phase="2"] { animation: cny-sway 4.4s ease-in-out -0.9s infinite; }
+}
+@keyframes cny-glow {
+  0%, 100% { opacity: .36; }
+  50% { opacity: .12; }
+}
+@keyframes cny-sway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+/* Homepage greeting pill. */
+.chinese-new-year-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 4px 12px 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--cny-gold) 44%, var(--paper));
+  border-radius: 999px;
+  background: var(--cny-soft);
+  color: var(--cny-crimson-dark);
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.chinese-new-year-lantern-icon { flex: none; }
+.cny-icon-body { fill: #cc2329; stroke: var(--cny-crimson-dark); stroke-width: .7; }
+.cny-icon-gold { fill: #eab328; }
+.cny-icon-rib { fill: none; stroke: #f5cd5b; stroke-width: .75; }
+.cny-icon-tassel { stroke: #b31e24; stroke-width: 1.2; stroke-linecap: round; }
+
+/* Festive accents that preserve high contrast. */
+[data-theme="chinese-new-year"] .button:hover {
+  background: var(--cny-crimson-dark);
+}
+[data-theme="chinese-new-year"] .tile-active {
+  fill: var(--cny-crimson);
+}
+[data-theme="chinese-new-year"] .monitor-move .move-arrow {
+  stroke: var(--cny-gold);
+}
+[data-theme="chinese-new-year"] .install-section {
+  background: linear-gradient(180deg, #f6ece0 0%, #efe2d2 100%);
+  border-top-color: color-mix(in srgb, var(--cny-gold) 32%, var(--surface));
+}
+[data-theme="chinese-new-year"] .install-recommended {
+  background: var(--cny-soft);
+  border-color: color-mix(in srgb, var(--cny-gold) 44%, var(--paper));
+  color: var(--cny-crimson-dark);
+}
+[data-theme="chinese-new-year"] .install-terminal {
+  --terminal-chrome: #ebd9c7;
+  --terminal-edge: #c7a685;
+  --terminal-controls: #7c563a;
+  --terminal-pane: #241214;
+  --terminal-text: #fbf2e8;
+  --terminal-prompt: #f5c249;
+}
+[data-theme="chinese-new-year"] .install-terminal-copy {
+  background: #3d1c20;
+}
+[data-theme="chinese-new-year"] .install-terminal-copy:enabled:hover {
+  background: #54272c;
+}
+[data-theme="chinese-new-year"] .footer-credit span[role="img"] {
+  color: var(--cny-crimson);
+  font-weight: 700;
+}
+
+/* Crimson-and-gold lacquer styling for the showcase and browser simulator. */
+[data-theme="chinese-new-year"] .tiling-dots::before {
+  background: radial-gradient(circle, #c99a5ccc 1px, transparent 1px) center / 20px 20px, #f7eee2;
+}
+[data-theme="chinese-new-year"] .tiling-tip {
+  --tip-bg: #fff6e8;
+  --tip-line: #deb566;
+  color: #6e4506;
+  box-shadow: 0 2px 6px rgb(110 69 6 / 15%);
+}
+[data-theme="chinese-new-year"] .window {
+  --preview-terminal: #261315;
+  --preview-image: #fceddc;
+}
+[data-theme="chinese-new-year"] .browser-home-monitors path[fill="#cf984c"] {
+  fill: #b84a39;
+}
+[data-theme="chinese-new-year"] .browser-home-monitors path[stroke="#d9b5ea"] {
+  stroke: #f5c249;
+}
+[data-theme="chinese-new-year"] .window[data-app="terminal"] {
+  --app-edge: #6e353a;
+  --app-ink: #fbf2e8;
+  --prompt: #f5c249;
+}
+[data-theme="chinese-new-year"] .window[data-app="image"] {
+  --app-paper: #fceddc;
+  --app-chrome: #f0d7bf;
+  --app-divider: #c79e7b;
+  --app-edge: var(--app-divider);
+  --app-ink: #47211c;
+  --ridge-line: #7d2d24;
+  --ridge-light: #fff4bd;
+}
+[data-theme="chinese-new-year"] .window[data-app="image"] .image-ridge {
+  fill: #a84436;
+}
+[data-theme="chinese-new-year"] .window[data-app="image"] .image-guides path {
+  stroke: #7d2d2440;
+}
+[data-theme="chinese-new-year"] .simulator {
+  --accent: #b31e24;
+  --line: #d6bfa6;
+  padding-top: 34px;
+}
+[data-theme="chinese-new-year"] #shortcut-list .shortcut-actions button[aria-pressed="true"] {
+  background: #faeae0;
+  border-color: #dfae9c;
+}
+
+.chinese-new-year-ambient {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@media (max-width: 820px) {
+  [data-theme="chinese-new-year"] .site-header { padding-top: 22px; }
+  [data-theme="chinese-new-year"] .hero { padding-top: 38px; }
+  [data-theme="chinese-new-year"] .simulator { padding-top: 28px; }
+  .chinese-new-year-lantern { width: 34px; top: -17px; left: -8px; }
+}
