@@ -3,8 +3,8 @@
   <a href="ktiler-logo-w-text-dark.png#gh-dark-mode-only"><img src="ktiler-logo-w-text-dark.png" alt="ktiler" width="260"></a>
 </p>
 
-**[ktiler.org](https://ktiler.org)** — Try ktiler in your browser or find installation instructions
-([Deutsch](https://ktiler.org/de/) · [Español](https://ktiler.org/es/) · [Português](https://ktiler.org/pt-br/) · [Français](https://ktiler.org/fr/) · [简体中文](https://ktiler.org/zh-cn/) · [日本語](https://ktiler.org/ja/) · [Polski](https://ktiler.org/pl/) · [Italiano](https://ktiler.org/it/) · [한국어](https://ktiler.org/ko/) · [Русский](https://ktiler.org/ru/) · [Svenska](https://ktiler.org/sv/)).
+**[ktiler.org](https://ktiler.org)** — Try ktiler in your browser or find installation instructions.<br>
+[Deutsch](https://ktiler.org/de/) · [Español](https://ktiler.org/es/) · [Português](https://ktiler.org/pt-br/) · [Français](https://ktiler.org/fr/) · [简体中文](https://ktiler.org/zh-cn/) · [日本語](https://ktiler.org/ja/) · [Polski](https://ktiler.org/pl/) · [Italiano](https://ktiler.org/it/) · [한국어](https://ktiler.org/ko/) · [Русский](https://ktiler.org/ru/) · [Svenska](https://ktiler.org/sv/)
 
 # Automatic window tiling for KDE Plasma
 
