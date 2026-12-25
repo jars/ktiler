@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "switcherLabel": "Sprache",
+    "footerLanguagesLabel": "Sprachen"
+  },
+  "banner": {
+    "message": "Diese Seite ist auch auf Deutsch verfügbar.",
+    "action": "Auf Deutsch wechseln",
+    "dismiss": "Sprachhinweis schließen"
+  },
+  "nav": {
+    "skipToContent": "Zum Inhalt springen",
+    "homeAriaLabel": "ktiler Startseite",
+    "mainLabel": "Hauptnavigation",
+    "footerLabel": "Fußzeile",
+    "home": "Startseite",
+    "install": "Installieren/Aktualisieren",
+    "simulator": "Simulator",
+    "help": "Hilfe",
+    "github": "GitHub",
+    "license": "MIT-Lizenz",
+    "credits": "Bildnachweise",
+    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Mit <span role=\"img\" aria-label=\"Liebe\">♡</span> für die KDE-Community entwickelt."
+  },
+  "home": {
+    "title": "ktiler — Automatisches Window-Tiling für KDE Plasma",
+    "description": "ktiler ordnet Ihre Fenster unter KDE Plasma 6.3 oder neuer mit Wayland automatisch an. Installieren Sie es per Terminal oder Systemeinstellungen oder testen Sie es im Browser.",
+    "schemaAppDescription": "Ein kostenloses Open-Source-KWin-Skript, das Fenster unter KDE Plasma automatisch anordnet.",
+    "schemaRequirements": "KDE Plasma 6.3 oder neuer in einer Wayland-Sitzung",
+    "schemaSourceName": "ktiler-Quellcode",
+    "heroTitle": "Automatisches Window-Tiling für KDE Plasma",
+    "tagline": "Platz für alles, was kommt.",
+    "ledeHtml": "Öffnen Sie ein Fenster und <strong>ktiler</strong> ordnet die übrigen automatisch neu an. Ein kostenloses Open-Source-KWin-Skript für die Plasma-Arbeitsfläche, die Sie bereits nutzen.",
+    "installCtaHtml": "<strong>ktiler</strong> installieren",
+    "tryBrowser": "Im Browser testen",
+    "compatibility": "Für KDE Plasma 6.3 oder neuer unter Wayland, einschließlich Kubuntu 26.04 LTS.",
+    "layoutsTitle": "Wählen Sie Ihr Layout",
+    "layoutsBody": "Ordnen Sie Apps nebeneinander oder übereinander an oder teilen Sie den Bildschirm in Bereiche auf. Ziehen Sie an einer gemeinsamen Kante, um einem Fenster mehr Platz zu geben.",
+    "layoutSplits": "Aufteilung",
+    "layoutColumns": "Spalten",
+    "layoutRows": "Zeilen",
+    "monitorsTitle": "Fenster auf den nächsten Bildschirm verschieben",
+    "monitorsBodyHtml": "Nutzen Sie {chord} mit einer Richtungstaste, um Fenster zu tauschen. Am Bildschirmrand verschiebt dasselbe Tastenkürzel das Fenster auf den nächsten Monitor in dieser Richtung. Alle Tastenkürzel lassen sich anpassen.",
+    "directionKeysLabel": "Richtungstasten",
+    "dirUp": "Hoch",
+    "dirLeft": "Links",
+    "dirDown": "Runter",
+    "dirRight": "Rechts",
+    "tryMovingSimulator": "Fenster im Simulator verschieben",
+    "display1": "Bildschirm 1",
+    "display2": "Bildschirm 2",
+    "installTitleHtml": "<strong>ktiler</strong> installieren oder aktualisieren",
+    "installRequirementsHtml": "Erfordert KDE Plasma 6.3 oder neuer in einer Wayland-Sitzung. <a href=\"{compatHref}\">Kompatibilität prüfen</a>.",
+    "terminalHeading": "Über ein Terminal installieren",
+    "recommended": "Empfohlen",
+    "terminalP1Html": "Das Installationsskript sichert bestehende Einstellungen und fügt <strong>ktiler Settings</strong> zum Anwendungsstarter hinzu. Vor dem Aktivieren prüft es Ihre Plasma-Sitzung auf andere Tiling-Skripte und Tastenkürzel-Konflikte.",
+    "terminalP2": "Führen Sie denselben Befehl zum Aktualisieren aus. Falls ktiler aktiv ist, fragt das Installationsskript vorher nach, bevor es vorübergehend deaktiviert wird.",
+    "terminalP3Html": "Zusätzlich wird ein <strong>Systemabschnitt-Symbol</strong> eingerichtet: Sehen Sie sofort, ob das Tiling aktiv oder pausiert ist, und schalten Sie per Klick um.",
+    "terminalP4Html": "Das Aktivieren von ktiler kann offene Fenster neu anordnen. Ohne <code>sudo</code> ausführen:",
+    "terminalBarTitle": "Terminal",
+    "copyCommand": "Befehl kopieren",
+    "readScript": "Installationsskript ansehen",
+    "noscriptCopy": "Markieren Sie den Befehl, um ihn manuell zu kopieren.",
+    "fileHeading": "Aus Datei installieren",
+    "fileP1Html": "Kein Terminal erforderlich. Dies installiert ktiler ohne Systemabschnitt-Symbol. Einstellungen ändern Sie über <strong>Einrichten</strong> unter <strong>KWin-Skripte</strong>.",
+    "fileNoteHtml": "<strong>Aktualisierung aus einer Datei?</strong> Stellen Sie Fenster wieder her oder pausieren Sie ktiler, entfernen Sie das Häkchen bei ktiler unter <strong>KWin-Skripte</strong> und klicken Sie vor dem Update auf <strong>Anwenden</strong>.",
+    "fileStepsHtml": [
+      "<a href=\"/ktiler.kwinscript\" download><strong>ktiler.kwinscript</strong> herunterladen</a>.",
+      "<strong>Systemeinstellungen</strong> öffnen und nach <strong>KWin-Skripte</strong> suchen.",
+      "<strong>Aus Datei installieren…</strong> wählen und die heruntergeladene Datei auswählen.",
+      "<strong>ktiler</strong> ankreuzen und auf <strong>Anwenden</strong> klicken, um das Tiling zu starten."
+    ]
+  },
+  "help": {
+    "title": "ktiler Hilfe: KDE-Plasma-Kompatibilität, Einrichtung & Tastenkürzel",
+    "description": "Prüfen Sie, ob Ihr KDE-Plasma-Desktop ktiler unterstützt, schließen Sie die Einrichtung ab und lernen Sie die Tastenkürzel für Fenster, Layouts und das Pausieren.",
+    "schemaHeadline": "ktiler Hilfe",
+    "schemaDescription": "Kompatibilität, Einrichtung, Tastenkürzel, Layouts und Größenänderung für ktiler unter KDE Plasma.",
+    "h1": "ktiler Hilfe",
+    "onThisPageLabel": "Auf dieser Seite",
+    "toc": {
+      "compatibility": "Kompatibilität",
+      "setup": "Einrichtung",
+      "shortcuts": "Tastenkürzel",
+      "layouts": "Layouts",
+      "gaps": "Abstände",
+      "spreadResize": "Verteilte Größenänderung",
+      "pause": "Pausieren oder entfernen"
+    },
+    "compatibility": {
+      "title": "KDE-Plasma-Kompatibilität",
+      "leadHtml": "<strong>ktiler erfordert KDE Plasma 6.3 oder neuer in einer Wayland-Sitzung.</strong> Plasma 5 und X11-Sitzungen werden nicht unterstützt.",
+      "releasesHeading": "Welche Distributionen erfüllen die Anforderungen?",
+      "releasesHtml": [
+        "<strong>Kubuntu 26.04 LTS oder neuer:</strong> 26.04 LTS enthält Plasma 6.6 und nutzt standardmäßig Wayland. Kubuntu 24.04 LTS liefert Plasma 5.27 aus und reicht nicht aus.",
+        "<strong>Fedora KDE Plasma Desktop oder Kinoite:</strong> Nutzen Sie eine aktuell unterstützte Version. Dies sind die KDE-Editionen, nicht Fedora Workstation.",
+        "<strong>KDE neon:</strong> Nutzen Sie die vollständig aktualisierte User Edition. Neon aktualisiert Plasma unabhängig von der Ubuntu-LTS-Basis.",
+        "<strong>openSUSE Leap 16.0 oder neuer:</strong> Wählen Sie bei der Installation KDE Plasma. Leap 16.0 enthält Plasma 6.4 mit Wayland-Sitzung.",
+        "<strong>Debian 13 oder neuer:</strong> Wählen Sie bei der Installation KDE Plasma. Debian 13 enthält Plasma 6.3.",
+        "<strong>openSUSE Tumbleweed oder Arch Linux:</strong> Nutzen Sie eine vollständig aktualisierte KDE-Plasma-Installation."
+      ],
+      "checkHeading": "System prüfen",
+      "checkGuiHtml": "Suchen Sie in den Systemeinstellungen nach <strong>Über dieses System</strong>. Prüfen Sie <strong>KDE-Plasma-Version: 6.3 oder neuer</strong> und <strong>Grafik-Plattform: Wayland</strong>.",
+      "checkCliIntro": "Oder führen Sie diese Befehle in einem Terminal Ihrer Desktop-Sitzung aus:",
+      "checkCliOutroHtml": "Die erste Zeile nennt Ihre Distribution. Die beiden anderen sollten Plasma 6.3 oder neuer sowie <code>Session: wayland</code> anzeigen.",
+      "nextLinksHtml": "<a href=\"{installHref}\">Installationsschritte ansehen</a> oder <a href=\"{simulatorHref}\">Browser-Simulator testen</a>. Der Simulator benötigt kein KDE und verändert Ihren Desktop nicht."
+    },
+    "setup": {
+      "title": "Einrichtung abschließen",
+      "paragraphsHtml": [
+        "Das Terminal-Installationsskript aktiviert ktiler, nachdem es auf bekannte Auto-Tiler und Konflikte bei globalen Kurzbefehlen geprüft hat. Beim Aktivieren können offene Fenster neu angeordnet werden. Das Skript deaktiviert weder andere Tiler noch entfernt es Kurzbefehle ohne Ihre Zustimmung.",
+        "Das Installationsskript fragt nach <a href=\"#window-gap\">Fenster- und Bildschirmrand-Abständen</a>. Drücken Sie <strong>Eingabe</strong>, um den jeweils angezeigten Wert zu übernehmen.",
+        "<strong>Zum Aktualisieren:</strong> Speichern Sie Ihre Arbeit und führen Sie den <a href=\"{installHref}\">Terminal-Installationsbefehl</a> erneut aus. Läuft ktiler bereits, drücken Sie <strong>Eingabe</strong> zum Aktualisieren oder <strong>N</strong>, um es unverändert laufen zu lassen. Das Skript sichert Ihre Dateien, deaktiviert ktiler kurzzeitig und aktiviert es anschließend wieder. Das Neuladen setzt sitzungsbezogene Layouts zurück und kann offene Fenster verschieben.",
+        "Wenn Sie abbrechen oder das Update nach dem Stoppen fehlschlägt, versucht das Skript, die vorherige Version wiederherzustellen und neu zu starten. Schlägt dies fehl, prüfen Sie <strong>KWin-Skripte</strong> und den im Terminal angezeigten Sicherungspfad.",
+        "<strong>Falls die Einrichtung stoppt:</strong> Deaktivieren Sie andere Auto-Tiler unter <strong>KWin-Skripte</strong> oder <strong>Arbeitsflächen-Effekte</strong>. Bei einem Tastenkürzel-Konflikt ändern Sie die Belegung unter <strong>ktiler Settings → Shortcuts</strong> oder <strong>Systemeinstellungen → Tastatur → Kurzbefehle</strong>. Das integrierte Fenstereinrasten und der Kachel-Editor von KDE sind keine separaten Auto-Tiler.",
+        "<strong>Manuell aktivieren:</strong> Öffnen Sie <strong>Systemeinstellungen → KWin-Skripte</strong>, haken Sie <strong>ktiler</strong> an und klicken Sie auf <strong>Anwenden</strong>. Dieser Schritt ist auch nach <strong>Aus Datei installieren…</strong> erforderlich. Fehlt ktiler in der Liste, schließen und öffnen Sie die Systemeinstellungen neu.",
+        "<strong>Systemabschnitt:</strong> Das Terminal-Installationsskript fügt ein Symbol im Systemabschnitt hinzu, wenn Python 3 mit PyGObject und Gio verfügbar ist. Ein Klick pausiert das Tiling oder setzt es fort. Ist ktiler in den Systemeinstellungen deaktiviert, öffnet das ausgegraute Symbol stattdessen <strong>KWin-Skripte</strong>. Die eigenständige <code>.kwinscript</code>-Datei installiert kein Systemabschnitt-Symbol."
+      ]
+    },
+    "shortcuts": {
+      "title": "Tastenkürzel",
+      "directionsText": "Verwenden Sie W, A, S oder D für die Richtung. Am Bildschirmrand verschiebt das Tauschen das Fenster auf den nächsten Bildschirm.",
+      "wasdAriaLabel": "Richtungstasten: W hoch, A links, S runter, D rechts",
+      "directionKeySuffix": "Richtungstaste",
+      "rows": {
+        "focus": "Fenster fokussieren",
+        "swap": "Fenster tauschen oder verschieben",
+        "binary": "Binär-Layout",
+        "columns": "Spalten-Layout",
+        "rows": "Zeilen-Layout",
+        "rotateRight": "Nach rechts rotieren",
+        "rotateLeft": "Nach links rotieren",
+        "pause": "Tiling pausieren / fortsetzen"
+      },
+      "notesHtml": [
+        "Verwenden Sie die Zifferntasten der oberen Reihe zum Wechseln der Layouts. Wenn ein Tastenkürzel auf Ihrer Tastaturbelegung nicht passt, können Sie es unter Einrichten ändern.",
+        "Öffnen Sie <strong>ktiler Settings</strong> im Anwendungsstarter oder klicken Sie auf <strong>Einrichten</strong> neben <strong>ktiler</strong> unter <strong>KWin-Skripte</strong>. Geben Sie im Reiter <strong>Shortcuts</strong> eine Kombination als Text ein, etwa <code>Alt+W</code>. Leeren Sie ein Feld, um die Belegung aufzuheben, und klicken Sie auf <strong>Anwenden</strong>.",
+        "Wenn eine gespeicherte Änderung nicht sofort greift, öffnen Sie das Fenstermenü mit {altF3} und wählen Sie <strong>ktiler → Reload settings</strong>."
+      ]
+    },
+    "layouts": {
+      "title": "Layouts",
+      "paragraphsHtml": [
+        "<strong>Binär</strong> teilt den Bildschirm in verschachtelte Bereiche. <strong>Spalten</strong> ordnet Fenster nebeneinander an. <strong>Zeilen</strong> stapelt sie übereinander. Jeder Bildschirm kann ein eigenes Layout nutzen.",
+        "Ziehen Sie die gemeinsame Kante zwischen zwei Fenstern, um die Kacheln anzupassen. Unter <strong>ktiler einrichten → General</strong> legen Sie das Start-Layout fest."
+      ]
+    },
+    "windowGap": {
+      "title": "Abstände",
+      "paragraphsHtml": [
+        "Legen Sie unter <strong>ktiler Settings → General</strong> den <strong>Fensterabstand (Window gap)</strong> zwischen Kacheln und den <strong>Bildschirmrand-Abstand (Display edge gap)</strong> rund um den Arbeitsbereich fest. Beide stehen standardmäßig auf <strong>0 px</strong>. Klicken Sie auf <strong>Anwenden</strong>, um die Änderung zu sehen.",
+        "Bei 8 px Randabstand liegen Fenster an aneinandergrenzenden Bildschirmen 16 px auseinander. Deaktivieren Sie <strong>Double gap between adjacent displays</strong>, um den Abstand bei 8 px zu belassen."
+      ]
+    },
+    "spreadResize": {
+      "title": "Verteilte Größenänderung (Spread Resize)",
+      "paragraphsHtml": [
+        "Wenn Sie in den Layouts Zeilen oder Spalten eine Kachel vergrößern oder verkleinern, verteilt Spread Resize die Änderung auf alle Fenster auf der anderen Seite der Kante. Ist die Option aus, ändern sich nur die beiden direkt angrenzenden Kacheln. Binäre Aufteilungen passen immer beide Zweige an.",
+        "Legen Sie die Standardeinstellung unter <strong>ktiler einrichten → General</strong> fest oder schalten Sie sie für die Sitzung im <strong>ktiler</strong>-Fensteruntermenü um."
+      ]
+    },
+    "pause": {
+      "titleHtml": "<strong>ktiler</strong> pausieren oder entfernen",
+      "paragraphsHtml": [
+        "Drücken Sie {altShiftK}, um das Tiling zu pausieren, ohne Ihre Fenster zu verschieben. Ein erneuter Druck setzt es fort.",
+        "Drücken Sie in einem normalen Fenster {altF3} und wählen Sie <strong>Erweiterungen → ktiler</strong>, um zu pausieren, fortzusetzen oder nach Möglichkeit ursprüngliche Fensterpositionen wiederherzustellen. Um ktiler vollständig zu deaktivieren, entfernen Sie das Häkchen unter KWin-Skripte und klicken Sie auf <strong>Anwenden</strong>."
+      ]
+    }
+  },
+  "simulator": {
+    "title": "KDE Plasma Window-Tiling-Simulator — ktiler",
+    "description": "Testen Sie automatisches KDE-Plasma-Window-Tiling direkt im Browser. Wechseln Sie Layouts, ändern Sie Kachelgrößen und verschieben Sie Fenster zwischen Bildschirmen ohne Installation.",
+    "schemaName": "ktiler Simulator",
+    "schemaDescription": "Testen Sie ktiler-Layouts, ändern Sie Kachelgrößen und verschieben Sie Fenster zwischen simulierten Bildschirmen. Kein KDE und keine Installation nötig.",
+    "h1": "Window-Tiling-Simulator",
+    "intro": "Testen Sie ktiler-Layouts und verschieben Sie Fenster zwischen simulierten Bildschirmen. Sie benötigen weder KDE noch eine Installation, und die Demo verändert Ihren Desktop nicht.",
+    "hintHtml": "Klicken Sie ein Fenster an, um es zu aktivieren, nutzen Sie die Tastenkürzel <span class=\"shortcuts-right\">rechts</span><span class=\"shortcuts-below\">unten</span> oder ziehen Sie an den Kanten zum Skalieren.",
+    "workspaceLabel": "Bildschirmfläche",
+    "tryIt": "Ausprobieren",
+    "shortcutsTitle": "Tastenkürzel",
+    "shortcutsHint": "Klicken Sie eine Aktion an, falls Ihr Desktop oder Browser das Tastenkürzel abfängt."
+  },
+  "runtime": {
+    "copy": {
+      "copied": "Kopiert",
+      "manualFallback": "Kopieren fehlgeschlagen. Markieren Sie den Befehl und kopieren Sie ihn manuell.",
+      "selectedManual": "Befehl markiert. Kopieren Sie ihn manuell."
+    },
+    "modes": {
+      "binary": "Binär",
+      "columns": "Spalten",
+      "horizontal": "Zeilen",
+      "layoutDescription": "{mode}-Layout"
+    },
+    "display": {
+      "name": "Bildschirm {n}",
+      "activate": "Bildschirm {n} aktivieren",
+      "empty": "Leer",
+      "resizeVertical": "Vertikale Trennlinie auf Bildschirm {n} verschieben",
+      "resizeHorizontal": "Horizontale Trennlinie auf Bildschirm {n} verschieben",
+      "resizeTitle": "Ziehen, um benachbarte Kacheln anzupassen"
+    },
+    "directions": {
+      "up": "Hoch",
+      "left": "Links",
+      "down": "Runter",
+      "right": "Rechts"
+    },
+    "shortcutGroups": {
+      "focus": "Fokus",
+      "move": "Verschieben",
+      "layout": "Layout",
+      "rotate": "Rotieren",
+      "rotateRight": "Rechts",
+      "rotateLeft": "Links"
+    },
+    "tutorial": {
+      "focusUp": "{window} darüber fokussieren.",
+      "focusLeft": "{window} links fokussieren.",
+      "focusDown": "{window} darunter fokussieren.",
+      "focusRight": "{window} rechts fokussieren.",
+      "moveSelectedUp": "{window} nach oben auf Bildschirm {display} verschieben.",
+      "moveSelectedLeft": "{window} nach links auf Bildschirm {display} verschieben.",
+      "moveSelectedDown": "{window} nach unten auf Bildschirm {display} verschieben.",
+      "moveSelectedRight": "{window} nach rechts auf Bildschirm {display} verschieben.",
+      "moveUnselectedUp": "{window} auswählen und nach oben auf Bildschirm {display} verschieben.",
+      "moveUnselectedLeft": "{window} auswählen und nach links auf Bildschirm {display} verschieben.",
+      "moveUnselectedDown": "{window} auswählen und nach unten auf Bildschirm {display} verschieben.",
+      "moveUnselectedRight": "{window} auswählen und nach rechts auf Bildschirm {display} verschieben."
+    },
+    "status": {
+      "minDisplaySize": "Minimale Bildschirmgröße: 320 × 240.",
+      "noActiveWindow": "Kein aktives Fenster.",
+      "selectedWindow": "Fenster {window} ausgewählt.",
+      "swappedWindows": "Fenster {first} und {second} getauscht.",
+      "noDisplayUp": "Kein Bildschirm darüber.",
+      "noDisplayLeft": "Kein Bildschirm links.",
+      "noDisplayDown": "Kein Bildschirm darunter.",
+      "noDisplayRight": "Kein Bildschirm rechts.",
+      "displayEmpty": "Bildschirm {display} ist leer.",
+      "movedWindow": "Fenster {window} → Bildschirm {display}.",
+      "rotatedClockwise": "Im Uhrzeigersinn rotiert.",
+      "rotatedCounterclockwise": "Gegen den Uhrzeigersinn rotiert."
+    },
+    "apps": {
+      "names": {
+        "terminal": "Terminal",
+        "code": "Code-Editor",
+        "browser": "Chrome",
+        "solitaire": "Solitär",
+        "sheet": "Tabelle",
+        "image": "Bildeditor",
+        "files": "Dateiverwaltung",
+        "notes": "Notizen",
+        "music": "Musikplayer",
+        "calendar": "Kalender"
+      },
+      "numbered": "{name} {n}",
+      "browserTabShopping": "Fensterbummel",
+      "browserTabVim": "Wie beende ich Vim?",
+      "browserNav": ["Start", "Installieren", "Simulator", "Hilfe", "GitHub"],
+      "browserTitle": "Automatisches Window-Tiling für KDE Plasma",
+      "browserTagline": "Platz für alles, was kommt.",
+      "browserInstall": "ktiler installieren",
+      "sheetRows": ["Plan", "Entwurf", "Prüfung"],
+      "filesHome": "Persönlich",
+      "filesNav": ["Persönlich", "Zuletzt", "Projekte"],
+      "filesFolders": ["Assets", "Doku", "Tests", "Layouts", "Designs", "Notizen"],
+      "notesTitle": "Layout-Ideen",
+      "musicTrack": "Blaue Stunde",
+      "musicGenre": "Instrumental",
+      "calendarMonth": "Juni 2026",
+      "calendarDays": ["M", "D", "M", "D", "F", "S", "S"]
+    }
+  },
+  "llms": {
+    "summary": "ktiler ist ein kostenloses Open-Source-KWin-Skript für automatisches Window-Tiling unter KDE Plasma.",
+    "intro": "Das Desktop-Skript erfordert KDE Plasma 6.3 oder neuer in einer Wayland-Sitzung.\nPlasma 5 und X11 werden nicht unterstützt. ktiler bietet Layouts pro Bildschirm,\ngemeinsames Kanten-Skalieren und anpassbare Tastenkürzel zum Fokussieren, Tauschen\nund Verschieben von Fenstern über Monitore hinweg. Der Browser-Simulator erfordert\nkeine Installation und verändert Ihren Desktop nicht.",
+    "getStartedHeading": "Erste Schritte",
+    "installTitle": "ktiler installieren",
+    "installDesc": "Installation über Terminal oder Systemeinstellungen.",
+    "compatTitle": "Kompatibilität prüfen",
+    "compatDesc": "Unterstützte Distributionen und Prüfung von Plasma-Version und Sitzungstyp.",
+    "helpTitle": "Hilfe-Anleitung lesen",
+    "helpDesc": "Einrichtung, Tastenkürzel, Layouts, Größenänderung sowie Pausieren oder Deaktivieren.",
+    "simulatorTitle": "Browser-Simulator testen",
+    "simulatorDesc": "Tiling und Fensterverschieben ohne Installation von ktiler ausprobieren.",
+    "sourceHeading": "Quellcode und Support",
+    "sourceTitle": "Quellcode",
+    "sourceDesc": "Projektquellcode und Entwicklerdokumentation.",
+    "issuesTitle": "Problem melden",
+    "issuesDesc": "Fehlerberichte und Funktionswünsche.",
+    "contactTitle": "Kontakt zu Jordan Arsenault",
+    "contactDesc": "Fragen und Feedback (`jordan@ktiler.org`).",
+    "licenseTitle": "MIT-Lizenz",
+    "licenseDesc": "Softwarelizenz des Projekts.",
+    "languagesHeading": "Sprachen"
+  }
+}

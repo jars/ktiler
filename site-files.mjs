@@ -1,5 +1,7 @@
 import { extname } from "node:path";
 import { readFileSync } from "node:fs";
+import { createGeneratedSiteFiles } from "./i18n/render.mjs";
+import { locales, validateCatalogs } from "./i18n/locales.mjs";
 import {
   applyThemeOverride,
   getChineseNewYearDate,
@@ -21,10 +23,12 @@ export {
   getChineseZodiac,
   getEasterDate,
   getPersianNewYearDate,
+  locales,
   resolveThemeForDate,
   resolveThemeOverride,
   resolveThemeYearOverride,
   siteThemes,
+  validateCatalogs,
 };
 
 const mime = {
@@ -46,14 +50,10 @@ const toEntry = (file) => {
 };
 
 export const siteFiles = new Map([
+  ...createGeneratedSiteFiles(),
   ...[
-    "index.html",
     "404.html",
-    "help/index.html",
-    "simulator/index.html",
     "robots.txt",
-    "llms.txt",
-    "sitemap.xml",
     "site.css",
     "keycaps.css",
     "keycaps.js",
@@ -62,6 +62,8 @@ export const siteFiles = new Map([
     "display-view.js",
     "showcase.js",
     "install-terminal.js",
+    "i18n-runtime.js",
+    "lang-ui.js",
     "window-apps.css",
     "app.js",
     "simulator.js",

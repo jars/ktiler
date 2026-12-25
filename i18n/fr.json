@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "switcherLabel": "Langue",
+    "footerLanguagesLabel": "Langues"
+  },
+  "banner": {
+    "message": "Cette page est également disponible en français.",
+    "action": "Passer en français",
+    "dismiss": "Fermer la suggestion de langue"
+  },
+  "nav": {
+    "skipToContent": "Aller au contenu",
+    "homeAriaLabel": "Accueil de ktiler",
+    "mainLabel": "Navigation principale",
+    "footerLabel": "Pied de page",
+    "home": "Accueil",
+    "install": "Installer/Mettre à jour",
+    "simulator": "Simulateur",
+    "help": "Aide",
+    "github": "GitHub",
+    "license": "Licence MIT",
+    "credits": "Crédits graphiques",
+    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Conçu avec <span role=\"img\" aria-label=\"amour\">♡</span> pour la communauté KDE."
+  },
+  "home": {
+    "title": "ktiler — Pavage automatique de fenêtres pour KDE Plasma",
+    "description": "ktiler organise automatiquement vos fenêtres sous KDE Plasma 6.3 ou supérieur avec Wayland. Installez-le depuis un terminal ou la Configuration du système, ou essayez-le dans votre navigateur.",
+    "schemaAppDescription": "Un script KWin gratuit et open source qui organise automatiquement les fenêtres sous KDE Plasma.",
+    "schemaRequirements": "KDE Plasma 6.3 ou supérieur dans une session Wayland",
+    "schemaSourceName": "Code source de ktiler",
+    "heroTitle": "Pavage automatique de fenêtres pour KDE Plasma",
+    "tagline": "Faites place à la suite.",
+    "ledeHtml": "Ouvrez une fenêtre et <strong>ktiler</strong> réorganise les autres pour lui faire de la place. C’est un script KWin gratuit et open source pour le bureau Plasma que vous utilisez déjà.",
+    "installCtaHtml": "Installer <strong>ktiler</strong>",
+    "tryBrowser": "Essayer dans le navigateur",
+    "compatibility": "Pour KDE Plasma 6.3 ou supérieur sous Wayland, dont Kubuntu 26.04 LTS.",
+    "layoutsTitle": "Choisissez comment vos fenêtres s’agencent",
+    "layoutsBody": "Placez vos applications côte à côte, empilez-les ou divisez l’écran en panneaux. Faites glisser une bordure partagée pour donner plus d’espace à une fenêtre.",
+    "layoutSplits": "Divisions",
+    "layoutColumns": "Colonnes",
+    "layoutRows": "Lignes",
+    "monitorsTitle": "Déplacez une fenêtre vers l’écran suivant",
+    "monitorsBodyHtml": "Utilisez {chord} avec une touche de direction pour échanger des fenêtres. Au bord d’un écran, le même raccourci déplace la fenêtre vers l’écran voisin dans cette direction. Tous les raccourcis sont personnalisables.",
+    "directionKeysLabel": "Touches de direction",
+    "dirUp": "Haut",
+    "dirLeft": "Gauche",
+    "dirDown": "Bas",
+    "dirRight": "Droite",
+    "tryMovingSimulator": "Essayer de déplacer une fenêtre dans le simulateur",
+    "display1": "Écran 1",
+    "display2": "Écran 2",
+    "installTitleHtml": "Installer ou mettre à jour <strong>ktiler</strong>",
+    "installRequirementsHtml": "Nécessite KDE Plasma 6.3 ou supérieur dans une session Wayland. <a href=\"{compatHref}\">Vérifier la compatibilité</a>.",
+    "terminalHeading": "Installer depuis un terminal",
+    "recommended": "Recommandé",
+    "terminalP1Html": "L’installeur sauvegarde vos paramètres existants et ajoute <strong>ktiler Settings</strong> au lanceur d’applications. Il vérifie votre session Plasma et détecte les autres outils de pavage ainsi que les conflits de raccourcis avant d’activer ktiler.",
+    "terminalP2": "Exécutez la même commande pour mettre à jour. Si ktiler est en cours d’exécution, l’installeur demande confirmation avant de le désactiver temporairement.",
+    "terminalP3Html": "Il ajoute également une <strong>icône dans la boîte à miniatures</strong> : voyez si le pavage est actif ou en pause, et cliquez pour basculer.",
+    "terminalP4Html": "L’activation de ktiler peut réorganiser vos fenêtres ouvertes. Exécutez sans <code>sudo</code> :",
+    "terminalBarTitle": "Terminal",
+    "copyCommand": "Copier la commande",
+    "readScript": "Lire le script d’installation",
+    "noscriptCopy": "Sélectionnez la commande pour la copier manuellement.",
+    "fileHeading": "Installer depuis un fichier",
+    "fileP1Html": "Aucun terminal requis. Cela installe ktiler sans l’icône de la boîte à miniatures. Pour modifier les réglages, utilisez <strong>Configurer</strong> dans <strong>Scripts KWin</strong>.",
+    "fileNoteHtml": "<strong>Mise à jour depuis un fichier ?</strong> Restaurez ou mettez ktiler en pause, décochez-le dans <strong>Scripts KWin</strong> puis cliquez sur <strong>Appliquer</strong> avant d’installer la mise à jour.",
+    "fileStepsHtml": [
+      "<a href=\"/ktiler.kwinscript\" download>Téléchargez <strong>ktiler.kwinscript</strong></a>.",
+      "Ouvrez la <strong>Configuration du système</strong> et recherchez <strong>Scripts KWin</strong>.",
+      "Choisissez <strong>Installer depuis un fichier…</strong> et sélectionnez le fichier téléchargé.",
+      "Cochez <strong>ktiler</strong> puis cliquez sur <strong>Appliquer</strong> pour activer le pavage."
+    ]
+  },
+  "help": {
+    "title": "Aide ktiler : Compatibilité KDE Plasma, configuration et raccourcis",
+    "description": "Vérifiez si votre bureau KDE Plasma peut exécuter ktiler, terminez la configuration et découvrez les raccourcis pour déplacer les fenêtres, changer de disposition et mettre en pause.",
+    "schemaHeadline": "Aide de ktiler",
+    "schemaDescription": "Compatibilité, configuration, raccourcis clavier, dispositions et redimensionnement pour ktiler sous KDE Plasma.",
+    "h1": "Aide de ktiler",
+    "onThisPageLabel": "Sur cette page",
+    "toc": {
+      "compatibility": "Compatibilité",
+      "setup": "Configuration",
+      "shortcuts": "Raccourcis",
+      "layouts": "Dispositions",
+      "gaps": "Espacements",
+      "spreadResize": "Redimensionnement réparti",
+      "pause": "Mettre en pause ou supprimer"
+    },
+    "compatibility": {
+      "title": "Compatibilité KDE Plasma",
+      "leadHtml": "<strong>ktiler nécessite KDE Plasma 6.3 ou supérieur dans une session Wayland.</strong> Plasma 5 et les sessions X11 ne sont pas pris en charge.",
+      "releasesHeading": "Quelles distributions répondent aux prérequis ?",
+      "releasesHtml": [
+        "<strong>Kubuntu 26.04 LTS ou supérieur :</strong> 26.04 LTS embarque Plasma 6.6 et utilise Wayland par défaut. Kubuntu 24.04 LTS utilise Plasma 5.27 et ne répond pas au prérequis.",
+        "<strong>Fedora KDE Plasma Desktop ou Kinoite :</strong> Utilisez une version actuellement maintenue. Il s’agit des éditions KDE, pas de Fedora Workstation.",
+        "<strong>KDE neon :</strong> Utilisez la User Edition entièrement à jour. Neon met à jour Plasma indépendamment de sa base Ubuntu LTS.",
+        "<strong>openSUSE Leap 16.0 ou supérieur :</strong> Sélectionnez KDE Plasma lors de l’installation. Leap 16.0 fournit Plasma 6.4 avec une session Wayland.",
+        "<strong>Debian 13 ou supérieur :</strong> Sélectionnez KDE Plasma lors de l’installation. Debian 13 fournit Plasma 6.3.",
+        "<strong>openSUSE Tumbleweed ou Arch Linux :</strong> Utilisez une installation KDE Plasma entièrement à jour."
+      ],
+      "checkHeading": "Vérifier votre système",
+      "checkGuiHtml": "Recherchez <strong>À propos de ce système</strong> dans la Configuration du système. Vérifiez <strong>Version de KDE Plasma : 6.3 ou supérieure</strong> et <strong>Plate-forme graphique : Wayland</strong>.",
+      "checkCliIntro": "Ou exécutez ces commandes dans un terminal depuis votre session de bureau :",
+      "checkCliOutroHtml": "La première ligne identifie votre distribution. Les deux autres doivent indiquer Plasma 6.3 ou supérieur et <code>Session: wayland</code>.",
+      "nextLinksHtml": "<a href=\"{installHref}\">Voir les étapes d’installation</a> ou <a href=\"{simulatorHref}\">essayer le simulateur dans le navigateur</a>. Le simulateur ne nécessite pas KDE et ne modifie pas votre bureau."
+    },
+    "setup": {
+      "title": "Terminer la configuration",
+      "paragraphsHtml": [
+        "L’installeur en terminal active ktiler après avoir recherché d’autres outils de pavage automatique connus et des conflits de raccourcis globaux. L’activation peut réorganiser les fenêtres ouvertes. L’installeur ne désactive aucun autre outil et ne supprime aucun raccourci sans votre accord.",
+        "L’installeur demande vos préférences pour les <a href=\"#window-gap\">espacements entre fenêtres et bords d’écran</a>. Appuyez sur <strong>Entrée</strong> pour conserver chaque valeur proposée.",
+        "<strong>Pour mettre à jour :</strong> Enregistrez votre travail et relancez la <a href=\"{installHref}\">commande d’installation en terminal</a>. Si ktiler tourne déjà, appuyez sur <strong>Entrée</strong> pour confirmer la mise à jour ou <strong>N</strong> pour le laisser inchangé. L’installeur sauvegarde vos fichiers, désactive temporairement ktiler puis le réactive. Le rechargement réinitialise les dispositions de session et peut déplacer les fenêtres ouvertes.",
+        "Si vous annulez ou si la mise à jour échoue après l’arrêt de ktiler, l’installeur tente de restaurer et relancer la version précédente. En cas d’échec, vérifiez <strong>Scripts KWin</strong> et le dossier de sauvegarde affiché dans le terminal.",
+        "<strong>Si la configuration s’arrête :</strong> Désactivez les autres outils de pavage automatique dans <strong>Scripts KWin</strong> ou <strong>Effets de bureau</strong>. En cas de conflit de raccourci, modifiez-le dans <strong>ktiler Settings → Shortcuts</strong> ou <strong>Configuration du système → Raccourcis</strong>. L’aimantation et l’éditeur de tuiles natifs de KDE ne sont pas des outils de pavage automatique séparés.",
+        "<strong>Pour activer manuellement :</strong> Ouvrez <strong>Configuration du système → Scripts KWin</strong>, cochez <strong>ktiler</strong> puis cliquez sur <strong>Appliquer</strong>. Cette étape est également nécessaire après <strong>Installer depuis un fichier…</strong>. Si ktiler n’apparaît pas, fermez puis rouvrez la Configuration du système.",
+        "<strong>Boîte à miniatures :</strong> L’installeur en terminal ajoute une icône lorsque Python 3 avec PyGObject et Gio est disponible. Cliquez dessus pour mettre en pause ou reprendre le pavage. Si ktiler est désactivé dans la Configuration du système, l’icône grisée ouvre <strong>Scripts KWin</strong>. Le fichier <code>.kwinscript</code> autonome n’installe pas cette icône."
+      ]
+    },
+    "shortcuts": {
+      "title": "Raccourcis",
+      "directionsText": "Utilisez W, A, S ou D pour choisir une direction. Au bord d’un écran, l’échange déplace la fenêtre vers l’écran suivant.",
+      "wasdAriaLabel": "Touches de direction : W haut, A gauche, S bas, D droite",
+      "directionKeySuffix": "touche de direction",
+      "rows": {
+        "focus": "Donner le focus à une fenêtre",
+        "swap": "Échanger ou déplacer une fenêtre",
+        "binary": "Disposition binaire",
+        "columns": "Disposition en colonnes",
+        "rows": "Disposition en lignes",
+        "rotateRight": "Rotation à droite",
+        "rotateLeft": "Rotation à gauche",
+        "pause": "Mettre en pause / reprendre le pavage"
+      },
+      "notesHtml": [
+        "Utilisez les touches numériques de la rangée supérieure pour changer de disposition. Sur un clavier AZERTY (ou toute autre disposition), vous pouvez facilement réassigner les touches directionnelles — par exemple vers ZQSD — dans Configurer.",
+        "Ouvrez <strong>ktiler Settings</strong> depuis le lanceur d’applications ou cliquez sur <strong>Configurer</strong> à côté de <strong>ktiler</strong> dans <strong>Scripts KWin</strong>. Dans l’onglet <strong>Shortcuts</strong>, saisissez ou collez un raccourci en texte, par exemple <code>Alt+Z</code> ou <code>Alt+W</code>. Videz un champ pour le dissocier, puis cliquez sur <strong>Appliquer</strong>.",
+        "Si une modification enregistrée ne prend pas effet, ouvrez le menu d’une fenêtre avec {altF3} et choisissez <strong>ktiler → Reload settings</strong>."
+      ]
+    },
+    "layouts": {
+      "title": "Dispositions",
+      "paragraphsHtml": [
+        "<strong>Binaire</strong> divise l’écran en panneaux imbriqués. <strong>Colonnes</strong> place les fenêtres côte à côte. <strong>Lignes</strong> les empile verticalement. Chaque écran peut utiliser sa propre disposition.",
+        "Faites glisser la bordure partagée entre deux fenêtres pour redimensionner les tuiles. Dans <strong>Configurer ktiler → General</strong>, vous pouvez choisir la disposition par défaut."
+      ]
+    },
+    "windowGap": {
+      "title": "Espacements",
+      "paragraphsHtml": [
+        "Dans <strong>ktiler Settings → General</strong>, réglez <strong>Window gap</strong> pour l’espace entre les fenêtres et <strong>Display edge gap</strong> pour la marge autour de la zone de travail de chaque écran. Les deux valent <strong>0 px</strong> par défaut. Cliquez sur <strong>Appliquer</strong> pour voir le résultat.",
+        "Avec une marge de 8 px, les fenêtres sont séparées de 16 px à la jonction entre deux écrans. Décochez <strong>Double gap between adjacent displays</strong> pour conserver 8 px."
+      ]
+    },
+    "spreadResize": {
+      "title": "Redimensionnement réparti (Spread Resize)",
+      "paragraphsHtml": [
+        "Lorsque vous redimensionnez une fenêtre en Lignes ou Colonnes, Spread Resize répartit le changement sur toutes les fenêtres de l’autre côté de la bordure. S’il est désactivé, seules les deux tuiles adjacentes changent. Les divisions binaires redimensionnent toujours les deux branches.",
+        "Définissez le comportement par défaut dans <strong>Configurer ktiler → General</strong> ou basculez-le pour la session dans le sous-menu de fenêtre <strong>ktiler</strong>."
+      ]
+    },
+    "pause": {
+      "titleHtml": "Mettre en pause ou supprimer <strong>ktiler</strong>",
+      "paragraphsHtml": [
+        "Appuyez sur {altShiftK} pour mettre le pavage en pause sans déplacer vos fenêtres. Appuyez de nouveau pour reprendre.",
+        "Depuis une fenêtre normale, appuyez sur {altF3} et choisissez <strong>Extensions → ktiler</strong> pour mettre en pause, reprendre ou restaurer la position d’origine des fenêtres lorsque c’est possible. Pour désactiver ktiler complètement, décochez-le dans Scripts KWin et cliquez sur <strong>Appliquer</strong>."
+      ]
+    }
+  },
+  "simulator": {
+    "title": "Simulateur de pavage de fenêtres KDE Plasma — ktiler",
+    "description": "Essayez le pavage automatique de fenêtres KDE Plasma dans votre navigateur. Changez de disposition, redimensionnez les tuiles et déplacez les fenêtres entre écrans sans installer ktiler.",
+    "schemaName": "Simulateur ktiler",
+    "schemaDescription": "Essayez les dispositions de ktiler, redimensionnez les tuiles et déplacez les fenêtres entre écrans simulés. Sans KDE ni installation.",
+    "h1": "Simulateur de pavage de fenêtres",
+    "intro": "Essayez les dispositions de ktiler et déplacez les fenêtres entre écrans simulés. Aucun besoin de KDE ni d’installation, et la démo ne modifie pas votre bureau.",
+    "hintHtml": "Cliquez sur une fenêtre pour l’activer, utilisez les raccourcis <span class=\"shortcuts-right\">à droite</span><span class=\"shortcuts-below\">ci-dessous</span> ou faites glisser les bordures pour redimensionner.",
+    "workspaceLabel": "Zone des écrans",
+    "tryIt": "Essayez",
+    "shortcutsTitle": "Raccourcis",
+    "shortcutsHint": "Cliquez sur une action si votre bureau ou navigateur intercepte le raccourci."
+  },
+  "runtime": {
+    "copy": {
+      "copied": "Copié",
+      "manualFallback": "Copie impossible. Sélectionnez la commande et copiez-la manuellement.",
+      "selectedManual": "Commande sélectionnée. Copiez-la manuellement."
+    },
+    "modes": {
+      "binary": "Binaire",
+      "columns": "Colonnes",
+      "horizontal": "Lignes",
+      "layoutDescription": "Disposition {mode}"
+    },
+    "display": {
+      "name": "Écran {n}",
+      "activate": "Activer l’écran {n}",
+      "empty": "Vide",
+      "resizeVertical": "Redimensionner la bordure verticale sur l’écran {n}",
+      "resizeHorizontal": "Redimensionner la bordure horizontale sur l’écran {n}",
+      "resizeTitle": "Glisser pour redimensionner les tuiles voisines"
+    },
+    "directions": {
+      "up": "Haut",
+      "left": "Gauche",
+      "down": "Bas",
+      "right": "Droite"
+    },
+    "shortcutGroups": {
+      "focus": "Focus",
+      "move": "Déplacer",
+      "layout": "Disposition",
+      "rotate": "Pivoter",
+      "rotateRight": "Droite",
+      "rotateLeft": "Gauche"
+    },
+    "tutorial": {
+      "focusUp": "Donnez le focus à {window} au-dessus.",
+      "focusLeft": "Donnez le focus à {window} à gauche.",
+      "focusDown": "Donnez le focus à {window} au-dessous.",
+      "focusRight": "Donnez le focus à {window} à droite.",
+      "moveSelectedUp": "Déplacez {window} vers le haut vers l’Écran {display}.",
+      "moveSelectedLeft": "Déplacez {window} vers la gauche vers l’Écran {display}.",
+      "moveSelectedDown": "Déplacez {window} vers le bas vers l’Écran {display}.",
+      "moveSelectedRight": "Déplacez {window} vers la droite vers l’Écran {display}.",
+      "moveUnselectedUp": "Sélectionnez {window}, puis déplacez-le vers le haut vers l’Écran {display}.",
+      "moveUnselectedLeft": "Sélectionnez {window}, puis déplacez-le vers la gauche vers l’Écran {display}.",
+      "moveUnselectedDown": "Sélectionnez {window}, puis déplacez-le vers le bas vers l’Écran {display}.",
+      "moveUnselectedRight": "Sélectionnez {window}, puis déplacez-le vers la droite vers l’Écran {display}."
+    },
+    "status": {
+      "minDisplaySize": "Taille minimale d’écran : 320 × 240.",
+      "noActiveWindow": "Aucune fenêtre active.",
+      "selectedWindow": "Fenêtre {window} sélectionnée.",
+      "swappedWindows": "Fenêtres {first} et {second} échangées.",
+      "noDisplayUp": "Aucun écran au-dessus.",
+      "noDisplayLeft": "Aucun écran à gauche.",
+      "noDisplayDown": "Aucun écran au-dessous.",
+      "noDisplayRight": "Aucun écran à droite.",
+      "displayEmpty": "L’écran {display} est vide.",
+      "movedWindow": "Fenêtre {window} → écran {display}.",
+      "rotatedClockwise": "Rotation dans le sens horaire.",
+      "rotatedCounterclockwise": "Rotation dans le sens antihoraire."
+    },
+    "apps": {
+      "names": {
+        "terminal": "Terminal",
+        "code": "Éditeur de code",
+        "browser": "Chrome",
+        "solitaire": "Solitaire",
+        "sheet": "Tableur",
+        "image": "Éditeur d’images",
+        "files": "Fichiers",
+        "notes": "Notes",
+        "music": "Lecteur audio",
+        "calendar": "Calendrier"
+      },
+      "numbered": "{name} {n}",
+      "browserTabShopping": "Lèche-fenêtres",
+      "browserTabVim": "Comment quitter Vim",
+      "browserNav": ["Accueil", "Installer", "Simulateur", "Aide", "GitHub"],
+      "browserTitle": "Pavage automatique de fenêtres pour KDE Plasma",
+      "browserTagline": "Faites place à la suite.",
+      "browserInstall": "Installer ktiler",
+      "sheetRows": ["Plan", "Brouillon", "Revue"],
+      "filesHome": "Dossier",
+      "filesNav": ["Dossier", "Récents", "Projets"],
+      "filesFolders": ["Médias", "Docs", "Tests", "Tuiles", "Thèmes", "Notes"],
+      "notesTitle": "Idées de tuiles",
+      "musicTrack": "Heure Bleue",
+      "musicGenre": "Instrumental",
+      "calendarMonth": "Juin 2026",
+      "calendarDays": ["L", "M", "M", "J", "V", "S", "D"]
+    }
+  },
+  "llms": {
+    "summary": "ktiler est un script KWin gratuit et open source qui organise automatiquement les fenêtres en tuiles sous KDE Plasma.",
+    "intro": "Le script de bureau nécessite KDE Plasma 6.3 ou supérieur dans une session Wayland.\nPlasma 5 et X11 ne sont pas pris en charge. ktiler gère des dispositions par écran,\nle redimensionnement par bordure partagée et des raccourcis personnalisables pour\nchanger de focus, échanger et déplacer les fenêtres entre écrans. Le simulateur web\nne nécessite aucune installation et ne modifie pas votre bureau.",
+    "getStartedHeading": "Pour commencer",
+    "installTitle": "Installer ktiler",
+    "installDesc": "Options d’installation via le terminal ou la Configuration du système.",
+    "compatTitle": "Vérifier la compatibilité",
+    "compatDesc": "Distributions prises en charge et vérification de la version de Plasma et de la session.",
+    "helpTitle": "Lire le guide d’aide",
+    "helpDesc": "Configuration, raccourcis clavier, dispositions, redimensionnement et mise en pause ou désactivation.",
+    "simulatorTitle": "Essayer le simulateur dans le navigateur",
+    "simulatorDesc": "Testez le pavage et le déplacement de fenêtres sans installer ktiler.",
+    "sourceHeading": "Code source et assistance",
+    "sourceTitle": "Code source",
+    "sourceDesc": "Code source du projet et documentation de développement.",
+    "issuesTitle": "Signaler un problème",
+    "issuesDesc": "Rapports de bogues et demandes de fonctionnalités.",
+    "contactTitle": "Contacter Jordan Arsenault",
+    "contactDesc": "Questions et retours (`jordan@ktiler.org`).",
+    "licenseTitle": "Licence MIT",
+    "licenseDesc": "Licence logicielle du projet.",
+    "languagesHeading": "Langues"
+  }
+}

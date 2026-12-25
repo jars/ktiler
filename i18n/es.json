@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "switcherLabel": "Idioma",
+    "footerLanguagesLabel": "Idiomas"
+  },
+  "banner": {
+    "message": "Esta página también está disponible en español.",
+    "action": "Cambiar a español",
+    "dismiss": "Descartar sugerencia de idioma"
+  },
+  "nav": {
+    "skipToContent": "Ir al contenido",
+    "homeAriaLabel": "Inicio de ktiler",
+    "mainLabel": "Principal",
+    "footerLabel": "Pie de página",
+    "home": "Inicio",
+    "install": "Instalar/Actualizar",
+    "simulator": "Simulador",
+    "help": "Ayuda",
+    "github": "GitHub",
+    "license": "Licencia MIT",
+    "credits": "Créditos gráficos",
+    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Creado con <span role=\"img\" aria-label=\"amor\">♡</span> para la comunidad KDE."
+  },
+  "home": {
+    "title": "ktiler — Mosaico automático de ventanas para KDE Plasma",
+    "description": "ktiler organiza automáticamente tus ventanas en KDE Plasma 6.3 o superior con Wayland. Instálalo desde la terminal o Preferencias del sistema, o pruébalo en tu navegador.",
+    "schemaAppDescription": "Un script KWin gratuito y de código abierto que organiza ventanas automáticamente en KDE Plasma.",
+    "schemaRequirements": "KDE Plasma 6.3 o superior en una sesión de Wayland",
+    "schemaSourceName": "Código fuente de ktiler",
+    "heroTitle": "Mosaico automático de ventanas para KDE Plasma",
+    "tagline": "Haz espacio para lo que sigue.",
+    "ledeHtml": "Abre una ventana y <strong>ktiler</strong> reorganiza las demás para hacer sitio. Es un script de KWin gratuito y de código abierto para el escritorio Plasma que ya utilizas.",
+    "installCtaHtml": "Instalar <strong>ktiler</strong>",
+    "tryBrowser": "Probar en el navegador",
+    "compatibility": "Para KDE Plasma 6.3 o superior en Wayland, incluido Kubuntu 26.04 LTS.",
+    "layoutsTitle": "Elige cómo se ajustan las ventanas",
+    "layoutsBody": "Coloca aplicaciones una junto a otra, apílalas o divide la pantalla en paneles. Arrastra un borde compartido para dar más espacio a una ventana.",
+    "layoutSplits": "Divisiones",
+    "layoutColumns": "Columnas",
+    "layoutRows": "Filas",
+    "monitorsTitle": "Mueve una ventana a la siguiente pantalla",
+    "monitorsBodyHtml": "Usa {chord} con una tecla de dirección para intercambiar ventanas. En el borde de la pantalla, el mismo atajo mueve la ventana a la siguiente pantalla en esa dirección. Puedes cambiar cualquier atajo.",
+    "directionKeysLabel": "Teclas de dirección",
+    "dirUp": "Arriba",
+    "dirLeft": "Izquierda",
+    "dirDown": "Abajo",
+    "dirRight": "Derecha",
+    "tryMovingSimulator": "Prueba a mover una ventana en el simulador",
+    "display1": "Pantalla 1",
+    "display2": "Pantalla 2",
+    "installTitleHtml": "Instalar o actualizar <strong>ktiler</strong>",
+    "installRequirementsHtml": "Requiere KDE Plasma 6.3 o superior en una sesión de Wayland. <a href=\"{compatHref}\">Comprobar compatibilidad</a>.",
+    "terminalHeading": "Instalar desde la terminal",
+    "recommended": "Recomendado",
+    "terminalP1Html": "El instalador hace copia de seguridad de los ajustes existentes y añade <strong>ktiler Settings</strong> al lanzador de aplicaciones. Comprueba tu sesión de Plasma y busca otros gestores de mosaico y conflictos de atajos antes de activar ktiler.",
+    "terminalP2": "Ejecuta el mismo comando para actualizar. Si ktiler está en ejecución, el instalador pregunta antes de desactivarlo temporalmente.",
+    "terminalP3Html": "También añade un <strong>interruptor en la bandeja del sistema</strong>: comprueba si el mosaico está activo o en pausa y haz clic para cambiarlo.",
+    "terminalP4Html": "Activar ktiler puede reorganizar tus ventanas abiertas. Ejecútalo sin <code>sudo</code>:",
+    "terminalBarTitle": "Terminal",
+    "copyCommand": "Copiar comando",
+    "readScript": "Ver el script de instalación",
+    "noscriptCopy": "Selecciona el comando para copiarlo manualmente.",
+    "fileHeading": "Instalar desde un archivo",
+    "fileP1Html": "Sin necesidad de terminal. Esto instala ktiler sin el icono en la bandeja. Para cambiar los ajustes, usa <strong>Configurar</strong> en <strong>Scripts de KWin</strong>.",
+    "fileNoteHtml": "<strong>¿Actualizas desde un archivo?</strong> Restaura o pausa ktiler, desmárcalo en <strong>Scripts de KWin</strong> y pulsa <strong>Aplicar</strong> antes de instalar la actualización.",
+    "fileStepsHtml": [
+      "<a href=\"/ktiler.kwinscript\" download>Descarga <strong>ktiler.kwinscript</strong></a>.",
+      "Abre <strong>Preferencias del sistema</strong> y busca <strong>Scripts de KWin</strong>.",
+      "Elige <strong>Instalar desde un archivo…</strong> y selecciona la descarga.",
+      "Marca <strong>ktiler</strong> y pulsa <strong>Aplicar</strong> para empezar a organizar ventanas."
+    ]
+  },
+  "help": {
+    "title": "Ayuda de ktiler: Compatibilidad con KDE Plasma, configuración y atajos",
+    "description": "Comprueba si tu escritorio KDE Plasma puede ejecutar ktiler, completa la configuración y aprende los atajos para mover ventanas, cambiar diseños y pausar el mosaico.",
+    "schemaHeadline": "Ayuda de ktiler",
+    "schemaDescription": "Compatibilidad, configuración, atajos de teclado, diseños y redimensionamiento para ktiler en KDE Plasma.",
+    "h1": "Ayuda de ktiler",
+    "onThisPageLabel": "En esta página",
+    "toc": {
+      "compatibility": "Compatibilidad",
+      "setup": "Configuración",
+      "shortcuts": "Atajos",
+      "layouts": "Diseños",
+      "gaps": "Espaciado",
+      "spreadResize": "Redimensionado distribuido",
+      "pause": "Pausar o quitar"
+    },
+    "compatibility": {
+      "title": "Compatibilidad con KDE Plasma",
+      "leadHtml": "<strong>ktiler requiere KDE Plasma 6.3 o superior en una sesión de Wayland.</strong> Plasma 5 y las sesiones X11 no son compatibles.",
+      "releasesHeading": "¿Qué distribuciones cumplen los requisitos?",
+      "releasesHtml": [
+        "<strong>Kubuntu 26.04 LTS o superior:</strong> 26.04 LTS incluye Plasma 6.6 y usa Wayland por defecto. Kubuntu 24.04 LTS incluye Plasma 5.27 y no cumple el requisito.",
+        "<strong>Fedora KDE Plasma Desktop o Kinoite:</strong> Usa una versión con soporte vigente. Se trata de las ediciones KDE, no de Fedora Workstation.",
+        "<strong>KDE neon:</strong> Usa la User Edition completamente actualizada. Neon actualiza Plasma de forma independiente a su base Ubuntu LTS.",
+        "<strong>openSUSE Leap 16.0 o superior:</strong> Selecciona KDE Plasma durante la instalación. Leap 16.0 incluye Plasma 6.4 con sesión de Wayland.",
+        "<strong>Debian 13 o superior:</strong> Selecciona KDE Plasma durante la instalación. Debian 13 incluye Plasma 6.3.",
+        "<strong>openSUSE Tumbleweed o Arch Linux:</strong> Usa una instalación de KDE Plasma completamente actualizada."
+      ],
+      "checkHeading": "Comprueba tu sistema",
+      "checkGuiHtml": "Busca <strong>Acerca de este sistema</strong> en Preferencias del sistema. Comprueba <strong>Versión de KDE Plasma: 6.3 o superior</strong> y <strong>Plataforma gráfica: Wayland</strong>.",
+      "checkCliIntro": "O ejecuta estos comandos en una terminal dentro de tu sesión de escritorio:",
+      "checkCliOutroHtml": "La primera línea identifica tu distribución. Las otras dos deben mostrar Plasma 6.3 o superior y <code>Session: wayland</code>.",
+      "nextLinksHtml": "<a href=\"{installHref}\">Ver pasos de instalación</a> o <a href=\"{simulatorHref}\">probar el simulador en el navegador</a>. El simulador no requiere KDE y no modificará tu escritorio."
+    },
+    "setup": {
+      "title": "Completar la configuración",
+      "paragraphsHtml": [
+        "El instalador por terminal activa ktiler después de comprobar otros scripts de mosaico automático conocidos y conflictos de atajos globales. Activar ktiler puede reorganizar ventanas abiertas. El instalador no desactivará otro gestor ni eliminará un atajo sin tu aprobación.",
+        "El instalador pregunta por los <a href=\"#window-gap\">espacios entre ventanas y bordes de pantalla</a>. Pulsa <strong>Intro</strong> para conservar cada valor mostrado.",
+        "<strong>Para actualizar:</strong> Guarda tu trabajo y ejecuta de nuevo el <a href=\"{installHref}\">comando de instalación en terminal</a>. Si ktiler está activo, pulsa <strong>Intro</strong> para aprobar la actualización o <strong>N</strong> para dejarlo sin cambios. El instalador respalda tus archivos, desactiva temporalmente ktiler y vuelve a activarlo al finalizar. Recargarlo reinicia los diseños de sesión y puede mover ventanas abiertas.",
+        "Si cancelas o la actualización falla tras detener ktiler, el instalador intenta restaurar y reiniciar la versión anterior. Si la recuperación falla, revisa <strong>Scripts de KWin</strong> y la ruta de copia de seguridad mostrada en la terminal.",
+        "<strong>Si la configuración se detiene:</strong> Desactiva otros organizadores automáticos en <strong>Scripts de KWin</strong> o <strong>Efectos del escritorio</strong>. Ante un conflicto de atajo, cámbialo en <strong>ktiler Settings → Shortcuts</strong> o en <strong>Preferencias del sistema → Accesos rápidos</strong>. El ajuste de ventanas y el editor de mosaicos integrados en KDE no son organizadores automáticos independientes.",
+        "<strong>Para activar manualmente:</strong> Abre <strong>Preferencias del sistema → Scripts de KWin</strong>, marca <strong>ktiler</strong> y pulsa <strong>Aplicar</strong>. Este paso también es necesario tras <strong>Instalar desde un archivo…</strong>. Si ktiler no aparece en la lista, cierra y vuelve a abrir Preferencias del sistema.",
+        "<strong>Bandeja del sistema:</strong> El instalador por terminal añade un icono en la bandeja cuando Python 3 con PyGObject y Gio está disponible. Haz clic en él para pausar o reanudar el mosaico. Si ktiler está desactivado en Preferencias del sistema, el icono atenuado abre <strong>Scripts de KWin</strong>. El paquete <code>.kwinscript</code> independiente no instala el icono de bandeja."
+      ]
+    },
+    "shortcuts": {
+      "title": "Atajos",
+      "directionsText": "Usa W, A, S o D para elegir una dirección. En el borde de la pantalla, intercambiar mueve la ventana a la siguiente pantalla.",
+      "wasdAriaLabel": "Teclas de dirección: W arriba, A izquierda, S abajo, D derecha",
+      "directionKeySuffix": "tecla de dirección",
+      "rows": {
+        "focus": "Enfocar una ventana",
+        "swap": "Intercambiar o mover ventana",
+        "binary": "Diseño binario",
+        "columns": "Diseño de columnas",
+        "rows": "Diseño de filas",
+        "rotateRight": "Rotar a la derecha",
+        "rotateLeft": "Rotar a la izquierda",
+        "pause": "Pausar / reanudar mosaico"
+      },
+      "notesHtml": [
+        "Usa las teclas numéricas de la fila superior para cambiar de diseño. Si un atajo no funciona con tu distribución de teclado, puedes cambiarlo en Configurar.",
+        "Abre <strong>ktiler Settings</strong> desde el lanzador de aplicaciones o haz clic en <strong>Configurar</strong> junto a <strong>ktiler</strong> en <strong>Scripts de KWin</strong>. En la pestaña <strong>Shortcuts</strong>, escribe o pega una combinación como texto, por ejemplo <code>Alt+W</code>. Deja un campo vacío para quitar el atajo y pulsa <strong>Aplicar</strong>.",
+        "Si un cambio guardado no surte efecto, abre el menú de una ventana con {altF3} y elige <strong>ktiler → Reload settings</strong>."
+      ]
+    },
+    "layouts": {
+      "title": "Diseños",
+      "paragraphsHtml": [
+        "<strong>Binario</strong> divide la pantalla en particiones anidadas. <strong>Columnas</strong> coloca las ventanas una al lado de la otra. <strong>Filas</strong> las apila verticalmente. Cada pantalla puede tener su propio diseño.",
+        "Arrastra el borde compartido entre dos ventanas para redimensionar los paneles. En <strong>Configurar ktiler → General</strong> puedes elegir el diseño inicial."
+      ]
+    },
+    "windowGap": {
+      "title": "Espaciado",
+      "paragraphsHtml": [
+        "En <strong>ktiler Settings → General</strong>, configura <strong>Window gap</strong> para el espacio entre ventanas y <strong>Display edge gap</strong> para el margen alrededor del área de trabajo de cada pantalla. Ambos tienen un valor predeterminado de <strong>0 px</strong>. Pulsa <strong>Aplicar</strong> para ver el cambio.",
+        "Con un margen de 8 px, las ventanas quedan separadas 16 px donde se juntan dos pantallas. Desmarca <strong>Double gap between adjacent displays</strong> para mantenerlas a 8 px."
+      ]
+    },
+    "spreadResize": {
+      "title": "Redimensionado distribuido (Spread Resize)",
+      "paragraphsHtml": [
+        "Al redimensionar un panel en Filas o Columnas, Spread Resize reparte el cambio entre las ventanas al otro lado del borde. Si está desactivado, solo cambian los dos paneles adyacentes. Las divisiones binarias siempre ajustan ambas ramas.",
+        "Establece el valor predeterminado en <strong>Configurar ktiler → General</strong> o actívalo para la sesión desde el submenú de ventana de <strong>ktiler</strong>."
+      ]
+    },
+    "pause": {
+      "titleHtml": "Pausar o quitar <strong>ktiler</strong>",
+      "paragraphsHtml": [
+        "Pulsa {altShiftK} para pausar el mosaico sin mover tus ventanas. Vuelve a pulsarlo para reanudarlo.",
+        "Desde una ventana normal, pulsa {altF3} y elige <strong>Extensiones → ktiler</strong> para pausar, reanudar o restaurar las posiciones originales de las ventanas cuando sea posible. Para desactivar ktiler por completo, desmárcalo en Scripts de KWin y pulsa <strong>Aplicar</strong>."
+      ]
+    }
+  },
+  "simulator": {
+    "title": "Simulador de mosaico de ventanas para KDE Plasma — ktiler",
+    "description": "Prueba el mosaico automático de ventanas de KDE Plasma en tu navegador. Cambia diseños, redimensiona paneles y mueve ventanas entre pantallas sin instalar ktiler.",
+    "schemaName": "Simulador de ktiler",
+    "schemaDescription": "Prueba los diseños de ktiler, redimensiona paneles y mueve ventanas entre pantallas simuladas. Sin KDE ni instalación.",
+    "h1": "Simulador de mosaico de ventanas",
+    "intro": "Prueba los diseños de ktiler y mueve ventanas entre pantallas simuladas. No necesitas KDE ni instalar nada, y la demo no cambiará tu escritorio.",
+    "hintHtml": "Haz clic en cualquier ventana para activarla, usa los atajos <span class=\"shortcuts-right\">a la derecha</span><span class=\"shortcuts-below\">abajo</span> o arrastra los bordes para redimensionar.",
+    "workspaceLabel": "Lienzo de pantallas",
+    "tryIt": "Pruébalo",
+    "shortcutsTitle": "Atajos",
+    "shortcutsHint": "Haz clic en una acción si tu escritorio o navegador intercepta el atajo."
+  },
+  "runtime": {
+    "copy": {
+      "copied": "Copiado",
+      "manualFallback": "No se pudo copiar. Selecciona el comando y cópialo manualmente.",
+      "selectedManual": "Comando seleccionado. Cópialo manualmente."
+    },
+    "modes": {
+      "binary": "Binario",
+      "columns": "Columnas",
+      "horizontal": "Filas",
+      "layoutDescription": "Diseño {mode}"
+    },
+    "display": {
+      "name": "Pantalla {n}",
+      "activate": "Activar pantalla {n}",
+      "empty": "Vacía",
+      "resizeVertical": "Redimensionar borde vertical en la pantalla {n}",
+      "resizeHorizontal": "Redimensionar borde horizontal en la pantalla {n}",
+      "resizeTitle": "Arrastra para redimensionar ventanas vecinas"
+    },
+    "directions": {
+      "up": "Arriba",
+      "left": "Izquierda",
+      "down": "Abajo",
+      "right": "Derecha"
+    },
+    "shortcutGroups": {
+      "focus": "Enfocar",
+      "move": "Mover",
+      "layout": "Diseño",
+      "rotate": "Rotar",
+      "rotateRight": "Derecha",
+      "rotateLeft": "Izquierda"
+    },
+    "tutorial": {
+      "focusUp": "Enfoca {window} arriba.",
+      "focusLeft": "Enfoca {window} a la izquierda.",
+      "focusDown": "Enfoca {window} abajo.",
+      "focusRight": "Enfoca {window} a la derecha.",
+      "moveSelectedUp": "Mueve {window} hacia arriba a la Pantalla {display}.",
+      "moveSelectedLeft": "Mueve {window} a la izquierda a la Pantalla {display}.",
+      "moveSelectedDown": "Mueve {window} hacia abajo a la Pantalla {display}.",
+      "moveSelectedRight": "Mueve {window} a la derecha a la Pantalla {display}.",
+      "moveUnselectedUp": "Selecciona {window} y muévelo hacia arriba a la Pantalla {display}.",
+      "moveUnselectedLeft": "Selecciona {window} y muévelo a la izquierda a la Pantalla {display}.",
+      "moveUnselectedDown": "Selecciona {window} y muévelo hacia abajo a la Pantalla {display}.",
+      "moveUnselectedRight": "Selecciona {window} y muévelo a la derecha a la Pantalla {display}."
+    },
+    "status": {
+      "minDisplaySize": "Tamaño mínimo de pantalla: 320 × 240.",
+      "noActiveWindow": "No hay ventana activa.",
+      "selectedWindow": "Ventana {window} seleccionada.",
+      "swappedWindows": "Ventanas {first} y {second} intercambiadas.",
+      "noDisplayUp": "No hay pantalla arriba.",
+      "noDisplayLeft": "No hay pantalla a la izquierda.",
+      "noDisplayDown": "No hay pantalla abajo.",
+      "noDisplayRight": "No hay pantalla a la derecha.",
+      "displayEmpty": "La pantalla {display} está vacía.",
+      "movedWindow": "Ventana {window} → pantalla {display}.",
+      "rotatedClockwise": "Rotado en sentido horario.",
+      "rotatedCounterclockwise": "Rotado en sentido antihorario."
+    },
+    "apps": {
+      "names": {
+        "terminal": "Terminal",
+        "code": "Editor de código",
+        "browser": "Chrome",
+        "solitaire": "Solitario",
+        "sheet": "Hoja de cálculo",
+        "image": "Editor de imágenes",
+        "files": "Gestor de archivos",
+        "notes": "Notas",
+        "music": "Reproductor de música",
+        "calendar": "Calendario"
+      },
+      "numbered": "{name} {n}",
+      "browserTabShopping": "Mirando ventanas",
+      "browserTabVim": "Cómo salir de Vim",
+      "browserNav": ["Inicio", "Instalar", "Simulador", "Ayuda", "GitHub"],
+      "browserTitle": "Mosaico automático de ventanas para KDE Plasma",
+      "browserTagline": "Haz espacio para lo que sigue.",
+      "browserInstall": "Instalar ktiler",
+      "sheetRows": ["Plan", "Borrador", "Revisión"],
+      "filesHome": "Inicio",
+      "filesNav": ["Inicio", "Recientes", "Proyectos"],
+      "filesFolders": ["Recursos", "Docs", "Pruebas", "Diseños", "Temas", "Notas"],
+      "notesTitle": "Ideas de diseño",
+      "musicTrack": "Hora Azul",
+      "musicGenre": "Instrumental",
+      "calendarMonth": "Junio 2026",
+      "calendarDays": ["L", "M", "X", "J", "V", "S", "D"]
+    }
+  },
+  "llms": {
+    "summary": "ktiler es un script de KWin gratuito y de código abierto que organiza ventanas en mosaico automáticamente en KDE Plasma.",
+    "intro": "El script de escritorio requiere KDE Plasma 6.3 o superior en una sesión de Wayland.\nPlasma 5 y X11 no son compatibles. ktiler admite diseños independientes por pantalla,\nredimensionamiento de bordes compartidos y atajos personalizables para enfocar,\nintercambiar y mover ventanas entre monitores. El simulador web no requiere instalación\ny no modifica tu escritorio.",
+    "getStartedHeading": "Primeros pasos",
+    "installTitle": "Instalar ktiler",
+    "installDesc": "Opciones de instalación desde la terminal y Preferencias del sistema.",
+    "compatTitle": "Comprobar compatibilidad",
+    "compatDesc": "Distribuciones compatibles y cómo verificar tu versión de Plasma y tipo de sesión.",
+    "helpTitle": "Leer la guía de ayuda",
+    "helpDesc": "Configuración, atajos de teclado, diseños, redimensionamiento y cómo pausar o desactivar el mosaico.",
+    "simulatorTitle": "Probar el simulador en el navegador",
+    "simulatorDesc": "Practica el mosaico y el movimiento de ventanas sin instalar ktiler.",
+    "sourceHeading": "Código fuente y soporte",
+    "sourceTitle": "Código fuente",
+    "sourceDesc": "Código del proyecto y documentación para desarrolladores.",
+    "issuesTitle": "Informar de un problema",
+    "issuesDesc": "Reportes de errores y solicitudes de funciones.",
+    "contactTitle": "Contactar a Jordan Arsenault",
+    "contactDesc": "Preguntas y comentarios (`jordan@ktiler.org`).",
+    "licenseTitle": "Licencia MIT",
+    "licenseDesc": "Licencia de software del proyecto.",
+    "languagesHeading": "Idiomas"
+  }
+}

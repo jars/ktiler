@@ -38,9 +38,11 @@ const server = createServer(async (request, response) => {
     return;
   }
   try {
-    let body = await readFile(new URL(file.source, import.meta.url));
+    let body = file.render
+      ? file.render()
+      : await readFile(new URL(file.source, import.meta.url));
     if ((theme || year) && resolved.endsWith(".html")) {
-      body = applyThemeOverride(resolved, body.toString("utf8"), theme, year);
+      body = applyThemeOverride(resolved, Buffer.isBuffer(body) ? body.toString("utf8") : body, theme, year);
     }
     response.writeHead(200, {
       "Content-Type": file.mime,
@@ -49,7 +51,7 @@ const server = createServer(async (request, response) => {
     });
     response.end(request.method === "HEAD" ? undefined : body);
   } catch (error) {
-    if (error.code === "ENOENT" && file.source.startsWith("dist/")) {
+    if (error.code === "ENOENT" && file.source?.startsWith("dist/")) {
       response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
       response.end("Build the installer and downloads for local preview with npm run build:kwin.");
       return;

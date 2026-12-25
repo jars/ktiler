@@ -1,5 +1,6 @@
 import { completesMoveTutorialStep, getMoveTutorialTip, moveTutorialSteps } from "./simulator.js";
 import { createKeyChord } from "./keycaps.js";
+import { formatMessage, getRuntimeStrings } from "./i18n-runtime.js";
 
 export function createMoveTutorial(workspace, displays, callout, getWindowRect) {
   const message = callout.querySelector(".move-tip-message");
@@ -40,10 +41,16 @@ export function createMoveTutorial(workspace, displays, callout, getWindowRect) 
     const window = displays.querySelector(`[data-window-id="${tip.id}"]`);
     anchor = { id: tip.id, window, direction: step.direction };
     window.setAttribute("aria-describedby", callout.id);
+    const tutorialStrings = getRuntimeStrings().tutorial;
+    const dirKey = `${step.direction[0].toUpperCase()}${step.direction.slice(1)}`;
     let text;
-    if (step.type === "focus") text = `Focus ${window.title} to the ${step.direction}.`;
-    else if (tip.selected) text = `Move ${window.title} ${step.direction} to Display ${step.to}.`;
-    else text = `Select ${window.title}, then move it ${step.direction} to Display ${step.to}.`;
+    if (step.type === "focus") {
+      text = formatMessage(tutorialStrings[`focus${dirKey}`], { window: window.title });
+    } else if (tip.selected) {
+      text = formatMessage(tutorialStrings[`moveSelected${dirKey}`], { window: window.title, display: step.to });
+    } else {
+      text = formatMessage(tutorialStrings[`moveUnselected${dirKey}`], { window: window.title, display: step.to });
+    }
     if (message.textContent !== text) message.textContent = text;
     if (shownStep !== step) {
       keys.replaceChildren(createKeyChord(tip.keys.split("+")));

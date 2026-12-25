@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "switcherLabel": "语言",
+    "footerLanguagesLabel": "语言"
+  },
+  "banner": {
+    "message": "此页面也提供简体中文版本。",
+    "action": "切换到简体中文",
+    "dismiss": "关闭语言提示"
+  },
+  "nav": {
+    "skipToContent": "跳至正文",
+    "homeAriaLabel": "ktiler 首页",
+    "mainLabel": "主导航",
+    "footerLabel": "页脚",
+    "home": "首页",
+    "install": "安装/更新",
+    "simulator": "模拟器",
+    "help": "帮助",
+    "github": "GitHub",
+    "license": "MIT 许可证",
+    "credits": "素材致谢",
+    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · 满怀 <span role=\"img\" aria-label=\"热爱\">♡</span> 为 KDE 社区打造。"
+  },
+  "home": {
+    "title": "ktiler — KDE Plasma 自动平铺窗口脚本",
+    "description": "ktiler 可在 Wayland 下的 KDE Plasma 6.3 或更高版本中自动平铺排列窗口。可通过终端或系统设置安装，也可直接在浏览器中体验。",
+    "schemaAppDescription": "一款免费、开源的 KWin 脚本，可在 KDE Plasma 上自动平铺排列窗口。",
+    "schemaRequirements": "Wayland 会话中的 KDE Plasma 6.3 或更高版本",
+    "schemaSourceName": "ktiler 源代码",
+    "heroTitle": "KDE Plasma 自动平铺窗口管理",
+    "tagline": "为下一个窗口腾出空间。",
+    "ledeHtml": "打开新窗口时，<strong>ktiler</strong> 会自动重新排列其余窗口以腾出空间。这是一款免费、开源的 KWin 脚本，直接融入你正在使用的 Plasma 桌面。",
+    "installCtaHtml": "安装 <strong>ktiler</strong>",
+    "tryBrowser": "在浏览器中体验",
+    "compatibility": "适用于 Wayland 下的 KDE Plasma 6.3 及更高版本，包括 Kubuntu 26.04 LTS。",
+    "layoutsTitle": "自由选择窗口布局",
+    "layoutsBody": "将应用并排放置、上下堆叠，或将屏幕切分为嵌套窗格。拖动共享边界即可为任意窗口分配更多空间。",
+    "layoutSplits": "二分平铺",
+    "layoutColumns": "多列",
+    "layoutRows": "多行",
+    "monitorsTitle": "将窗口移至下一块屏幕",
+    "monitorsBodyHtml": "使用 {chord} 配合方向键即可交换窗口位置。到达屏幕边缘时，同一快捷键会将窗口移至该方向的下一台显示器。所有快捷键均可自定义。",
+    "directionKeysLabel": "方向键",
+    "dirUp": "上",
+    "dirLeft": "左",
+    "dirDown": "下",
+    "dirRight": "右",
+    "tryMovingSimulator": "在模拟器中尝试移动窗口",
+    "display1": "显示器 1",
+    "display2": "显示器 2",
+    "installTitleHtml": "安装或更新 <strong>ktiler</strong>",
+    "installRequirementsHtml": "需要 Wayland 会话下的 KDE Plasma 6.3 或更高版本。<a href=\"{compatHref}\">查看兼容性</a>。",
+    "terminalHeading": "通过终端安装",
+    "recommended": "推荐",
+    "terminalP1Html": "安装程序会备份现有设置，并将 <strong>ktiler Settings</strong> 添加到应用程序启动器。启用 ktiler 之前，它会检查你的 Plasma 会话，并排查其他平铺脚本与快捷键冲突。",
+    "terminalP2": "运行相同命令即可更新。如果 ktiler 正在运行，安装程序会在临时禁用它之前征求你的确认。",
+    "terminalP3Html": "它还会添加一个<strong>系统托盘切换图标</strong>：直观查看平铺是否开启或暂停，点击即可切换。",
+    "terminalP4Html": "启用 ktiler 可能会重新排列已打开的窗口。请不要使用 <code>sudo</code> 运行：",
+    "terminalBarTitle": "终端",
+    "copyCommand": "复制命令",
+    "readScript": "查看安装脚本",
+    "noscriptCopy": "请手动选中并复制上方命令。",
+    "fileHeading": "从文件安装",
+    "fileP1Html": "无需终端。此方式安装的 ktiler 不包含系统托盘开关。如需更改设置，请在 <strong>KWin 脚本</strong>中点击<strong>配置</strong>。",
+    "fileNoteHtml": "<strong>从文件更新？</strong>请先恢复或暂停 ktiler，然后在 <strong>KWin 脚本</strong>中取消勾选 ktiler 并点击<strong>应用</strong>，再安装更新。",
+    "fileStepsHtml": [
+      "<a href=\"/ktiler.kwinscript\" download>下载 <strong>ktiler.kwinscript</strong></a>。",
+      "打开<strong>系统设置</strong>并搜索 <strong>KWin 脚本</strong>。",
+      "选择<strong>从文件安装…</strong>并选中刚下载的文件。",
+      "勾选 <strong>ktiler</strong> 并点击<strong>应用</strong>即可开始自动平铺。"
+    ]
+  },
+  "help": {
+    "title": "ktiler 帮助：KDE Plasma 兼容性、配置与快捷键",
+    "description": "检查你的 KDE Plasma 桌面是否满足 ktiler 运行条件，完成配置，并了解移动窗口、切换布局和暂停平铺的快捷键。",
+    "schemaHeadline": "ktiler 帮助指南",
+    "schemaDescription": "KDE Plasma 上 ktiler 的兼容性、配置、键盘快捷键、布局与窗口大小调整说明。",
+    "h1": "ktiler 帮助",
+    "onThisPageLabel": "本页目录",
+    "toc": {
+      "compatibility": "兼容性",
+      "setup": "配置说明",
+      "shortcuts": "快捷键",
+      "layouts": "布局",
+      "gaps": "间距",
+      "spreadResize": "联动缩放",
+      "pause": "暂停或移除"
+    },
+    "compatibility": {
+      "title": "KDE Plasma 兼容性",
+      "leadHtml": "<strong>ktiler 需要 Wayland 会话中的 KDE Plasma 6.3 或更高版本。</strong>不支持 Plasma 5 和 X11 会话。",
+      "releasesHeading": "哪些发行版满足要求？",
+      "releasesHtml": [
+        "<strong>Kubuntu 26.04 LTS 或更高版本：</strong>26.04 LTS 搭载 Plasma 6.6 并默认使用 Wayland。Kubuntu 24.04 LTS 搭载 Plasma 5.27，不满足要求。",
+        "<strong>Fedora KDE Plasma Desktop 或 Kinoite：</strong>请使用当前受支持的版本。注意是 KDE 版本，而非 Fedora Workstation。",
+        "<strong>KDE neon：</strong>请使用完全更新的 User Edition。Neon 独立于其 Ubuntu LTS 基础更新 Plasma。",
+        "<strong>openSUSE Leap 16.0 或更高版本：</strong>安装时选择 KDE Plasma。Leap 16.0 搭载 Plasma 6.4 并提供 Wayland 会话。",
+        "<strong>Debian 13 或更高版本：</strong>安装时选择 KDE Plasma。Debian 13 搭载 Plasma 6.3。",
+        "<strong>openSUSE Tumbleweed 或 Arch Linux：</strong>使用已完全更新的 KDE Plasma 安装即可。"
+      ],
+      "checkHeading": "检查你的系统",
+      "checkGuiHtml": "在系统设置中搜索<strong>关于此系统</strong>，确认<strong>KDE Plasma 版本：6.3 或更高</strong>以及<strong>图形平台：Wayland</strong>。",
+      "checkCliIntro": "或者在桌面会话的终端中运行以下命令：",
+      "checkCliOutroHtml": "第一行显示发行版名称，后两行应显示 Plasma 6.3 或更高版本以及 <code>Session: wayland</code>。",
+      "nextLinksHtml": "<a href=\"{installHref}\">查看安装步骤</a>或<a href=\"{simulatorHref}\">体验浏览器模拟器</a>。模拟器无需 KDE，也不会修改你的桌面。"
+    },
+    "setup": {
+      "title": "完成配置",
+      "paragraphsHtml": [
+        "终端安装程序会在检查已知的自动平铺脚本和全局快捷键冲突后启用 ktiler。启用 ktiler 可能会重新排列打开的窗口。未经你的同意，安装程序不会关闭其他平铺工具或移除快捷键。",
+        "安装程序会询问<a href=\"#window-gap\">窗口间距与屏幕边缘间距</a>。按 <strong>Enter</strong> 可保留显示的默认值。",
+        "<strong>如何更新：</strong>保存工作后，再次运行<a href=\"{installHref}\">终端安装命令</a>。如果 ktiler 正在运行，按 <strong>Enter</strong> 确认更新，或按 <strong>N</strong> 保持原样继续运行。安装程序会备份你的文件，暂时禁用 ktiler，并在配置完成后重新启用。重新加载会重置仅限当前会话的布局，并可能移动已打开的窗口。",
+        "如果你在停止 ktiler 后取消或更新失败，安装程序会尝试恢复并重启先前版本。若恢复失败，请检查 <strong>KWin 脚本</strong>以及终端中打印的备份路径。",
+        "<strong>如果配置中断：</strong>请在 <strong>KWin 脚本</strong>或<strong>桌面特效</strong>中禁用其他自动平铺工具。若存在快捷键冲突，请在 <strong>ktiler Settings → Shortcuts</strong> 或<strong>系统设置 → 快捷键</strong>中修改绑定。KDE 内置的贴靠和瓷砖编辑器不属于独立的自动平铺器。",
+        "<strong>手动启用：</strong>打开<strong>系统设置 → KWin 脚本</strong>，勾选 <strong>ktiler</strong> 并点击<strong>应用</strong>。通过<strong>从文件安装…</strong>安装后也需要执行此步骤。如果列表中没有 ktiler，请关闭并重新打开系统设置。",
+        "<strong>系统托盘：</strong>当系统具备 Python 3 以及 PyGObject 和 Gio 时，终端安装程序会添加一个托盘图标。点击它可暂停或恢复平铺。若在系统设置中禁用了 ktiler，变灰的图标会改为打开 <strong>KWin 脚本</strong>。单独的 <code>.kwinscript</code> 文件不会安装托盘图标。"
+      ]
+    },
+    "shortcuts": {
+      "title": "快捷键",
+      "directionsText": "使用 W、A、S 或 D 选择方向。在屏幕边缘交换窗口时，窗口会移动到下一台显示器。",
+      "wasdAriaLabel": "方向键：W 上，A 左，S 下，D 右",
+      "directionKeySuffix": "方向键",
+      "rows": {
+        "focus": "切换窗口焦点",
+        "swap": "交换或移动窗口",
+        "binary": "二分平铺布局",
+        "columns": "多列布局",
+        "rows": "多行布局",
+        "rotateRight": "顺时针旋转",
+        "rotateLeft": "逆时针旋转",
+        "pause": "暂停 / 恢复平铺"
+      },
+      "notesHtml": [
+        "使用主键盘顶部数字键切换布局。如果某快捷键与你的键盘布局不兼容，可在配置中更改。",
+        "从应用程序启动器打开 <strong>ktiler Settings</strong>，或在 <strong>KWin 脚本</strong>中点击 <strong>ktiler</strong> 旁的<strong>配置</strong>。在 <strong>Shortcuts</strong> 选项卡中以文本形式输入或粘贴快捷键（例如 <code>Alt+W</code>）。清空输入框即可取消绑定，完成后点击<strong>应用</strong>。",
+        "如果已保存的更改未生效，请使用 {altF3} 打开窗口菜单并选择 <strong>ktiler → Reload settings</strong>。"
+      ]
+    },
+    "layouts": {
+      "title": "布局",
+      "paragraphsHtml": [
+        "<strong>二分平铺</strong>将屏幕划分为嵌套区域；<strong>多列</strong>将窗口左右并排；<strong>多行</strong>将窗口上下堆叠。每台显示器都可以独立设置布局。",
+        "拖动两个窗口之间的共享边界即可调整大小。在<strong>配置 ktiler → General</strong> 中可设置默认初始布局。"
+      ]
+    },
+    "windowGap": {
+      "title": "间距",
+      "paragraphsHtml": [
+        "在 <strong>ktiler Settings → General</strong> 中，设置 <strong>Window gap</strong>（窗口间距）和 <strong>Display edge gap</strong>（屏幕边缘间距）。两者默认均为 <strong>0 px</strong>。点击<strong>应用</strong>立即生效。",
+        "当边缘间距为 8 px 时，相邻两台显示器交界处的窗口会相距 16 px。取消勾选 <strong>Double gap between adjacent displays</strong> 可将其保持为 8 px。"
+      ]
+    },
+    "spreadResize": {
+      "title": "联动缩放（Spread Resize）",
+      "paragraphsHtml": [
+        "在多行或多列布局中调整窗口大小时，Spread Resize 会将尺寸变化均分给边界另一侧的所有窗口。关闭该选项后，仅相邻的两个窗口会变化。二分平铺始终同时调整两侧分支。",
+        "可在<strong>配置 ktiler → General</strong> 中设置默认值，或在 <strong>ktiler</strong> 窗口子菜单中针对当前会话切换。"
+      ]
+    },
+    "pause": {
+      "titleHtml": "暂停或移除 <strong>ktiler</strong>",
+      "paragraphsHtml": [
+        "按 {altShiftK} 可在不移动窗口的情况下暂停平铺，再次按下即可恢复。",
+        "在普通窗口中按 {altF3} 并选择<strong>扩展 → ktiler</strong>，即可暂停、恢复，或在可能时还原窗口原始位置。要完全禁用 ktiler，请在 KWin 脚本中取消勾选并点击<strong>应用</strong>。"
+      ]
+    }
+  },
+  "simulator": {
+    "title": "KDE Plasma 自动平铺窗口模拟器 — ktiler",
+    "description": "在浏览器中在线体验 KDE Plasma 自动平铺窗口。无需安装 ktiler，即可切换布局、调整窗格大小并在多显示器间移动窗口。",
+    "schemaName": "ktiler 模拟器",
+    "schemaDescription": "在模拟的多台显示器上体验 ktiler 布局、调整窗格大小并移动窗口。无需 KDE 或任何安装。",
+    "h1": "窗口平铺模拟器",
+    "intro": "在模拟的多显示器上体验 ktiler 的各种布局并自由移动窗口。无需 KDE 也不必安装，演示不会影响你的桌面。",
+    "hintHtml": "点击任意窗口将其激活，使用<span class=\"shortcuts-right\">右侧</span><span class=\"shortcuts-below\">下方</span>的快捷键，或拖动窗口边界调整大小。",
+    "workspaceLabel": "显示器画布",
+    "tryIt": "试一试",
+    "shortcutsTitle": "快捷键",
+    "shortcutsHint": "如果桌面或浏览器拦截了快捷键，可直接点击对应操作。"
+  },
+  "runtime": {
+    "copy": {
+      "copied": "已复制",
+      "manualFallback": "无法自动复制，请选中命令并手动复制。",
+      "selectedManual": "已选中命令，请手动复制。"
+    },
+    "modes": {
+      "binary": "二分平铺",
+      "columns": "多列",
+      "horizontal": "多行",
+      "layoutDescription": "{mode}布局"
+    },
+    "display": {
+      "name": "显示器 {n}",
+      "activate": "激活显示器 {n}",
+      "empty": "空",
+      "resizeVertical": "调整显示器 {n} 上的垂直分隔线",
+      "resizeHorizontal": "调整显示器 {n} 上的水平分隔线",
+      "resizeTitle": "拖动以调整相邻窗口大小"
+    },
+    "directions": {
+      "up": "上",
+      "left": "左",
+      "down": "下",
+      "right": "右"
+    },
+    "shortcutGroups": {
+      "focus": "焦点",
+      "move": "移动",
+      "layout": "布局",
+      "rotate": "旋转",
+      "rotateRight": "顺时针",
+      "rotateLeft": "逆时针"
+    },
+    "tutorial": {
+      "focusUp": "将焦点切换到上方的{window}。",
+      "focusLeft": "将焦点切换到左侧的{window}。",
+      "focusDown": "将焦点切换到下方的{window}。",
+      "focusRight": "将焦点切换到右侧的{window}。",
+      "moveSelectedUp": "将{window}向上移动到显示器 {display}。",
+      "moveSelectedLeft": "将{window}向左移动到显示器 {display}。",
+      "moveSelectedDown": "将{window}向下移动到显示器 {display}。",
+      "moveSelectedRight": "将{window}向右移动到显示器 {display}。",
+      "moveUnselectedUp": "选中{window}，然后向上移动到显示器 {display}。",
+      "moveUnselectedLeft": "选中{window}，然后向左移动到显示器 {display}。",
+      "moveUnselectedDown": "选中{window}，然后向下移动到显示器 {display}。",
+      "moveUnselectedRight": "选中{window}，然后向右移动到显示器 {display}。"
+    },
+    "status": {
+      "minDisplaySize": "最小显示器尺寸：320 × 240。",
+      "noActiveWindow": "没有活动窗口。",
+      "selectedWindow": "已选中窗口 {window}。",
+      "swappedWindows": "已交换窗口 {first} 和 {second}。",
+      "noDisplayUp": "上方没有显示器。",
+      "noDisplayLeft": "左侧没有显示器。",
+      "noDisplayDown": "下方没有显示器。",
+      "noDisplayRight": "右侧没有显示器。",
+      "displayEmpty": "显示器 {display} 为空。",
+      "movedWindow": "窗口 {window} → 显示器 {display}。",
+      "rotatedClockwise": "已顺时针旋转。",
+      "rotatedCounterclockwise": "已逆时针旋转。"
+    },
+    "apps": {
+      "names": {
+        "terminal": "终端",
+        "code": "代码编辑器",
+        "browser": "Chrome",
+        "solitaire": "纸牌",
+        "sheet": "电子表格",
+        "image": "图像编辑器",
+        "files": "文件管理器",
+        "notes": "便签",
+        "music": "音乐播放器",
+        "calendar": "日历"
+      },
+      "numbered": "{name} {n}",
+      "browserTabShopping": "橱窗漫步",
+      "browserTabVim": "如何退出 Vim",
+      "browserNav": ["首页", "安装", "模拟器", "帮助", "GitHub"],
+      "browserTitle": "KDE Plasma 自动平铺窗口管理",
+      "browserTagline": "为下一个窗口腾出空间。",
+      "browserInstall": "安装 ktiler",
+      "sheetRows": ["计划", "草稿", "审阅"],
+      "filesHome": "主目录",
+      "filesNav": ["主目录", "最近", "项目"],
+      "filesFolders": ["素材", "文档", "测试", "布局", "主题", "笔记"],
+      "notesTitle": "布局构想",
+      "musicTrack": "蓝调时刻",
+      "musicGenre": "纯音乐",
+      "calendarMonth": "2026年6月",
+      "calendarDays": ["一", "二", "三", "四", "五", "六", "日"]
+    }
+  },
+  "llms": {
+    "summary": "ktiler 是一款免费、开源的 KWin 脚本，可在 KDE Plasma 桌面上自动平铺排列窗口。",
+    "intro": "该桌面脚本需要 Wayland 会话中的 KDE Plasma 6.3 或更高版本，\n不支持 Plasma 5 和 X11。ktiler 支持按显示器独立配置布局、\n拖动共享边界调整大小，以及通过可自定义快捷键跨显示器切换焦点、\n交换和移动窗口。浏览器模拟器无需安装，也不会更改你的桌面。",
+    "getStartedHeading": "快速开始",
+    "installTitle": "安装 ktiler",
+    "installDesc": "通过终端或系统设置安装的步骤。",
+    "compatTitle": "查看兼容性",
+    "compatDesc": "支持的发行版以及如何检查 Plasma 版本和会话类型。",
+    "helpTitle": "阅读帮助指南",
+    "helpDesc": "配置、键盘快捷键、布局、窗口缩放以及暂停或禁用平铺的方法。",
+    "simulatorTitle": "体验浏览器模拟器",
+    "simulatorDesc": "无需安装 ktiler，在线练习平铺和跨屏移动窗口。",
+    "sourceHeading": "源代码与支持",
+    "sourceTitle": "源代码",
+    "sourceDesc": "项目源码与开发文档。",
+    "issuesTitle": "提交问题",
+    "issuesDesc": "错误报告与功能建议。",
+    "contactTitle": "联系 Jordan Arsenault",
+    "contactDesc": "咨询与反馈（`jordan@ktiler.org`）。",
+    "licenseTitle": "MIT 许可证",
+    "licenseDesc": "项目软件许可证。",
+    "languagesHeading": "语言"
+  }
+}

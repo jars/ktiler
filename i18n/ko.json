@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "switcherLabel": "언어",
+    "footerLanguagesLabel": "언어"
+  },
+  "banner": {
+    "message": "이 페이지는 한국어로도 볼 수 있습니다.",
+    "action": "한국어로 전환",
+    "dismiss": "언어 제안 닫기"
+  },
+  "nav": {
+    "skipToContent": "본문으로 건너뛰기",
+    "homeAriaLabel": "ktiler 홈",
+    "mainLabel": "주 메뉴",
+    "footerLabel": "바닥글",
+    "home": "홈",
+    "install": "설치/업그레이드",
+    "simulator": "시뮬레이터",
+    "help": "도움말",
+    "github": "GitHub",
+    "license": "MIT 라이선스",
+    "credits": "아트워크 크레딧",
+    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · KDE 커뮤니티를 위해 <span role=\"img\" aria-label=\"사랑\">♡</span>을 담아 제작했습니다."
+  },
+  "home": {
+    "title": "ktiler — KDE Plasma용 자동 창 타일링 스크립트",
+    "description": "ktiler는 Wayland 기반 KDE Plasma 6.3 이상에서 창을 자동으로 타일 배치합니다. 터미널이나 시스템 설정에서 설치하거나 브라우저에서 바로 체험해 보세요.",
+    "schemaAppDescription": "KDE Plasma에서 창을 자동으로 타일 정렬해 주는 무료 오픈 소스 KWin 스크립트입니다.",
+    "schemaRequirements": "Wayland 세션의 KDE Plasma 6.3 이상",
+    "schemaSourceName": "ktiler 소스 코드",
+    "heroTitle": "KDE Plasma를 위한 자동 창 타일링",
+    "tagline": "다음 작업을 위한 여백을 자동으로.",
+    "ledeHtml": "창을 열면 <strong>ktiler</strong>가 나머지 창을 자동으로 재배치해 공간을 마련합니다. 사용 중인 Plasma 데스크톱에 그대로 녹아드는 무료 오픈 소스 KWin 스크립트입니다.",
+    "installCtaHtml": "<strong>ktiler</strong> 설치",
+    "tryBrowser": "브라우저에서 체험하기",
+    "compatibility": "Kubuntu 26.04 LTS를 포함한 Wayland 기반 KDE Plasma 6.3 이상 지원.",
+    "layoutsTitle": "원하는 창 레이아웃 선택",
+    "layoutsBody": "앱을 좌우로 나란히 두거나, 상하로 쌓거나, 화면을 중첩 분할할 수 있습니다. 공유 경계선을 드래그해 원하는 창에 더 넓은 공간을 주세요.",
+    "layoutSplits": "이진 분할",
+    "layoutColumns": "열",
+    "layoutRows": "행",
+    "monitorsTitle": "창을 다음 화면으로 이동",
+    "monitorsBodyHtml": "{chord}와 방향 키를 함께 누르면 창 위치가 바뀝니다. 화면 가장자리에서는 같은 단축키로 해당 방향의 다음 디스플레이로 창을 옮깁니다. 모든 단축키는 변경할 수 있습니다.",
+    "directionKeysLabel": "방향 키",
+    "dirUp": "위",
+    "dirLeft": "왼쪽",
+    "dirDown": "아래",
+    "dirRight": "오른쪽",
+    "tryMovingSimulator": "시뮬레이터에서 창 이동해 보기",
+    "display1": "디스플레이 1",
+    "display2": "디스플레이 2",
+    "installTitleHtml": "<strong>ktiler</strong> 설치 또는 업그레이드",
+    "installRequirementsHtml": "Wayland 세션의 KDE Plasma 6.3 이상이 필요합니다. <a href=\"{compatHref}\">호환성 확인</a>.",
+    "terminalHeading": "터미널에서 설치",
+    "recommended": "권장",
+    "terminalP1Html": "설치 프로그램은 기존 설정을 백업하고 앱 실행기에 <strong>ktiler Settings</strong>를 추가합니다. ktiler를 활성화하기 전에 Plasma 세션을 확인하고 다른 타일러 및 단축키 충돌을 점검합니다.",
+    "terminalP2": "같은 명령을 다시 실행하면 업데이트됩니다. ktiler가 실행 중이면 잠시 비활성화하기 전에 확인을 요청합니다.",
+    "terminalP3Html": "<strong>시스템 트레이 토글</strong>도 함께 추가되어 타일링 활성/일시 정지 상태를 한눈에 보고 클릭으로 전환할 수 있습니다.",
+    "terminalP4Html": "ktiler를 활성화하면 열려 있는 창이 재배치될 수 있습니다. <code>sudo</code> 없이 실행하세요:",
+    "terminalBarTitle": "터미널",
+    "copyCommand": "명령 복사",
+    "readScript": "설치 스크립트 보기",
+    "noscriptCopy": "명령을 직접 선택해 복사하세요.",
+    "fileHeading": "파일에서 설치",
+    "fileP1Html": "터미널이 필요 없습니다. 트레이 아이콘 없이 ktiler만 설치합니다. 설정을 변경하려면 <strong>KWin 스크립트</strong>에서 <strong>설정</strong>을 사용하세요.",
+    "fileNoteHtml": "<strong>파일로 업데이트하시나요?</strong> 업데이트를 설치하기 전에 ktiler를 복원하거나 일시 정지한 뒤, <strong>KWin 스크립트</strong>에서 체크를 해제하고 <strong>적용</strong>을 클릭하세요.",
+    "fileStepsHtml": [
+      "<a href=\"/ktiler.kwinscript\" download><strong>ktiler.kwinscript</strong> 다운로드</a>.",
+      "<strong>시스템 설정</strong>을 열고 <strong>KWin 스크립트</strong>를 검색합니다.",
+      "<strong>파일에서 설치…</strong>를 선택하고 내려받은 파일을 지정합니다.",
+      "<strong>ktiler</strong>에 체크한 뒤 <strong>적용</strong>을 클릭하면 타일링이 시작됩니다."
+    ]
+  },
+  "help": {
+    "title": "ktiler 도움말: KDE Plasma 호환성, 설정 및 단축키",
+    "description": "사용 중인 KDE Plasma 데스크톱에서 ktiler를 실행할 수 있는지 확인하고, 설정을 마친 뒤 창 이동, 레이아웃 전환 및 일시 정지 단축키를 익혀 보세요.",
+    "schemaHeadline": "ktiler 도움말",
+    "schemaDescription": "KDE Plasma용 ktiler의 호환성, 설정, 키보드 단축키, 레이아웃 및 크기 조절 안내.",
+    "h1": "ktiler 도움말",
+    "onThisPageLabel": "이 페이지 목차",
+    "toc": {
+      "compatibility": "호환성",
+      "setup": "설정",
+      "shortcuts": "단축키",
+      "layouts": "레이아웃",
+      "gaps": "간격",
+      "spreadResize": "분산 크기 조절",
+      "pause": "일시 정지 또는 제거"
+    },
+    "compatibility": {
+      "title": "KDE Plasma 호환성",
+      "leadHtml": "<strong>ktiler는 Wayland 세션의 KDE Plasma 6.3 이상이 필요합니다.</strong> Plasma 5와 X11 세션은 지원하지 않습니다.",
+      "releasesHeading": "요구 사항을 충족하는 배포판",
+      "releasesHtml": [
+        "<strong>Kubuntu 26.04 LTS 이상:</strong> 26.04 LTS는 Plasma 6.6을 포함하며 기본으로 Wayland를 사용합니다. Kubuntu 24.04 LTS는 Plasma 5.27이므로 지원되지 않습니다.",
+        "<strong>Fedora KDE Plasma Desktop 또는 Kinoite:</strong> 현재 지원되는 릴리스를 사용하세요. Fedora Workstation이 아닌 KDE 에디션입니다.",
+        "<strong>KDE neon:</strong> 최신 상태로 업데이트된 User Edition을 사용하세요. Neon은 Ubuntu LTS 기반과 별도로 Plasma를 업데이트합니다.",
+        "<strong>openSUSE Leap 16.0 이상:</strong> 설치 시 KDE Plasma를 선택하세요. Leap 16.0은 Wayland 세션과 함께 Plasma 6.4를 제공합니다.",
+        "<strong>Debian 13 이상:</strong> 설치 시 KDE Plasma를 선택하세요. Debian 13은 Plasma 6.3을 제공합니다.",
+        "<strong>openSUSE Tumbleweed 또는 Arch Linux:</strong> 최신 상태로 업데이트된 KDE Plasma 환경을 사용하세요."
+      ],
+      "checkHeading": "시스템 확인하기",
+      "checkGuiHtml": "시스템 설정에서 <strong>이 시스템 정보</strong>를 검색해 <strong>KDE Plasma 버전: 6.3 이상</strong>과 <strong>그래픽 플랫폼: Wayland</strong>를 확인하세요.",
+      "checkCliIntro": "또는 데스크톱 세션의 터미널에서 다음 명령을 실행하세요:",
+      "checkCliOutroHtml": "첫 줄에는 배포판 이름이 표시되며, 나머지 두 줄에 Plasma 6.3 이상과 <code>Session: wayland</code>가 나타나야 합니다.",
+      "nextLinksHtml": "<a href=\"{installHref}\">설치 단계 보기</a> 또는 <a href=\"{simulatorHref}\">브라우저 시뮬레이터 체험하기</a>. 시뮬레이터는 KDE가 필요 없으며 데스크톱 설정을 변경하지 않습니다."
+    },
+    "setup": {
+      "title": "설정 마무리",
+      "paragraphsHtml": [
+        "터미널 설치 프로그램은 알려진 자동 타일러와 전역 단축키 충돌을 점검한 뒤 ktiler를 활성화합니다. 활성화 시 열려 있는 창이 재배치될 수 있으며, 사용자 승인 없이 다른 타일러를 끄거나 단축키를 삭제하지 않습니다.",
+        "설치 중 <a href=\"#window-gap\">창 간격과 화면 가장자리 간격</a>을 묻습니다. 표시된 값을 유지하려면 <strong>Enter</strong>를 누르세요.",
+        "<strong>업데이트 방법:</strong> 작업을 저장하고 <a href=\"{installHref}\">터미널 설치 명령</a>을 다시 실행합니다. ktiler가 실행 중이면 <strong>Enter</strong>로 업그레이드를 진행하거나 <strong>N</strong>으로 변경 없이 종료할 수 있습니다. 설치 프로그램은 파일을 백업한 뒤 ktiler를 잠시 비활성화했다가 다시 활성화합니다. 다시 불러오면 세션 전용 레이아웃이 초기화되고 열린 창이 이동할 수 있습니다.",
+        "ktiler가 중지된 후 취소하거나 업데이트에 실패하면 이전 버전을 복원하고 재시작을 시도합니다. 복구에 실패하면 <strong>KWin 스크립트</strong>와 터미널에 출력된 백업 경로를 확인하세요.",
+        "<strong>설정이 중단된 경우:</strong> <strong>KWin 스크립트</strong> 또는 <strong>데스크톱 효과</strong>에서 다른 자동 타일러를 비활성화하세요. 단축키 충돌이 있으면 <strong>ktiler Settings → Shortcuts</strong> 또는 <strong>시스템 설정 → 단축키</strong>에서 변경합니다. KDE 기본 창 스냅과 타일 편집기는 별도의 자동 타일러가 아닙니다.",
+        "<strong>수동 활성화:</strong> <strong>시스템 설정 → KWin 스크립트</strong>를 열고 <strong>ktiler</strong>에 체크한 뒤 <strong>적용</strong>을 클릭하세요. <strong>파일에서 설치…</strong> 이후에도 이 단계가 필요합니다. 목록에 보이지 않으면 시스템 설정을 닫았다가 다시 여세요.",
+        "<strong>시스템 트레이:</strong> PyGObject와 Gio가 포함된 Python 3가 설치되어 있으면 터미널 설치 프로그램이 트레이 아이콘을 추가합니다. 클릭해 타일링을 일시 정지하거나 재개할 수 있습니다. 시스템 설정에서 ktiler가 꺼져 있으면 회색 아이콘 클릭 시 <strong>KWin 스크립트</strong>가 열립니다. 단독 <code>.kwinscript</code> 파일에는 트레이 아이콘이 포함되지 않습니다."
+      ]
+    },
+    "shortcuts": {
+      "title": "단축키",
+      "directionsText": "W, A, S, D 키로 방향을 지정합니다. 화면 가장자리에서 창을 바꾸면 다음 디스플레이로 이동합니다.",
+      "wasdAriaLabel": "방향 키: W 위, A 왼쪽, S 아래, D 오른쪽",
+      "directionKeySuffix": "방향 키",
+      "rows": {
+        "focus": "창 포커스 이동",
+        "swap": "창 교환 또는 이동",
+        "binary": "이진 레이아웃",
+        "columns": "열 레이아웃",
+        "rows": "행 레이아웃",
+        "rotateRight": "오른쪽으로 회전",
+        "rotateLeft": "왼쪽으로 회전",
+        "pause": "타일링 일시 정지 / 재개"
+      },
+      "notesHtml": [
+        "레이아웃 전환에는 상단 숫자 키를 사용합니다. 사용 중인 키보드 배열과 맞지 않는 단축키는 설정에서 변경할 수 있습니다.",
+        "앱 실행기에서 <strong>ktiler Settings</strong>를 열거나 <strong>KWin 스크립트</strong>의 <strong>ktiler</strong> 옆 <strong>설정</strong>을 클릭하세요. <strong>Shortcuts</strong> 탭에서 <code>Alt+W</code>처럼 텍스트로 입력하거나 붙여 넣을 수 있습니다. 필드를 비우면 할당이 해제되며, <strong>적용</strong>을 눌러 저장합니다.",
+        "저장한 변경 사항이 바로 반영되지 않으면 {altF3}로 창 메뉴를 열고 <strong>ktiler → Reload settings</strong>를 선택하세요."
+      ]
+    },
+    "layouts": {
+      "title": "레이아웃",
+      "paragraphsHtml": [
+        "<strong>이진</strong>은 화면을 중첩 분할합니다. <strong>열</strong>은 창을 가로로 나란히 배치하고, <strong>행</strong>은 세로로 쌓습니다. 디스플레이마다 서로 다른 레이아웃을 사용할 수 있습니다.",
+        "두 창 사이의 공유 경계선을 드래그해 타일 크기를 조절할 수 있습니다. <strong>ktiler 설정 → General</strong>에서 기본 시작 레이아웃을 선택할 수 있습니다."
+      ]
+    },
+    "windowGap": {
+      "title": "간격",
+      "paragraphsHtml": [
+        "<strong>ktiler Settings → General</strong>에서 타일 사이 간격은 <strong>Window gap</strong>, 각 화면 작업 영역 테두리 여백은 <strong>Display edge gap</strong>으로 설정할 수 있습니다. 기본값은 모두 <strong>0 px</strong>이며 <strong>적용</strong>을 클릭하면 반영됩니다.",
+        "가장자리 간격이 8 px이면 맞닿은 두 디스플레이 경계에서는 창 사이가 16 px 떨어집니다. 8 px로 유지하려면 <strong>Double gap between adjacent displays</strong> 체크를 해제하세요."
+      ]
+    },
+    "spreadResize": {
+      "title": "분산 크기 조절 (Spread Resize)",
+      "paragraphsHtml": [
+        "행 또는 열 레이아웃에서 타일 크기를 조절할 때 Spread Resize는 크기 변화를 경계 반대편의 여러 창에 고르게 나눕니다. 끄면 인접한 두 타일만 바뀝니다. 이진 분할은 항상 양쪽 분기를 함께 조절합니다.",
+        "기본값은 <strong>ktiler 설정 → General</strong>에서 지정하거나, <strong>ktiler</strong> 창 하위 메뉴에서 현재 세션에만 전환할 수 있습니다."
+      ]
+    },
+    "pause": {
+      "titleHtml": "<strong>ktiler</strong> 일시 정지 또는 제거",
+      "paragraphsHtml": [
+        "{altShiftK}를 누르면 창을 움직이지 않고 타일링을 일시 정지합니다. 다시 누르면 재개됩니다.",
+        "일반 창에서 {altF3}를 누르고 <strong>확장 기능 → ktiler</strong>를 선택해 일시 정지, 재개 또는 가능한 경우 원래 창 위치 복원을 실행할 수 있습니다. ktiler를 완전히 끄려면 KWin 스크립트에서 체크를 해제하고 <strong>적용</strong>을 클릭하세요."
+      ]
+    }
+  },
+  "simulator": {
+    "title": "KDE Plasma 창 타일링 시뮬레이터 — ktiler",
+    "description": "브라우저에서 KDE Plasma 자동 창 타일링을 체험해 보세요. ktiler를 설치하지 않고도 레이아웃 전환, 타일 크기 조절, 다중 디스플레이 간 창 이동을 테스트할 수 있습니다.",
+    "schemaName": "ktiler 시뮬레이터",
+    "schemaDescription": "가상 디스플레이 환경에서 ktiler 레이아웃 전환, 크기 조절 및 창 이동을 체험해 보세요. KDE나 설치가 필요 없습니다.",
+    "h1": "창 타일링 시뮬레이터",
+    "intro": "가상 디스플레이에서 ktiler의 레이아웃과 창 이동을 직접 체험해 보세요. KDE나 별도 설치가 필요 없으며 현재 데스크톱에 영향을 주지 않습니다.",
+    "hintHtml": "창을 클릭해 활성화하고 <span class=\"shortcuts-right\">오른쪽</span><span class=\"shortcuts-below\">아래</span> 단축키를 사용하거나 경계선을 드래그해 크기를 조절하세요.",
+    "workspaceLabel": "디스플레이 캔버스",
+    "tryIt": "해 보기",
+    "shortcutsTitle": "단축키",
+    "shortcutsHint": "데스크톱이나 브라우저가 단축키를 가로채면 동작 버튼을 직접 클릭하세요."
+  },
+  "runtime": {
+    "copy": {
+      "copied": "복사됨",
+      "manualFallback": "복사할 수 없습니다. 명령을 선택해 직접 복사하세요.",
+      "selectedManual": "명령이 선택되었습니다. 직접 복사하세요."
+    },
+    "modes": {
+      "binary": "이진",
+      "columns": "열",
+      "horizontal": "행",
+      "layoutDescription": "{mode} 레이아웃"
+    },
+    "display": {
+      "name": "디스플레이 {n}",
+      "activate": "디스플레이 {n} 활성화",
+      "empty": "비어 있음",
+      "resizeVertical": "디스플레이 {n}의 세로 경계선 크기 조절",
+      "resizeHorizontal": "디스플레이 {n}의 가로 경계선 크기 조절",
+      "resizeTitle": "드래그하여 인접 타일 크기 조절"
+    },
+    "directions": {
+      "up": "위",
+      "left": "왼쪽",
+      "down": "아래",
+      "right": "오른쪽"
+    },
+    "shortcutGroups": {
+      "focus": "포커스",
+      "move": "이동",
+      "layout": "레이아웃",
+      "rotate": "회전",
+      "rotateRight": "오른쪽",
+      "rotateLeft": "왼쪽"
+    },
+    "tutorial": {
+      "focusUp": "위쪽의 {window}에 포커스합니다.",
+      "focusLeft": "왼쪽의 {window}에 포커스합니다.",
+      "focusDown": "아래쪽의 {window}에 포커스합니다.",
+      "focusRight": "오른쪽의 {window}에 포커스합니다.",
+      "moveSelectedUp": "{window}을(를) 위쪽 디스플레이 {display}(으)로 이동합니다.",
+      "moveSelectedLeft": "{window}을(를) 왼쪽 디스플레이 {display}(으)로 이동합니다.",
+      "moveSelectedDown": "{window}을(를) 아래쪽 디스플레이 {display}(으)로 이동합니다.",
+      "moveSelectedRight": "{window}을(를) 오른쪽 디스플레이 {display}(으)로 이동합니다.",
+      "moveUnselectedUp": "{window}을(를) 선택한 뒤 위쪽 디스플레이 {display}(으)로 이동합니다.",
+      "moveUnselectedLeft": "{window}을(를) 선택한 뒤 왼쪽 디스플레이 {display}(으)로 이동합니다.",
+      "moveUnselectedDown": "{window}을(를) 선택한 뒤 아래쪽 디스플레이 {display}(으)로 이동합니다.",
+      "moveUnselectedRight": "{window}을(를) 선택한 뒤 오른쪽 디스플레이 {display}(으)로 이동합니다."
+    },
+    "status": {
+      "minDisplaySize": "최소 디스플레이 크기: 320 × 240.",
+      "noActiveWindow": "활성 창이 없습니다.",
+      "selectedWindow": "창 {window}을(를) 선택했습니다.",
+      "swappedWindows": "창 {first}과(와) {second}의 위치를 바꿨습니다.",
+      "noDisplayUp": "위쪽에 디스플레이가 없습니다.",
+      "noDisplayLeft": "왼쪽에 디스플레이가 없습니다.",
+      "noDisplayDown": "아래쪽에 디스플레이가 없습니다.",
+      "noDisplayRight": "오른쪽에 디스플레이가 없습니다.",
+      "displayEmpty": "디스플레이 {display}이(가) 비어 있습니다.",
+      "movedWindow": "창 {window} → 디스플레이 {display}.",
+      "rotatedClockwise": "시계 방향으로 회전했습니다.",
+      "rotatedCounterclockwise": "반시계 방향으로 회전했습니다."
+    },
+    "apps": {
+      "names": {
+        "terminal": "터미널",
+        "code": "코드 편집기",
+        "browser": "Chrome",
+        "solitaire": "솔리테어",
+        "sheet": "스프레드시트",
+        "image": "이미지 편집기",
+        "files": "파일 관리자",
+        "notes": "메모",
+        "music": "음악 재생기",
+        "calendar": "달력"
+      },
+      "numbered": "{name} {n}",
+      "browserTabShopping": "창 구경하기",
+      "browserTabVim": "Vim 종료하는 법",
+      "browserNav": ["홈", "설치", "체험", "도움말", "GitHub"],
+      "browserTitle": "KDE Plasma를 위한 자동 창 타일링",
+      "browserTagline": "다음 작업을 위한 여백을 자동으로.",
+      "browserInstall": "ktiler 설치",
+      "sheetRows": ["계획", "초안", "검토"],
+      "filesHome": "홈",
+      "filesNav": ["홈", "최근", "프로젝트"],
+      "filesFolders": ["리소스", "문서", "테스트", "배치", "테마", "메모"],
+      "notesTitle": "레이아웃 아이디어",
+      "musicTrack": "블루 아워",
+      "musicGenre": "연주곡",
+      "calendarMonth": "2026년 6월",
+      "calendarDays": ["월", "화", "수", "목", "금", "토", "일"]
+    }
+  },
+  "llms": {
+    "summary": "ktiler는 KDE Plasma에서 창을 자동으로 타일 정렬해 주는 무료 오픈 소스 KWin 스크립트입니다.",
+    "intro": "데스크톱 스크립트는 Wayland 세션의 KDE Plasma 6.3 이상이 필요하며,\nPlasma 5와 X11은 지원하지 않습니다. ktiler는 디스플레이별 레이아웃,\n공유 경계선 드래그 크기 조절, 다중 디스플레이 간 포커스·교환·이동을 위한\n사용자 지정 단축키를 지원합니다. 브라우저 시뮬레이터는 설치가 필요 없으며\n데스크톱을 변경하지 않습니다.",
+    "getStartedHeading": "시작하기",
+    "installTitle": "ktiler 설치",
+    "installDesc": "터미널 및 시스템 설정을 통한 설치 방법.",
+    "compatTitle": "호환성 확인",
+    "compatDesc": "지원 배포판 및 Plasma 버전·세션 유형 확인 방법.",
+    "helpTitle": "도움말 가이드 읽기",
+    "helpDesc": "설정, 키보드 단축키, 레이아웃, 크기 조절 및 타일링 일시 정지·비활성화 안내.",
+    "simulatorTitle": "브라우저 시뮬레이터 체험",
+    "simulatorDesc": "ktiler를 설치하지 않고 타일링과 창 이동을 연습해 보세요.",
+    "sourceHeading": "소스 코드 및 지원",
+    "sourceTitle": "소스 코드",
+    "sourceDesc": "프로젝트 소스 코드 및 개발 문서.",
+    "issuesTitle": "문제 제보",
+    "issuesDesc": "버그 리포트 및 기능 제안.",
+    "contactTitle": "Jordan Arsenault에게 문의",
+    "contactDesc": "질문 및 피드백 (`jordan@ktiler.org`).",
+    "licenseTitle": "MIT 라이선스",
+    "licenseDesc": "프로젝트 소프트웨어 라이선스.",
+    "languagesHeading": "언어"
+  }
+}

@@ -1,3 +1,6 @@
+import { getRuntimeStrings } from "./i18n-runtime.js";
+
+const copyStrings = getRuntimeStrings().copy;
 const terminal = document.querySelector(".install-terminal");
 const command = terminal.querySelector("code");
 const copy = terminal.querySelector(".install-terminal-copy");
@@ -8,7 +11,7 @@ copy.addEventListener("click", async () => {
   if (navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(command.textContent);
-      status.textContent = "Copied";
+      status.textContent = copyStrings.copied;
       return;
     } catch {
       // The browser denied clipboard access; try copying the selection.
@@ -17,7 +20,7 @@ copy.addEventListener("click", async () => {
 
   const selection = window.getSelection();
   if (!selection) {
-    status.textContent = "Couldn’t copy. Select the command and copy it manually.";
+    status.textContent = copyStrings.manualFallback;
     return;
   }
   selection.selectAllChildren(command);
@@ -25,13 +28,13 @@ copy.addEventListener("click", async () => {
     // Older browsers and plain HTTP previews may only offer selection-based copying.
     if (document.execCommand?.("copy")) {
       selection.removeAllRanges();
-      status.textContent = "Copied";
+      status.textContent = copyStrings.copied;
       return;
     }
   } catch {
     // Leave the command selected for manual copying.
   }
-  status.textContent = "Command selected. Copy it manually.";
+  status.textContent = copyStrings.selectedManual;
 });
 copy.disabled = false;
 

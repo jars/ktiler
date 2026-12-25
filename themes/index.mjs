@@ -80,7 +80,7 @@ export function applyThemeOverride(pathname, html, theme, year = null) {
     override ? ` data-theme-override="${override}"` : "",
     resolvedYear ? ` data-theme-year="${resolvedYear}"` : "",
   ].join("");
-  const themed = html.replace('<html lang="en">', `<html lang="en"${attrs}>`);
+  const themed = html.replace(/<html\b([^>]*)>/, `<html$1${attrs}>`);
   if (override && !themed.includes(`data-theme-override="${override}"`)) {
     throw new Error(`Could not inject data-theme-override="${override}" into ${pathname}`);
   }

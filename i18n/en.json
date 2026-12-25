@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "switcherLabel": "Language",
+    "footerLanguagesLabel": "Languages"
+  },
+  "banner": {
+    "message": "This page is also available in English.",
+    "action": "Switch to English",
+    "dismiss": "Dismiss language suggestion"
+  },
+  "nav": {
+    "skipToContent": "Skip to content",
+    "homeAriaLabel": "ktiler home",
+    "mainLabel": "Main",
+    "footerLabel": "Footer",
+    "home": "Home",
+    "install": "Install/Upgrade",
+    "simulator": "Simulator",
+    "help": "Help",
+    "github": "GitHub",
+    "license": "MIT License",
+    "credits": "Artwork credits",
+    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Crafted with <span role=\"img\" aria-label=\"love\">♡</span> for the KDE community."
+  },
+  "home": {
+    "title": "ktiler — Automatic window tiling for KDE Plasma",
+    "description": "ktiler automatically arranges your windows on KDE Plasma 6.3 or newer on Wayland. Install it from a terminal or System Settings, or try it in your browser.",
+    "schemaAppDescription": "A free, open-source KWin script that automatically arranges windows on KDE Plasma.",
+    "schemaRequirements": "KDE Plasma 6.3 or newer in a Wayland session",
+    "schemaSourceName": "ktiler source code",
+    "heroTitle": "Automatic window tiling for KDE Plasma",
+    "tagline": "Make room for what’s next.",
+    "ledeHtml": "Open a window and <strong>ktiler</strong> rearranges the others to make space. It’s a free, open-source KWin script for the Plasma desktop you already use.",
+    "installCtaHtml": "Install <strong>ktiler</strong>",
+    "tryBrowser": "Try in your browser",
+    "compatibility": "For KDE Plasma 6.3 or newer on Wayland, including Kubuntu 26.04 LTS.",
+    "layoutsTitle": "Choose how windows fit",
+    "layoutsBody": "Put apps side by side, stack them, or split the screen into panes. Drag a shared edge to give one window more space.",
+    "layoutSplits": "Splits",
+    "layoutColumns": "Columns",
+    "layoutRows": "Rows",
+    "monitorsTitle": "Move a window to the next screen",
+    "monitorsBodyHtml": "Use {chord} with a direction key to swap windows. At a screen edge, the same shortcut moves the window to the next display in that direction. You can change any shortcut.",
+    "directionKeysLabel": "Direction keys",
+    "dirUp": "Up",
+    "dirLeft": "Left",
+    "dirDown": "Down",
+    "dirRight": "Right",
+    "tryMovingSimulator": "Try moving a window in the simulator",
+    "display1": "Display 1",
+    "display2": "Display 2",
+    "installTitleHtml": "Install or Upgrade <strong>ktiler</strong>",
+    "installRequirementsHtml": "Requires KDE Plasma 6.3 or newer in a Wayland session. <a href=\"{compatHref}\">Check compatibility</a>.",
+    "terminalHeading": "Install from a terminal",
+    "recommended": "Recommended",
+    "terminalP1Html": "The installer backs up existing settings and adds <strong>ktiler Settings</strong> to your app launcher. It checks your Plasma session and looks for other tilers and shortcut conflicts before enabling ktiler.",
+    "terminalP2": "Run the same command to update. If ktiler is running, the installer asks before temporarily disabling it.",
+    "terminalP3Html": "It also adds a <strong>system tray toggle</strong>: see whether tiling is on or paused, and click to switch.",
+    "terminalP4Html": "Enabling ktiler can rearrange your open windows. Run without <code>sudo</code>:",
+    "terminalBarTitle": "Terminal",
+    "copyCommand": "Copy command",
+    "readScript": "Read the installer script",
+    "noscriptCopy": "Select the command to copy it manually.",
+    "fileHeading": "Install from File",
+    "fileP1Html": "No terminal needed. This installs ktiler without the tray toggle. To change settings, use <strong>Configure</strong> in <strong>KWin Scripts</strong>.",
+    "fileNoteHtml": "<strong>Updating from a file?</strong> Restore or pause ktiler, then untick it in <strong>KWin Scripts</strong> and click <strong>Apply</strong> before installing the update.",
+    "fileStepsHtml": [
+      "<a href=\"/ktiler.kwinscript\" download>Download <strong>ktiler.kwinscript</strong></a>.",
+      "Open <strong>System Settings</strong> and search for <strong>KWin Scripts</strong>.",
+      "Choose <strong>Install from File</strong> and select the download.",
+      "Tick <strong>ktiler</strong> and click <strong>Apply</strong> to start tiling."
+    ]
+  },
+  "help": {
+    "title": "ktiler Help: KDE Plasma Compatibility, Setup & Shortcuts",
+    "description": "Check whether your KDE Plasma desktop can run ktiler, finish setup, and learn the shortcuts for moving windows, switching layouts, and pausing tiling.",
+    "schemaHeadline": "ktiler help",
+    "schemaDescription": "Compatibility, setup, keyboard shortcuts, layouts, and resizing for ktiler on KDE Plasma.",
+    "h1": "ktiler help",
+    "onThisPageLabel": "On this page",
+    "toc": {
+      "compatibility": "Compatibility",
+      "setup": "Setup",
+      "shortcuts": "Shortcuts",
+      "layouts": "Layouts",
+      "gaps": "Gaps",
+      "spreadResize": "Spread Resize",
+      "pause": "Pause or remove"
+    },
+    "compatibility": {
+      "title": "KDE Plasma compatibility",
+      "leadHtml": "<strong>ktiler requires KDE Plasma 6.3 or newer in a Wayland session.</strong> Plasma 5 and X11 sessions aren’t supported.",
+      "releasesHeading": "Which releases meet the requirements?",
+      "releasesHtml": [
+        "<strong>Kubuntu 26.04 LTS or newer:</strong> 26.04 LTS ships Plasma 6.6 and uses Wayland by default. Kubuntu 24.04 LTS ships Plasma 5.27 and doesn’t meet the requirement.",
+        "<strong>Fedora KDE Plasma Desktop or Kinoite:</strong> Use a currently supported release. These are the KDE editions, not Fedora Workstation.",
+        "<strong>KDE neon:</strong> Use the fully updated User Edition. Neon updates Plasma independently of its Ubuntu LTS base.",
+        "<strong>openSUSE Leap 16.0 or newer:</strong> Select KDE Plasma during installation. Leap 16.0 ships Plasma 6.4 with a Wayland session.",
+        "<strong>Debian 13 or newer:</strong> Select KDE Plasma during installation. Debian 13 ships Plasma 6.3.",
+        "<strong>openSUSE Tumbleweed or Arch Linux:</strong> Use a fully updated KDE Plasma installation."
+      ],
+      "checkHeading": "Check your system",
+      "checkGuiHtml": "Search for <strong>About this System</strong> in System Settings. Look for <strong>KDE Plasma Version: 6.3 or newer</strong> and <strong>Graphics Platform: Wayland</strong>.",
+      "checkCliIntro": "Or run these commands in a terminal in your desktop session:",
+      "checkCliOutroHtml": "The first line identifies your distribution. The other two should show Plasma 6.3 or newer and <code>Session: wayland</code>.",
+      "nextLinksHtml": "<a href=\"{installHref}\">See installation steps</a> or <a href=\"{simulatorHref}\">try the browser simulator</a>. The simulator doesn’t require KDE and won’t change your desktop."
+    },
+    "setup": {
+      "title": "Finish setup",
+      "paragraphsHtml": [
+        "The terminal installer enables ktiler after checking for known auto-tilers and conflicting global shortcuts. Enabling ktiler can rearrange open windows. The installer won’t turn off another tiler or remove a shortcut without your approval.",
+        "The installer asks about <a href=\"#window-gap\">window and display edge gaps</a>. Press <strong>Enter</strong> to keep each displayed value.",
+        "<strong>To update:</strong> Save your work and run the <a href=\"{installHref}\">terminal install command</a> again. If ktiler is running, press <strong>Enter</strong> to approve the upgrade or <strong>N</strong> to leave it running unchanged. The installer backs up your files, temporarily disables ktiler, and re-enables it after setup. Reloading resets session-only layouts and may move open windows.",
+        "If you cancel or the upgrade fails after ktiler stops, the installer tries to restore and restart the previous version. If recovery fails, check <strong>KWin Scripts</strong> and the backup location printed in the terminal.",
+        "<strong>If setup stops:</strong> Disable other auto-tilers in <strong>KWin Scripts</strong> or <strong>Desktop Effects</strong>. For a shortcut conflict, change the binding in <strong>ktiler Settings → Shortcuts</strong> or <strong>System Settings → Shortcuts</strong>. KDE’s built-in snapping and tile editor aren’t separate auto-tilers.",
+        "<strong>To enable manually:</strong> Open <strong>System Settings → KWin Scripts</strong>, tick <strong>ktiler</strong>, and click <strong>Apply</strong>. This step is also required after <strong>Install from File</strong>. If ktiler isn’t listed, close and reopen System Settings.",
+        "<strong>System tray:</strong> The terminal installer adds a tray icon when Python 3 with PyGObject and Gio is available. Click it to pause or resume tiling. If ktiler is disabled in System Settings, the greyed-out icon opens <strong>KWin Scripts</strong> instead. The standalone <code>.kwinscript</code> doesn’t install the tray icon."
+      ]
+    },
+    "shortcuts": {
+      "title": "Shortcuts",
+      "directionsText": "Use W, A, S, or D to choose a direction. At a display edge, swapping moves the window to the next display.",
+      "wasdAriaLabel": "Direction keys: W up, A left, S down, D right",
+      "directionKeySuffix": "direction key",
+      "rows": {
+        "focus": "Focus a window",
+        "swap": "Swap or move a window",
+        "binary": "Binary layout",
+        "columns": "Columns layout",
+        "rows": "Rows layout",
+        "rotateRight": "Rotate right",
+        "rotateLeft": "Rotate left",
+        "pause": "Pause / resume tiling"
+      },
+      "notesHtml": [
+        "Use the top-row number keys to switch layouts. If a shortcut doesn’t work with your keyboard layout, you can change it in Configure.",
+        "Open <strong>ktiler Settings</strong> from the Application Launcher, or click <strong>Configure</strong> next to <strong>ktiler</strong> in <strong>KWin Scripts</strong>. On the <strong>Shortcuts</strong> tab, type or paste a binding as text, such as <code>Alt+W</code>. Clear a field to unbind it, then click <strong>Apply</strong>.",
+        "If a saved change doesn’t take effect, open a window’s menu with {altF3} and choose <strong>ktiler → Reload settings</strong>."
+      ]
+    },
+    "layouts": {
+      "title": "Layouts",
+      "paragraphsHtml": [
+        "<strong>Binary</strong> divides the screen into nested splits. <strong>Columns</strong> places windows side by side. <strong>Rows</strong> stacks them. Each display can have its own layout.",
+        "Drag the shared edge between two windows to resize the tiles. In <strong>Configure ktiler → General</strong>, you can choose the starting layout."
+      ]
+    },
+    "windowGap": {
+      "title": "Gaps",
+      "paragraphsHtml": [
+        "In <strong>ktiler Settings → General</strong>, set <strong>Window gap</strong> for space between tiles and <strong>Display edge gap</strong> for space around each display’s work area. Both default to <strong>0 px</strong>. Click <strong>Apply</strong> to see the change.",
+        "With an 8 px edge gap, windows are 16 px apart where displays meet. Uncheck <strong>Double gap between adjacent displays</strong> to keep them 8 px apart."
+      ]
+    },
+    "spreadResize": {
+      "title": "Spread Resize",
+      "paragraphsHtml": [
+        "When you resize a tile in Rows or Columns, Spread Resize shares the change among the windows on the other side of the edge. With it off, only the two adjacent tiles change. Binary splits always resize both branches.",
+        "Set the default in <strong>Configure ktiler → General</strong>, or toggle it for the session in the <strong>ktiler</strong> window submenu."
+      ]
+    },
+    "pause": {
+      "titleHtml": "Pause or remove <strong>ktiler</strong>",
+      "paragraphsHtml": [
+        "Press {altShiftK} to pause tiling without moving your windows. Press it again to resume.",
+        "From a normal window, press {altF3} and choose <strong>Extensions → ktiler</strong> to pause, resume, or restore original window positions where possible. To disable ktiler entirely, untick it in KWin Scripts and click <strong>Apply</strong>."
+      ]
+    }
+  },
+  "simulator": {
+    "title": "KDE Plasma Window Tiling Simulator — ktiler",
+    "description": "Try KDE Plasma window tiling in your browser. Switch layouts, resize tiles, and move windows between displays without installing ktiler.",
+    "schemaName": "ktiler simulator",
+    "schemaDescription": "Try ktiler’s layouts, resize tiles, and move windows between simulated displays. No KDE or installation required.",
+    "h1": "Window tiling simulator",
+    "intro": "Try ktiler’s layouts and move windows between simulated displays. You don’t need KDE or an installation, and the demo won’t change your desktop.",
+    "hintHtml": "Click any window to activate it, use the shortcut keys <span class=\"shortcuts-right\">on the right</span><span class=\"shortcuts-below\">below</span>, or drag tile edges to resize.",
+    "workspaceLabel": "Display canvas",
+    "tryIt": "Try it",
+    "shortcutsTitle": "Shortcuts",
+    "shortcutsHint": "Click an action if your desktop or browser intercepts its shortcut."
+  },
+  "runtime": {
+    "copy": {
+      "copied": "Copied",
+      "manualFallback": "Couldn’t copy. Select the command and copy it manually.",
+      "selectedManual": "Command selected. Copy it manually."
+    },
+    "modes": {
+      "binary": "Binary",
+      "columns": "Columns",
+      "horizontal": "Rows",
+      "layoutDescription": "{mode} layout"
+    },
+    "display": {
+      "name": "Display {n}",
+      "activate": "Activate display {n}",
+      "empty": "Empty",
+      "resizeVertical": "Resize vertical boundary on display {n}",
+      "resizeHorizontal": "Resize horizontal boundary on display {n}",
+      "resizeTitle": "Drag to resize neighboring tiles"
+    },
+    "directions": {
+      "up": "Up",
+      "left": "Left",
+      "down": "Down",
+      "right": "Right"
+    },
+    "shortcutGroups": {
+      "focus": "Focus",
+      "move": "Move",
+      "layout": "Layout",
+      "rotate": "Rotate",
+      "rotateRight": "Right",
+      "rotateLeft": "Left"
+    },
+    "tutorial": {
+      "focusUp": "Focus {window} above.",
+      "focusLeft": "Focus {window} to the left.",
+      "focusDown": "Focus {window} below.",
+      "focusRight": "Focus {window} to the right.",
+      "moveSelectedUp": "Move {window} up to Display {display}.",
+      "moveSelectedLeft": "Move {window} left to Display {display}.",
+      "moveSelectedDown": "Move {window} down to Display {display}.",
+      "moveSelectedRight": "Move {window} right to Display {display}.",
+      "moveUnselectedUp": "Select {window}, then move it up to Display {display}.",
+      "moveUnselectedLeft": "Select {window}, then move it left to Display {display}.",
+      "moveUnselectedDown": "Select {window}, then move it down to Display {display}.",
+      "moveUnselectedRight": "Select {window}, then move it right to Display {display}."
+    },
+    "status": {
+      "minDisplaySize": "Minimum display size: 320 × 240.",
+      "noActiveWindow": "No active window.",
+      "selectedWindow": "Selected window {window}.",
+      "swappedWindows": "Swapped windows {first} and {second}.",
+      "noDisplayUp": "No display above.",
+      "noDisplayLeft": "No display to the left.",
+      "noDisplayDown": "No display below.",
+      "noDisplayRight": "No display to the right.",
+      "displayEmpty": "Display {display} is empty.",
+      "movedWindow": "Window {window} → display {display}.",
+      "rotatedClockwise": "Rotated clockwise.",
+      "rotatedCounterclockwise": "Rotated counterclockwise."
+    },
+    "apps": {
+      "names": {
+        "terminal": "Terminal",
+        "code": "Code Editor",
+        "browser": "Chrome",
+        "solitaire": "Solitaire",
+        "sheet": "Spreadsheet",
+        "image": "Image Editor",
+        "files": "File Manager",
+        "notes": "Notes",
+        "music": "Music Player",
+        "calendar": "Calendar"
+      },
+      "numbered": "{name} {n}",
+      "browserTabShopping": "Window Shopping",
+      "browserTabVim": "How to Exit Vim",
+      "browserNav": ["Home", "Install", "Simulator", "Help", "GitHub"],
+      "browserTitle": "Automatic window tiling for KDE Plasma",
+      "browserTagline": "Make room for what’s next.",
+      "browserInstall": "Install ktiler",
+      "sheetRows": ["Plan", "Draft", "Review"],
+      "filesHome": "Home",
+      "filesNav": ["Home", "Recent", "Projects"],
+      "filesFolders": ["Assets", "Docs", "Tests", "Layouts", "Themes", "Notes"],
+      "notesTitle": "Layout ideas",
+      "musicTrack": "Blue Hour",
+      "musicGenre": "Instrumental",
+      "calendarMonth": "June 2026",
+      "calendarDays": ["M", "T", "W", "T", "F", "S", "S"]
+    }
+  },
+  "llms": {
+    "summary": "ktiler is a free, open-source KWin script that automatically tiles windows on KDE Plasma.",
+    "intro": "The desktop script requires KDE Plasma 6.3 or newer in a Wayland session.\nPlasma 5 and X11 are not supported. ktiler supports per-display layouts,\nshared-edge resizing, and customizable shortcuts to focus, swap, and move\nwindows across displays. The browser simulator requires no installation\nand does not change your desktop.",
+    "getStartedHeading": "Get started",
+    "installTitle": "Install ktiler",
+    "installDesc": "Terminal and System Settings installation options.",
+    "compatTitle": "Check compatibility",
+    "compatDesc": "Supported setups and how to check your Plasma version and session type.",
+    "helpTitle": "Read the help guide",
+    "helpDesc": "Setup, keyboard shortcuts, layouts, resizing, and how to pause or disable tiling.",
+    "simulatorTitle": "Try the browser simulator",
+    "simulatorDesc": "Practice tiling and moving windows without installing ktiler.",
+    "sourceHeading": "Source and support",
+    "sourceTitle": "Source code",
+    "sourceDesc": "Project source and development documentation.",
+    "issuesTitle": "Report an issue",
+    "issuesDesc": "Bug reports and feature requests.",
+    "contactTitle": "Contact Jordan Arsenault",
+    "contactDesc": "Questions and feedback (`jordan@ktiler.org`).",
+    "licenseTitle": "MIT license",
+    "licenseDesc": "Project software license.",
+    "languagesHeading": "Languages"
+  }
+}

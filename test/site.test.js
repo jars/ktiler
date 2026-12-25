@@ -8,10 +8,15 @@ import {
   getChineseZodiac,
   getEasterDate,
   getPersianNewYearDate,
+  locales,
   parseDevCliArgs,
   resolveThemeForDate,
   siteThemes,
+  validateCatalogs,
 } from "../site-files.mjs";
+import { loadCatalog, llmsPath, pagePath, pageUrl } from "../i18n/locales.mjs";
+import { formatEngineStatus } from "../i18n-runtime.js";
+import { matchSuggestedLocale } from "../lang-ui.js";
 
 test("the website serves a scripted preview, simulator, and Help with shared navigation", async (t) => {
   const server = spawn(process.execPath, [new URL("../server.mjs", import.meta.url).pathname], {
@@ -80,7 +85,9 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   assert.doesNotMatch(home, /src="\/app\.js"/);
   assert.doesNotMatch(home, /desktop-(?:before|after)/);
   const header = (page) => page.match(/<header class="site-header page-width">[\s\S]*?<\/header>/)?.[0]
-    ?.replace(' aria-current="page"', "").replace('href="#install"', 'href="/#install"');
+    ?.replace(' aria-current="page"', "")
+    .replace('href="#install"', 'href="/#install"')
+    .replace(/<details class="lang-switcher">[\s\S]*?<\/details>/, "<details class=\"lang-switcher\"></details>");
   assert.ok(header(home));
   const simulator = await (await get("/simulator/")).text();
   for (const page of [simulator, await (await get("/simulator")).text()]) {
@@ -129,7 +136,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   assert.match(compatibility, /Kubuntu 26\.04 LTS[\s\S]*Fedora KDE Plasma Desktop[\s\S]*KDE neon[\s\S]*openSUSE Leap 16\.0[\s\S]*Debian 13/);
   assert.match(compatibility, /About this System[\s\S]*Graphics Platform: Wayland/);
   assert.match(compatibility, /plasmashell --version[\s\S]*XDG_SESSION_TYPE/);
-  for (const name of ["showcase", "display-view", "window-previews", "keycaps", "install-terminal"]) {
+  for (const name of ["showcase", "display-view", "window-previews", "keycaps", "install-terminal", "i18n-runtime", "lang-ui"]) {
     const module = await get(`/${name}.js`, { method: "HEAD" });
     assert.equal(module.status, 200);
     assert.match(module.headers.get("content-type"), /^text\/javascript/);
@@ -140,7 +147,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   assert.ok(browserTabs, "Chrome has a tab strip above the toolbar");
   assert.match(browserTabs, /class="browser-tab browser-tab-active">\s*<img [^>]*src="\/ktiler-icon\.png"/);
   assert.match(browserTabs, /ktiler<span class="browser-tab-context"[\s\S]*?"browser-tab-close"/);
-  assert.match(browserTabs, /Window Shopping[\s\S]*?How to Exit Vim[\s\S]*?"browser-tab-add"/);
+  assert.match(browserTabs, /browserTabShopping[\s\S]*?browserTabVim[\s\S]*?"browser-tab-add"/);
   assert.match(previews, /class="browser-home-monitors"/);
   const artwork = previews.match(/class="image-canvas">\s*(<svg\b[\s\S]*?<\/svg>)/)?.[1];
   assert.ok(artwork, "The Image Editor has an SVG artboard");
@@ -228,9 +235,15 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
     assert.equal(sitemap.status, 200);
     assert.match(sitemap.headers.get("content-type"), /^application\/xml\b/);
     const xml = await sitemap.text();
-    assert.match(xml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
-    assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url),
-      pages.map(([path]) => site + path));
+    assert.match(xml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"\s+xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml">/);
+    const expectedLocs = ["home", "simulator", "help"].flatMap((page) =>
+      locales.map((locale) => pageUrl(locale, page)));
+    assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url), expectedLocs);
+    for (const block of xml.match(/<url>[\s\S]*?<\/url>/g) ?? []) {
+      const alternates = [...block.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)]
+        .map(([, code]) => code);
+      assert.deepEqual(alternates, [...locales.map((locale) => locale.code), "x-default"]);
+    }
 
     const llms = await get("/llms.txt");
     assert.equal(llms.status, 200);
@@ -243,6 +256,110 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
     }
     assert.ok(text.includes("(mailto:jordan@ktiler.org)"), "Missing llms.txt contact email");
   });
+
+  await t.test("multilingual pages have valid catalogs, reciprocal hreflang, localized JSON-LD, and llms.txt", async () => {
+    assert.equal(validateCatalogs({ fresh: true }), true);
+    const site = "https://ktiler.org";
+    const expectedHreflangs = [...locales.map((locale) => locale.code), "x-default"];
+
+    for (const locale of locales) {
+      for (const page of ["home", "simulator", "help"]) {
+        const pathname = pagePath(locale, page);
+        const response = await get(pathname);
+        assert.equal(response.status, 200, `Expected 200 for ${pathname}`);
+        assert.match(response.headers.get("content-type"), /^text\/html; charset=utf-8$/);
+        const html = await response.text();
+
+        assert.ok(html.includes(`<html lang="${locale.code}">`), `${pathname} missing lang="${locale.code}"`);
+        assert.equal(html.match(/<link rel="canonical" href="([^"]+)">/)?.[1], pageUrl(locale, page));
+        assert.equal(html.match(/<link rel="describedby" href="([^"]+)">/)?.[1], llmsPath(locale));
+        assert.equal(html.match(/<meta property="og:locale" content="([^"]+)">/)?.[1], locale.ogLocale);
+
+        const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+        assert.deepEqual(alternates.map(([, code]) => code), expectedHreflangs);
+        for (const [, code, href] of alternates) {
+          const target = code === "x-default" ? locales[0] : locales.find((entry) => entry.code === code);
+          assert.equal(href, pageUrl(target, page));
+        }
+
+        const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]);
+        const nodes = schema["@graph"] ?? [schema];
+        for (const node of nodes) {
+          if (node["@type"] !== "SoftwareSourceCode") {
+            assert.equal(node.inLanguage, locale.code, `${pathname} schema node ${node["@type"]} inLanguage`);
+          }
+        }
+        if (page === "home") {
+          const app = nodes.find((node) => node["@type"] === "SoftwareApplication");
+          assert.equal(app["@id"], `${site}/#ktiler`);
+          assert.equal(app.softwareHelp["@id"], `${pageUrl(locale, "help")}#guide`);
+          assert.ok(html.includes('<script type="application/json" id="ktiler-i18n">'));
+        }
+        if (page === "simulator") {
+          assert.ok(html.includes('<script type="application/json" id="ktiler-i18n">'));
+        }
+        if (locale.code === "en") {
+          assert.ok(html.includes('<script type="application/json" id="ktiler-locales">'));
+        } else {
+          assert.ok(!html.includes('id="ktiler-locales"'));
+        }
+        assert.ok(html.includes('<details class="lang-switcher">'));
+        assert.ok(html.includes('<script type="module" src="/lang-ui.js"></script>'));
+      }
+
+      const llmsResponse = await get(llmsPath(locale));
+      assert.equal(llmsResponse.status, 200, `Expected 200 for ${llmsPath(locale)}`);
+      assert.match(llmsResponse.headers.get("content-type"), /^text\/plain; charset=utf-8$/);
+      const llmsText = await llmsResponse.text();
+      assert.ok(llmsText.includes(`${pageUrl(locale, "home")}#install`));
+      assert.ok(llmsText.includes(pageUrl(locale, "simulator")));
+      assert.ok(llmsText.includes(`${pageUrl(locale, "help")}#compatibility`));
+      for (const other of locales.filter((entry) => entry.code !== locale.code)) {
+        assert.ok(llmsText.includes(`${site}${llmsPath(other)}`), `${llmsPath(locale)} missing link to ${other.code}`);
+      }
+    }
+
+    const frHelp = await (await get("/fr/help/")).text();
+    assert.match(frHelp, /AZERTY[\s\S]*ZQSD/);
+  });
+});
+
+test("language banner matcher respects user language priority and avoids unwanted prompts", () => {
+  const suggestions = locales.slice(1).map((locale) => ({ code: locale.code, href: pagePath(locale, "home") }));
+  assert.equal(matchSuggestedLocale(["de-AT", "en-US"], suggestions)?.code, "de");
+  assert.equal(matchSuggestedLocale(["en-US", "de-DE"], suggestions), null);
+  assert.equal(matchSuggestedLocale(["es-MX"], suggestions)?.code, "es");
+  assert.equal(matchSuggestedLocale(["pt-BR"], suggestions)?.code, "pt-BR");
+  assert.equal(matchSuggestedLocale(["pt-PT"], suggestions)?.code, "pt-BR");
+  assert.equal(matchSuggestedLocale(["fr-CA"], suggestions)?.code, "fr");
+  assert.equal(matchSuggestedLocale(["zh-Hans-CN"], suggestions)?.code, "zh-CN");
+  assert.equal(matchSuggestedLocale(["zh-CN"], suggestions)?.code, "zh-CN");
+  assert.equal(matchSuggestedLocale(["zh-TW"], suggestions), null);
+  assert.equal(matchSuggestedLocale(["zh-Hant-HK"], suggestions), null);
+  assert.equal(matchSuggestedLocale(["ja-JP"], suggestions)?.code, "ja");
+  assert.equal(matchSuggestedLocale(["pl-PL"], suggestions)?.code, "pl");
+  assert.equal(matchSuggestedLocale(["it-IT"], suggestions)?.code, "it");
+  assert.equal(matchSuggestedLocale(["ko-KR"], suggestions)?.code, "ko");
+  assert.equal(matchSuggestedLocale(["ru-RU"], suggestions)?.code, "ru");
+  assert.equal(matchSuggestedLocale(["sv-SE", "nb-NO"], suggestions), null);
+});
+
+test("simulator engine status messages localize cleanly across supported languages", () => {
+  const de = loadCatalog("de").runtime;
+  const ja = loadCatalog("ja").runtime;
+  const pl = loadCatalog("pl").runtime;
+  const ko = loadCatalog("ko").runtime;
+  const ru = loadCatalog("ru").runtime;
+  assert.equal(formatEngineStatus("Selected window 3.", de), "Fenster 3 ausgewählt.");
+  assert.equal(formatEngineStatus("Swapped windows 1 and 2.", de), "Fenster 1 und 2 getauscht.");
+  assert.equal(formatEngineStatus("No display to the right.", de), "Kein Bildschirm rechts.");
+  assert.equal(formatEngineStatus("Display 4 is empty.", de), "Bildschirm 4 ist leer.");
+  assert.equal(formatEngineStatus("Window 2 → display 3.", de), "Fenster 2 → Bildschirm 3.");
+  assert.equal(formatEngineStatus("Rotated clockwise.", ja), "時計回りに回転しました。");
+  assert.equal(formatEngineStatus("Window 2 → display 3.", ja), "ウィンドウ 2 → ディスプレイ 3。");
+  assert.equal(formatEngineStatus("Swapped windows 1 and 2.", pl), "Zamieniono okna 1 i 2.");
+  assert.equal(formatEngineStatus("Window 2 → display 3.", ko), "창 2 → 디스플레이 3.");
+  assert.equal(formatEngineStatus("Rotated counterclockwise.", ru), "Повёрнуто против часовой стрелки.");
 });
 
 test("holiday schedule resolves exact browser-local dates including Chinese New Year, Nowruz, and Gregorian Easter", () => {
@@ -409,9 +526,18 @@ test("dev server --theme and --year flags parse overrides and inject HTML attrib
       const origin = message.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
       assert.ok(origin, message);
 
-      for (const pathname of ["/", "/simulator/", "/help/", "/404.html"]) {
+      for (const [pathname, lang] of [
+        ["/", "en"],
+        ["/simulator/", "en"],
+        ["/help/", "en"],
+        ["/de/", "de"],
+        ["/ja/help/", "ja"],
+        ["/ko/", "ko"],
+        ["/ru/help/", "ru"],
+        ["/404.html", "en"],
+      ]) {
         const html = await (await fetch(`${origin}${pathname}`)).text();
-        assert.ok(html.includes(`<html lang="en" ${attr}>`));
+        assert.ok(html.includes(`<html lang="${lang}" ${attr}>`), `${pathname} missing ${attr}`);
         assert.ok(html.includes('<script src="/themes/loader.js"></script>'));
       }
     });

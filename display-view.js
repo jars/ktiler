@@ -1,8 +1,8 @@
 import { getActiveDisplay, getBoundaries, getTiles } from "./engine.js";
+import { escapeHtml, formatMessage, getRuntimeStrings } from "./i18n-runtime.js";
 import { getDisplayBounds } from "./simulator.js";
 import { populateWindow } from "./window-previews.js";
 
-const modeNames = { binary: "Binary", columns: "Columns", horizontal: "Rows" };
 const modeIcons = {
   binary: "M8 2v12M2 8h6",
   columns: "M6 2v12M10 2v12",
@@ -17,21 +17,23 @@ function createElement(tag, className) {
 }
 
 function displayElements(display, index, interactive) {
-  const name = `Display ${index + 1}`;
+  const strings = getRuntimeStrings().display;
+  const n = index + 1;
+  const name = formatMessage(strings.name, { n });
   const slot = createElement("div", "display-slot");
   slot.dataset.displayId = display.id;
   const card = createElement("section", "display");
   card.setAttribute("aria-label", name);
   const bezel = createElement(interactive ? "button" : "div", "display-bezel");
-  if (interactive) bezel.setAttribute("aria-label", `Activate display ${index + 1}`);
+  if (interactive) bezel.setAttribute("aria-label", formatMessage(strings.activate, { n }));
   bezel.innerHTML = `<svg class="display-mode-icon" width="14" height="14" viewBox="0 0 16 16"
       fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
       <rect x="2" y="2" width="12" height="12" rx="1.4"/><path/>
-    </svg><span class="display-name">${name}</span><span class="display-controls" aria-hidden="true"></span>`;
+    </svg><span class="display-name">${escapeHtml(name)}</span><span class="display-controls" aria-hidden="true"></span>`;
   const screen = createElement("div", "screen");
   const dividers = createElement("div", "display-dividers");
   const empty = createElement("span", "empty");
-  empty.textContent = "Empty";
+  empty.textContent = strings.empty;
   screen.append(empty, dividers);
   card.append(screen, bezel);
   slot.append(card);
@@ -51,13 +53,20 @@ function renderDividers(view, display, index, drag) {
     handle.dataset.boundaryId = boundary.id;
     handle.dataset.axis = boundary.axis;
     handle.tabIndex = 0;
+    const displayStrings = getRuntimeStrings().display;
     handle.setAttribute("role", "separator");
-    handle.setAttribute("aria-label", `Resize ${boundary.axis === "x" ? "vertical" : "horizontal"} boundary on display ${index + 1}`);
+    handle.setAttribute(
+      "aria-label",
+      formatMessage(
+        boundary.axis === "x" ? displayStrings.resizeVertical : displayStrings.resizeHorizontal,
+        { n: index + 1 },
+      ),
+    );
     handle.setAttribute("aria-orientation", boundary.axis === "x" ? "vertical" : "horizontal");
     for (const [key, value] of [["now", boundary.position], ["min", boundary.min], ["max", boundary.max]]) {
       handle.setAttribute(`aria-value${key}`, String(Math.round(value * 100)));
     }
-    handle.title = "Drag to resize neighboring tiles";
+    handle.title = displayStrings.resizeTitle;
     Object.assign(handle.style, {
       left: boundary.axis === "x" ? `calc(${boundary.x * 100}% - 4px)` : `${boundary.x * 100}%`,
       top: boundary.axis === "y" ? `calc(${boundary.y * 100}% - 4px)` : `${boundary.y * 100}%`,
@@ -187,7 +196,8 @@ export function createDisplayView(workspace, displays, { interactive = false, al
         screen.bezel.setAttribute("aria-current", String(isActive));
       }
       if (screen.modeIcon.dataset.mode !== display.mode) {
-        const description = `${modeNames[display.mode]} layout`;
+        const modes = getRuntimeStrings().modes;
+        const description = formatMessage(modes.layoutDescription, { mode: modes[display.mode] });
         screen.bezel.title = `${screen.name} — ${description}`;
         if (interactive) screen.bezel.setAttribute("aria-description", description);
         screen.modeIcon.setAttribute("d", modeIcons[display.mode]);

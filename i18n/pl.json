@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "switcherLabel": "Język",
+    "footerLanguagesLabel": "Języki"
+  },
+  "banner": {
+    "message": "Ta strona jest również dostępna w języku polskim.",
+    "action": "Przełącz na polski",
+    "dismiss": "Zamknij sugestię języka"
+  },
+  "nav": {
+    "skipToContent": "Przejdź do treści",
+    "homeAriaLabel": "Strona główna ktiler",
+    "mainLabel": "Nawigacja główna",
+    "footerLabel": "Stopka",
+    "home": "Start",
+    "install": "Instalacja/Aktualizacja",
+    "simulator": "Symulator",
+    "help": "Pomoc",
+    "github": "GitHub",
+    "license": "Licencja MIT",
+    "credits": "Źródła grafik",
+    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Stworzono z <span role=\"img\" aria-label=\"pasją\">♡</span> dla społeczności KDE."
+  },
+  "home": {
+    "title": "ktiler — Automatyczne kafelkowanie okien dla KDE Plasma",
+    "description": "ktiler automatycznie rozmieszcza okna w KDE Plasma 6.3 lub nowszym na Wayland. Zainstaluj z terminala lub Ustawień systemowych albo wypróbuj w przeglądarce.",
+    "schemaAppDescription": "Darmowy skrypt KWin o otwartym kodzie źródłowym, który automatycznie układa okna w kafelki w KDE Plasma.",
+    "schemaRequirements": "KDE Plasma 6.3 lub nowsze w sesji Wayland",
+    "schemaSourceName": "Kod źródłowy ktiler",
+    "heroTitle": "Automatyczne kafelkowanie okien dla KDE Plasma",
+    "tagline": "Zrób miejsce na kolejne okno.",
+    "ledeHtml": "Otwórz okno, a <strong>ktiler</strong> automatycznie przestawi pozostałe, aby zrobić dla niego miejsce. To darmowy, otwarty skrypt KWin dla pulpitu Plasma, którego już używasz.",
+    "installCtaHtml": "Zainstaluj <strong>ktiler</strong>",
+    "tryBrowser": "Wypróbuj w przeglądarce",
+    "compatibility": "Dla KDE Plasma 6.3 lub nowszego na Wayland, w tym Kubuntu 26.04 LTS.",
+    "layoutsTitle": "Wybierz sposób układania okien",
+    "layoutsBody": "Ustawiaj aplikacje obok siebie, układaj je jedna nad drugą lub dziel ekran na panele. Przeciągnij wspólną krawędź, aby powiększyć wybrane okno.",
+    "layoutSplits": "Podział binarny",
+    "layoutColumns": "Kolumny",
+    "layoutRows": "Wiersze",
+    "monitorsTitle": "Przenieś okno na kolejny ekran",
+    "monitorsBodyHtml": "Użyj {chord} z klawiszem kierunku, aby zamieniać okna miejscami. Przy krawędzi ekranu ten sam skrót przenosi okno na sąsiedni monitor w tym kierunku. Każdy skrót możesz zmienić.",
+    "directionKeysLabel": "Klawisze kierunku",
+    "dirUp": "Góra",
+    "dirLeft": "Lewo",
+    "dirDown": "Dół",
+    "dirRight": "Prawo",
+    "tryMovingSimulator": "Wypróbuj przenoszenie okien w symulatorze",
+    "display1": "Ekran 1",
+    "display2": "Ekran 2",
+    "installTitleHtml": "Zainstaluj lub zaktualizuj <strong>ktiler</strong>",
+    "installRequirementsHtml": "Wymaga KDE Plasma 6.3 lub nowszego w sesji Wayland. <a href=\"{compatHref}\">Sprawdź zgodność</a>.",
+    "terminalHeading": "Instalacja z terminala",
+    "recommended": "Zalecane",
+    "terminalP1Html": "Instalator tworzy kopię zapasową istniejących ustawień i dodaje <strong>ktiler Settings</strong> do uruchamiacza aplikacji. Przed włączeniem ktiler sprawdza sesję Plasma oraz wykrywa inne narzędzia kafelkujące i konflikty skrótów.",
+    "terminalP2": "Uruchom to samo polecenie, aby zaktualizować. Jeśli ktiler działa, instalator zapyta przed jego tymczasowym wyłączeniem.",
+    "terminalP3Html": "Dodaje też <strong>przełącznik w zasobniku systemowym</strong>: od razu widzisz, czy kafelkowanie jest włączone czy wstrzymane, i możesz je przełączyć kliknięciem.",
+    "terminalP4Html": "Włączenie ktiler może zmienić układ otwartych okien. Uruchom bez <code>sudo</code>:",
+    "terminalBarTitle": "Terminal",
+    "copyCommand": "Kopiuj polecenie",
+    "readScript": "Zobacz skrypt instalacyjny",
+    "noscriptCopy": "Zaznacz polecenie, aby skopiować je ręcznie.",
+    "fileHeading": "Zainstaluj z pliku",
+    "fileP1Html": "Bez użycia terminala. Instaluje ktiler bez ikony w zasobniku. Aby zmienić ustawienia, kliknij <strong>Konfiguruj</strong> w <strong>Skryptach KWin</strong>.",
+    "fileNoteHtml": "<strong>Aktualizujesz z pliku?</strong> Przywróć lub wstrzymaj ktiler, odznacz go w <strong>Skryptach KWin</strong> i kliknij <strong>Zastosuj</strong> przed instalacją aktualizacji.",
+    "fileStepsHtml": [
+      "<a href=\"/ktiler.kwinscript\" download>Pobierz <strong>ktiler.kwinscript</strong></a>.",
+      "Otwórz <strong>Ustawienia systemowe</strong> i wyszukaj <strong>Skrypty KWin</strong>.",
+      "Wybierz <strong>Zainstaluj z pliku…</strong> i wskaż pobrany plik.",
+      "Zaznacz <strong>ktiler</strong> i kliknij <strong>Zastosuj</strong>, aby rozpocząć kafelkowanie."
+    ]
+  },
+  "help": {
+    "title": "Pomoc ktiler: Zgodność z KDE Plasma, konfiguracja i skróty",
+    "description": "Sprawdź, czy Twój pulpit KDE Plasma obsługuje ktiler, dokończ konfigurację i poznaj skróty do przenoszenia okien, zmiany układów oraz wstrzymywania kafelkowania.",
+    "schemaHeadline": "Pomoc ktiler",
+    "schemaDescription": "Zgodność, konfiguracja, skróty klawiszowe, układy i zmiana rozmiaru okien dla ktiler w KDE Plasma.",
+    "h1": "Pomoc ktiler",
+    "onThisPageLabel": "Na tej stronie",
+    "toc": {
+      "compatibility": "Zgodność",
+      "setup": "Konfiguracja",
+      "shortcuts": "Skróty",
+      "layouts": "Układy",
+      "gaps": "Odstępy",
+      "spreadResize": "Rozłożona zmiana rozmiaru",
+      "pause": "Wstrzymaj lub usuń"
+    },
+    "compatibility": {
+      "title": "Zgodność z KDE Plasma",
+      "leadHtml": "<strong>ktiler wymaga KDE Plasma 6.3 lub nowszego w sesji Wayland.</strong> Plasma 5 oraz sesje X11 nie są obsługiwane.",
+      "releasesHeading": "Które dystrybucje spełniają wymagania?",
+      "releasesHtml": [
+        "<strong>Kubuntu 26.04 LTS lub nowsze:</strong> 26.04 LTS zawiera Plasma 6.6 i domyślnie używa Wayland. Kubuntu 24.04 LTS ma Plasma 5.27 i nie spełnia wymagań.",
+        "<strong>Fedora KDE Plasma Desktop lub Kinoite:</strong> Użyj aktualnie wspieranego wydania. Dotyczy to edycji KDE, nie Fedora Workstation.",
+        "<strong>KDE neon:</strong> Użyj w pełni zaktualizowanej wersji User Edition. Neon aktualizuje Plasma niezależnie od bazy Ubuntu LTS.",
+        "<strong>openSUSE Leap 16.0 lub nowsze:</strong> Wybierz KDE Plasma podczas instalacji. Leap 16.0 zawiera Plasma 6.4 z sesją Wayland.",
+        "<strong>Debian 13 lub nowszy:</strong> Wybierz KDE Plasma podczas instalacji. Debian 13 zawiera Plasma 6.3.",
+        "<strong>openSUSE Tumbleweed lub Arch Linux:</strong> Użyj w pełni zaktualizowanej instalacji KDE Plasma."
+      ],
+      "checkHeading": "Sprawdź swój system",
+      "checkGuiHtml": "Wyszukaj <strong>O tym systemie</strong> w Ustawieniach systemowych. Sprawdź <strong>Wersja KDE Plasma: 6.3 lub nowsza</strong> oraz <strong>Platforma graficzna: Wayland</strong>.",
+      "checkCliIntro": "Lub uruchom poniższe polecenia w terminalu w swojej sesji pulpitu:",
+      "checkCliOutroHtml": "Pierwszy wiersz wskazuje dystrybucję. Dwa kolejne powinny pokazać Plasma 6.3 lub nowszą oraz <code>Session: wayland</code>.",
+      "nextLinksHtml": "<a href=\"{installHref}\">Zobacz kroki instalacji</a> lub <a href=\"{simulatorHref}\">wypróbuj symulator w przeglądarce</a>. Symulator nie wymaga KDE i nie zmienia Twojego pulpitu."
+    },
+    "setup": {
+      "title": "Dokończ konfigurację",
+      "paragraphsHtml": [
+        "Instalator terminalowy włącza ktiler po sprawdzeniu znanych skryptów auto-kafelkujących oraz konfliktów globalnych skrótów. Włączenie ktiler może przestawić otwarte okna. Instalator nie wyłączy innego narzędzia ani nie usunie skrótu bez Twojej zgody.",
+        "Instalator pyta o <a href=\"#window-gap\">odstępy między oknami i przy krawędziach ekranu</a>. Naciśnij <strong>Enter</strong>, aby zachować wyświetloną wartość.",
+        "<strong>Aby zaktualizować:</strong> Zapisz swoją pracę i uruchom ponownie <a href=\"{installHref}\">polecenie instalacji w terminalu</a>. Jeśli ktiler działa, naciśnij <strong>Enter</strong>, aby zatwierdzić aktualizację, lub <strong>N</strong>, aby zostawić go bez zmian. Instalator tworzy kopię zapasową plików, tymczasowo wyłącza ktiler i włącza go ponownie po konfiguracji. Przeładowanie resetuje układy bieżącej sesji i może przesunąć otwarte okna.",
+        "Jeśli anulujesz lub aktualizacja nie powiedzie się po zatrzymaniu ktiler, instalator spróbuje przywrócić i uruchomić poprzednią wersję. W razie niepowodzenia sprawdź <strong>Skrypty KWin</strong> oraz ścieżkę kopii zapasowej wypisaną w terminalu.",
+        "<strong>Jeśli konfiguracja się zatrzyma:</strong> Wyłącz inne skrypty kafelkujące w <strong>Skryptach KWin</strong> lub <strong>Efektach pulpitu</strong>. W przypadku konfliktu skrótu zmień przypisanie w <strong>ktiler Settings → Shortcuts</strong> lub <strong>Ustawienia systemowe → Skróty</strong>. Wbudowane przyciąganie i edytor kafelków KDE nie są osobnymi auto-tilerami.",
+        "<strong>Aby włączyć ręcznie:</strong> Otwórz <strong>Ustawienia systemowe → Skrypty KWin</strong>, zaznacz <strong>ktiler</strong> i kliknij <strong>Zastosuj</strong>. Ten krok jest wymagany także po <strong>Zainstaluj z pliku…</strong>. Jeśli ktiler nie jest widoczny, zamknij i ponownie otwórz Ustawienia systemowe.",
+        "<strong>Zasobnik systemowy:</strong> Instalator terminalowy dodaje ikonę w zasobniku, gdy dostępny jest Python 3 z PyGObject i Gio. Kliknij ją, aby wstrzymać lub wznowić kafelkowanie. Jeśli ktiler jest wyłączony w Ustawieniach systemowych, wyszarzona ikona otwiera <strong>Skrypty KWin</strong>. Sam plik <code>.kwinscript</code> nie instaluje ikony w zasobniku."
+      ]
+    },
+    "shortcuts": {
+      "title": "Skróty",
+      "directionsText": "Użyj klawiszy W, A, S lub D, aby wybrać kierunek. Przy krawędzi ekranu zamiana przenosi okno na kolejny ekran.",
+      "wasdAriaLabel": "Klawisze kierunku: W góra, A lewo, S dół, D prawo",
+      "directionKeySuffix": "klawisz kierunku",
+      "rows": {
+        "focus": "Aktywuj okno",
+        "swap": "Zamień lub przenieś okno",
+        "binary": "Układ binarny",
+        "columns": "Układ kolumnowy",
+        "rows": "Układ wierszowy",
+        "rotateRight": "Obróć w prawo",
+        "rotateLeft": "Obróć w lewo",
+        "pause": "Wstrzymaj / wznów kafelkowanie"
+      },
+      "notesHtml": [
+        "Użyj górnego rzędu klawiszy numerycznych, aby przełączać układy. Jeśli dany skrót nie działa na Twoim układzie klawiatury, możesz go zmienić w konfiguracji.",
+        "Otwórz <strong>ktiler Settings</strong> z uruchamiacza aplikacji lub kliknij <strong>Konfiguruj</strong> obok <strong>ktiler</strong> w <strong>Skryptach KWin</strong>. Na karcie <strong>Shortcuts</strong> wpisz lub wklej kombinację jako tekst, np. <code>Alt+W</code>. Wyczyść pole, aby usunąć przypisanie, a następnie kliknij <strong>Zastosuj</strong>.",
+        "Jeśli zapisana zmiana nie zadziała od razu, otwórz menu okna skrótem {altF3} i wybierz <strong>ktiler → Reload settings</strong>."
+      ]
+    },
+    "layouts": {
+      "title": "Układy",
+      "paragraphsHtml": [
+        "<strong>Binarny</strong> dzieli ekran na zagnieżdżone podziały. <strong>Kolumny</strong> ustawiają okna obok siebie. <strong>Wiersze</strong> układają je jedno nad drugim. Każdy ekran może mieć własny układ.",
+        "Przeciągnij wspólną krawędź między dwoma oknami, aby zmienić rozmiar kafelków. W <strong>Konfiguruj ktiler → General</strong> możesz wybrać domyślny układ początkowy."
+      ]
+    },
+    "windowGap": {
+      "title": "Odstępy",
+      "paragraphsHtml": [
+        "W <strong>ktiler Settings → General</strong> ustaw <strong>Window gap</strong> dla odstępu między oknami oraz <strong>Display edge gap</strong> dla marginesu wokół obszaru roboczego każdego ekranu. Obie wartości domyślnie wynoszą <strong>0 px</strong>. Kliknij <strong>Zastosuj</strong>, aby zobaczyć zmianę.",
+        "Przy marginesie 8 px okna na styku dwóch ekranów są oddalone o 16 px. Odznacz <strong>Double gap between adjacent displays</strong>, aby zachować odstęp 8 px."
+      ]
+    },
+    "spreadResize": {
+      "title": "Rozłożona zmiana rozmiaru (Spread Resize)",
+      "paragraphsHtml": [
+        "Podczas zmiany rozmiaru kafelka w układzie Wiersze lub Kolumny funkcja Spread Resize rozkłada zmianę równomiernie na okna po drugiej stronie krawędzi. Gdy jest wyłączona, zmieniają się tylko dwa sąsiednie kafelki. Podziały binarne zawsze skalują obie gałęzie.",
+        "Ustaw wartość domyślną w <strong>Konfiguruj ktiler → General</strong> lub przełącz ją na czas sesji w podmenu okna <strong>ktiler</strong>."
+      ]
+    },
+    "pause": {
+      "titleHtml": "Wstrzymaj lub usuń <strong>ktiler</strong>",
+      "paragraphsHtml": [
+        "Naciśnij {altShiftK}, aby wstrzymać kafelkowanie bez przesuwania okien. Naciśnij ponownie, aby wznowić.",
+        "W zwykłym oknie naciśnij {altF3} i wybierz <strong>Rozszerzenia → ktiler</strong>, aby wstrzymać, wznowić lub w miarę możliwości przywrócić pierwotne pozycje okien. Aby całkowicie wyłączyć ktiler, odznacz go w Skryptach KWin i kliknij <strong>Zastosuj</strong>."
+      ]
+    }
+  },
+  "simulator": {
+    "title": "Symulator kafelkowania okien KDE Plasma — ktiler",
+    "description": "Wypróbuj automatyczne kafelkowanie okien KDE Plasma w przeglądarce. Przełączaj układy, zmieniaj rozmiar kafelków i przenoś okna między ekranami bez instalowania ktiler.",
+    "schemaName": "Symulator ktiler",
+    "schemaDescription": "Wypróbuj układy ktiler, zmieniaj rozmiar kafelków i przenoś okna między symulowanymi ekranami. Bez KDE i instalacji.",
+    "h1": "Symulator kafelkowania okien",
+    "intro": "Wypróbuj układy ktiler i przenoś okna między symulowanymi ekranami. Nie potrzebujesz KDE ani instalacji, a demo nie zmieni Twojego pulpitu.",
+    "hintHtml": "Kliknij dowolne okno, aby je aktywować, użyj skrótów <span class=\"shortcuts-right\">po prawej</span><span class=\"shortcuts-below\">poniżej</span> lub przeciągaj krawędzie, aby zmienić rozmiar.",
+    "workspaceLabel": "Obszar ekranów",
+    "tryIt": "Wypróbuj",
+    "shortcutsTitle": "Skróty",
+    "shortcutsHint": "Kliknij akcję, jeśli pulpit lub przeglądarka przechwytuje dany skrót."
+  },
+  "runtime": {
+    "copy": {
+      "copied": "Skopiowano",
+      "manualFallback": "Nie udało się skopiować. Zaznacz polecenie i skopiuj je ręcznie.",
+      "selectedManual": "Zaznaczono polecenie. Skopiuj je ręcznie."
+    },
+    "modes": {
+      "binary": "Binarny",
+      "columns": "Kolumny",
+      "horizontal": "Wiersze",
+      "layoutDescription": "Układ: {mode}"
+    },
+    "display": {
+      "name": "Ekran {n}",
+      "activate": "Aktywuj ekran {n}",
+      "empty": "Pusty",
+      "resizeVertical": "Zmień rozmiar pionowej krawędzi na ekranie {n}",
+      "resizeHorizontal": "Zmień rozmiar poziomej krawędzi na ekranie {n}",
+      "resizeTitle": "Przeciągnij, aby zmienić rozmiar sąsiednich kafelków"
+    },
+    "directions": {
+      "up": "Góra",
+      "left": "Lewo",
+      "down": "Dół",
+      "right": "Prawo"
+    },
+    "shortcutGroups": {
+      "focus": "Fokus",
+      "move": "Przenieś",
+      "layout": "Układ",
+      "rotate": "Obrót",
+      "rotateRight": "W prawo",
+      "rotateLeft": "W lewo"
+    },
+    "tutorial": {
+      "focusUp": "Aktywuj okno {window} powyżej.",
+      "focusLeft": "Aktywuj okno {window} po lewej.",
+      "focusDown": "Aktywuj okno {window} poniżej.",
+      "focusRight": "Aktywuj okno {window} po prawej.",
+      "moveSelectedUp": "Przenieś {window} w górę na Ekran {display}.",
+      "moveSelectedLeft": "Przenieś {window} w lewo na Ekran {display}.",
+      "moveSelectedDown": "Przenieś {window} w dół na Ekran {display}.",
+      "moveSelectedRight": "Przenieś {window} w prawo na Ekran {display}.",
+      "moveUnselectedUp": "Zaznacz {window}, a następnie przenieś w górę na Ekran {display}.",
+      "moveUnselectedLeft": "Zaznacz {window}, a następnie przenieś w lewo na Ekran {display}.",
+      "moveUnselectedDown": "Zaznacz {window}, a następnie przenieś w dół na Ekran {display}.",
+      "moveUnselectedRight": "Zaznacz {window}, a następnie przenieś w prawo na Ekran {display}."
+    },
+    "status": {
+      "minDisplaySize": "Minimalny rozmiar ekranu: 320 × 240.",
+      "noActiveWindow": "Brak aktywnego okna.",
+      "selectedWindow": "Wybrano okno {window}.",
+      "swappedWindows": "Zamieniono okna {first} i {second}.",
+      "noDisplayUp": "Brak ekranu powyżej.",
+      "noDisplayLeft": "Brak ekranu po lewej.",
+      "noDisplayDown": "Brak ekranu poniżej.",
+      "noDisplayRight": "Brak ekranu po prawej.",
+      "displayEmpty": "Ekran {display} jest pusty.",
+      "movedWindow": "Okno {window} → ekran {display}.",
+      "rotatedClockwise": "Obrócono zgodnie z ruchem wskazówek zegara.",
+      "rotatedCounterclockwise": "Obrócono przeciwnie do ruchu wskazówek zegara."
+    },
+    "apps": {
+      "names": {
+        "terminal": "Terminal",
+        "code": "Edytor kodu",
+        "browser": "Chrome",
+        "solitaire": "Pasjans",
+        "sheet": "Arkusz",
+        "image": "Edytor grafiki",
+        "files": "Menedżer plików",
+        "notes": "Notatki",
+        "music": "Odtwarzacz muzyki",
+        "calendar": "Kalendarz"
+      },
+      "numbered": "{name} {n}",
+      "browserTabShopping": "Przegląd okien",
+      "browserTabVim": "Jak wyjść z Vima",
+      "browserNav": ["Start", "Instaluj", "Symulator", "Pomoc", "GitHub"],
+      "browserTitle": "Automatyczne kafelkowanie okien dla KDE Plasma",
+      "browserTagline": "Zrób miejsce na kolejne okno.",
+      "browserInstall": "Zainstaluj ktiler",
+      "sheetRows": ["Plan", "Szkic", "Przegląd"],
+      "filesHome": "Domowy",
+      "filesNav": ["Domowy", "Ostatnie", "Projekty"],
+      "filesFolders": ["Zasoby", "Dokumenty", "Testy", "Układy", "Motywy", "Notatki"],
+      "notesTitle": "Pomysły na układy",
+      "musicTrack": "Błękitna godzina",
+      "musicGenre": "Instrumentalny",
+      "calendarMonth": "Czerwiec 2026",
+      "calendarDays": ["P", "W", "Ś", "C", "P", "S", "N"]
+    }
+  },
+  "llms": {
+    "summary": "ktiler to darmowy skrypt KWin o otwartym kodzie źródłowym do automatycznego kafelkowania okien w KDE Plasma.",
+    "intro": "Skrypt pulpitu wymaga KDE Plasma 6.3 lub nowszego w sesji Wayland.\nPlasma 5 i X11 nie są obsługiwane. ktiler oferuje osobne układy dla każdego\nekranu, zmianę rozmiaru wspólną krawędzią oraz konfigurowalne skróty do\naktywowania, zamiany i przenoszenia okien między monitorami. Symulator w\nprzeglądarce nie wymaga instalacji i nie zmienia pulpitu.",
+    "getStartedHeading": "Pierwsze kroki",
+    "installTitle": "Zainstaluj ktiler",
+    "installDesc": "Instalacja z terminala oraz przez Ustawienia systemowe.",
+    "compatTitle": "Sprawdź zgodność",
+    "compatDesc": "Obsługiwane dystrybucje oraz sprawdzanie wersji Plasma i typu sesji.",
+    "helpTitle": "Przeczytaj przewodnik pomocy",
+    "helpDesc": "Konfiguracja, skróty klawiszowe, układy, zmiana rozmiaru oraz wstrzymywanie lub wyłączanie kafelkowania.",
+    "simulatorTitle": "Wypróbuj symulator w przeglądarce",
+    "simulatorDesc": "Przetestuj kafelkowanie i przenoszenie okien bez instalowania ktiler.",
+    "sourceHeading": "Kod źródłowy i wsparcie",
+    "sourceTitle": "Kod źródłowy",
+    "sourceDesc": "Kod projektu i dokumentacja dla programistów.",
+    "issuesTitle": "Zgłoś problem",
+    "issuesDesc": "Zgłoszenia błędów i propozycje funkcji.",
+    "contactTitle": "Kontakt z Jordanem Arsenaultem",
+    "contactDesc": "Pytania i opinie (`jordan@ktiler.org`).",
+    "licenseTitle": "Licencja MIT",
+    "licenseDesc": "Licencja oprogramowania projektu.",
+    "languagesHeading": "Języki"
+  }
+}

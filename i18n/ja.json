@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "switcherLabel": "言語",
+    "footerLanguagesLabel": "言語"
+  },
+  "banner": {
+    "message": "このページは日本語でもご覧いただけます。",
+    "action": "日本語に切り替える",
+    "dismiss": "言語の提案を閉じる"
+  },
+  "nav": {
+    "skipToContent": "本文へ移動",
+    "homeAriaLabel": "ktiler ホーム",
+    "mainLabel": "メインナビゲーション",
+    "footerLabel": "フッター",
+    "home": "ホーム",
+    "install": "インストール/更新",
+    "simulator": "シミュレーター",
+    "help": "ヘルプ",
+    "github": "GitHub",
+    "license": "MIT ライセンス",
+    "credits": "アートワーククレジット",
+    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · KDE コミュニティのために <span role=\"img\" aria-label=\"愛\">♡</span> を込めて制作。"
+  },
+  "home": {
+    "title": "ktiler — KDE Plasma 向け自動ウィンドウタイリング",
+    "description": "ktiler は Wayland 上の KDE Plasma 6.3 以降でウィンドウを自動整列します。ターミナルまたはシステム設定からインストールできるほか、ブラウザ上でお試しいただけます。",
+    "schemaAppDescription": "KDE Plasma 上でウィンドウを自動的にタイル配置する無料・オープンソースの KWin スクリプト。",
+    "schemaRequirements": "Wayland セッション上の KDE Plasma 6.3 以降",
+    "schemaSourceName": "ktiler ソースコード",
+    "heroTitle": "KDE Plasma の自動ウィンドウタイリング",
+    "tagline": "次のウィンドウのための余白を。",
+    "ledeHtml": "ウィンドウを開くと、<strong>ktiler</strong> が他のウィンドウを自動で再配置してスペースを作ります。お使いの Plasma デスクトップでそのまま使える無料・オープンソースの KWin スクリプトです。",
+    "installCtaHtml": "<strong>ktiler</strong> をインストール",
+    "tryBrowser": "ブラウザで試す",
+    "compatibility": "Wayland 上の KDE Plasma 6.3 以降に対応（Kubuntu 26.04 LTS を含む）。",
+    "layoutsTitle": "好みのレイアウトを選択",
+    "layoutsBody": "アプリを左右に並べたり、上下に重ねたり、画面をペインに分割したりできます。共有の境界線をドラッグするとウィンドウの広さを自在に調整できます。",
+    "layoutSplits": "分割",
+    "layoutColumns": "列",
+    "layoutRows": "行",
+    "monitorsTitle": "ウィンドウを隣の画面へ移動",
+    "monitorsBodyHtml": "{chord} と方向キーでウィンドウを入れ替えられます。画面端で同じショートカットを押すと、その方向にある次のディスプレイへウィンドウを移動します。すべてのショートカットは変更可能です。",
+    "directionKeysLabel": "方向キー",
+    "dirUp": "上",
+    "dirLeft": "左",
+    "dirDown": "下",
+    "dirRight": "右",
+    "tryMovingSimulator": "シミュレーターでウィンドウ移動を試す",
+    "display1": "ディスプレイ 1",
+    "display2": "ディスプレイ 2",
+    "installTitleHtml": "<strong>ktiler</strong> のインストール・更新",
+    "installRequirementsHtml": "Wayland セッション上の KDE Plasma 6.3 以降が必要です。<a href=\"{compatHref}\">互換性を確認</a>。",
+    "terminalHeading": "ターミナルからインストール",
+    "recommended": "推奨",
+    "terminalP1Html": "インストーラーは既存の設定をバックアップし、アプリランチャーに <strong>ktiler Settings</strong> を追加します。有効化する前に Plasma セッションを確認し、他のタイリングスクリプトやショートカットの競合もチェックします。",
+    "terminalP2": "同じコマンドを実行してアップデートできます。ktiler が稼働中の場合は、一時的に無効化する前に確認メッセージが表示されます。",
+    "terminalP3Html": "さらに<strong>システムトレイの切り替えアイコン</strong>も追加され、タイリングの有効・一時停止状態を一目で確認してクリックで切り替えられます。",
+    "terminalP4Html": "ktiler を有効にすると開いているウィンドウが再配置されることがあります。<code>sudo</code> を付けずに実行してください：",
+    "terminalBarTitle": "ターミナル",
+    "copyCommand": "コマンドをコピー",
+    "readScript": "インストールスクリプトを読む",
+    "noscriptCopy": "コマンドを選択して手動でコピーしてください。",
+    "fileHeading": "ファイルからインストール",
+    "fileP1Html": "ターミナル不要です。トレイアイコンなしで ktiler をインストールします。設定を変更するには <strong>KWin スクリプト</strong> の <strong>設定</strong> を使用してください。",
+    "fileNoteHtml": "<strong>ファイルから更新する場合：</strong>ktiler の復元または一時停止を行った後、<strong>KWin スクリプト</strong> でチェックを外して <strong>適用</strong> をクリックしてから更新をインストールしてください。",
+    "fileStepsHtml": [
+      "<a href=\"/ktiler.kwinscript\" download><strong>ktiler.kwinscript</strong> をダウンロード</a>します。",
+      "<strong>システム設定</strong> を開き、<strong>KWin スクリプト</strong> を検索します。",
+      "<strong>ファイルからインストール…</strong> を選び、ダウンロードしたファイルを選択します。",
+      "<strong>ktiler</strong> にチェックを入れて <strong>適用</strong> をクリックするとタイリングが始まります。"
+    ]
+  },
+  "help": {
+    "title": "ktiler ヘルプ：KDE Plasma 互換性・セットアップ・ショートカット",
+    "description": "お使いの KDE Plasma デスクトップで ktiler が動作するか確認し、セットアップを完了して、ウィンドウ移動・レイアウト切替・一時停止のショートカットを学べます。",
+    "schemaHeadline": "ktiler ヘルプ",
+    "schemaDescription": "KDE Plasma における ktiler の互換性、セットアップ、キーボードショートカット、レイアウト、リサイズの解説。",
+    "h1": "ktiler ヘルプ",
+    "onThisPageLabel": "ページ内目次",
+    "toc": {
+      "compatibility": "互換性",
+      "setup": "セットアップ",
+      "shortcuts": "ショートカット",
+      "layouts": "レイアウト",
+      "gaps": "余白（ギャップ）",
+      "spreadResize": "連動リサイズ",
+      "pause": "一時停止・削除"
+    },
+    "compatibility": {
+      "title": "KDE Plasma 互換性",
+      "leadHtml": "<strong>ktiler には Wayland セッション上の KDE Plasma 6.3 以降が必要です。</strong>Plasma 5 および X11 セッションはサポートされていません。",
+      "releasesHeading": "要件を満たすディストリビューション",
+      "releasesHtml": [
+        "<strong>Kubuntu 26.04 LTS 以降：</strong>26.04 LTS は Plasma 6.6 を搭載し、デフォルトで Wayland を使用します。Kubuntu 24.04 LTS は Plasma 5.27 のため非対応です。",
+        "<strong>Fedora KDE Plasma Desktop または Kinoite：</strong>現在サポート中のリリースを使用してください。Fedora Workstation ではなく KDE エディションです。",
+        "<strong>KDE neon：</strong>最新まで更新された User Edition を使用してください。Neon は Ubuntu LTS ベースとは独立して Plasma を更新します。",
+        "<strong>openSUSE Leap 16.0 以降：</strong>インストール時に KDE Plasma を選択してください。Leap 16.0 は Wayland セッション対応の Plasma 6.4 を搭載しています。",
+        "<strong>Debian 13 以降：</strong>インストール時に KDE Plasma を選択してください。Debian 13 は Plasma 6.3 を搭載しています。",
+        "<strong>openSUSE Tumbleweed または Arch Linux：</strong>最新まで更新された KDE Plasma 環境を使用してください。"
+      ],
+      "checkHeading": "システムを確認する",
+      "checkGuiHtml": "システム設定で <strong>このシステムについて</strong> を検索し、<strong>KDE Plasma のバージョン：6.3 以降</strong> および <strong>グラフィックプラットフォーム：Wayland</strong> になっていることを確認してください。",
+      "checkCliIntro": "または、デスクトップセッション内のターミナルで次のコマンドを実行します：",
+      "checkCliOutroHtml": "1 行目にディストリビューションが表示され、残りの 2 行に Plasma 6.3 以降および <code>Session: wayland</code> と表示されれば対応しています。",
+      "nextLinksHtml": "<a href=\"{installHref}\">インストール手順を見る</a>か、<a href=\"{simulatorHref}\">ブラウザシミュレーターを試す</a>ことができます。シミュレーターは KDE 不要でデスクトップを変更しません。"
+    },
+    "setup": {
+      "title": "セットアップを完了する",
+      "paragraphsHtml": [
+        "ターミナルインストーラーは既知の自動タイラーやグローバルショートカットの競合を確認したうえで ktiler を有効にします。有効化すると開いているウィンドウが再配置される場合があります。ユーザーの許可なく他のタイラーを無効化したりショートカットを削除したりすることはありません。",
+        "インストール中に<a href=\"#window-gap\">ウィンドウ間および画面端の余白</a>を尋ねられます。表示された値をそのまま使う場合は <strong>Enter</strong> を押してください。",
+        "<strong>更新するには：</strong>作業を保存してから<a href=\"{installHref}\">ターミナルインストールコマンド</a>をもう一度実行します。ktiler が動作中の場合は <strong>Enter</strong> で更新を承認するか、<strong>N</strong> で変更せずに終了できます。インストーラーはファイルをバックアップし、ktiler を一時無効化した後に再有効化します。再読み込み時にセッション固有のレイアウトはリセットされ、ウィンドウが移動する場合があります。",
+        "ktiler の停止後にキャンセルした場合や更新が失敗した場合、インストーラーは以前のバージョンの復元と再起動を試みます。復元に失敗した場合は <strong>KWin スクリプト</strong> とターミナルに表示されたバックアップ先を確認してください。",
+        "<strong>セットアップが停止した場合：</strong><strong>KWin スクリプト</strong> または <strong>デスクトップ効果</strong> で他の自動タイラーを無効化してください。ショートカット競合がある場合は <strong>ktiler Settings → Shortcuts</strong> または <strong>システム設定 → ショートカット</strong> で割り当てを変更します。KDE 標準のスナップ機能やタイルエディターは競合する自動タイラーではありません。",
+        "<strong>手動で有効にするには：</strong><strong>システム設定 → KWin スクリプト</strong> を開き、<strong>ktiler</strong> にチェックを入れて <strong>適用</strong> をクリックします。<strong>ファイルからインストール…</strong> の後にもこの手順が必要です。一覧に表示されない場合はシステム設定を一度閉じて開き直してください。",
+        "<strong>システムトレイ：</strong>PyGObject と Gio を含む Python 3 が利用可能な場合、ターミナルインストーラーがトレイアイコンを追加します。クリックでタイリングの一時停止・再開ができます。システム設定で ktiler が無効の場合、グレー表示のアイコンをクリックすると <strong>KWin スクリプト</strong> が開きます。単体の <code>.kwinscript</code> ファイルではトレイアイコンは追加されません。"
+      ]
+    },
+    "shortcuts": {
+      "title": "ショートカット",
+      "directionsText": "W・A・S・D で方向を指定します。画面端で入れ替えを実行すると、ウィンドウが次のディスプレイへ移動します。",
+      "wasdAriaLabel": "方向キー：W 上、A 左、S 下、D 右",
+      "directionKeySuffix": "方向キー",
+      "rows": {
+        "focus": "ウィンドウにフォーカス",
+        "swap": "ウィンドウを入れ替え・移動",
+        "binary": "二分レイアウト",
+        "columns": "列レイアウト",
+        "rows": "行レイアウト",
+        "rotateRight": "右回転",
+        "rotateLeft": "左回転",
+        "pause": "タイリングの一時停止 / 再開"
+      },
+      "notesHtml": [
+        "レイアウト切替にはキーボード最上段の数字キーを使用します。お使いのキーボード配列に合わないショートカットは設定画面で変更できます。",
+        "アプリランチャーから <strong>ktiler Settings</strong> を開くか、<strong>KWin スクリプト</strong> の <strong>ktiler</strong> の横にある <strong>設定</strong> をクリックします。<strong>Shortcuts</strong> タブで <code>Alt+W</code> のようにテキストで入力・貼り付けできます。空欄にすると割り当てを解除でき、<strong>適用</strong> で保存されます。",
+        "保存した変更が反映されない場合は、{altF3} でウィンドウメニューを開き <strong>ktiler → Reload settings</strong> を選択してください。"
+      ]
+    },
+    "layouts": {
+      "title": "レイアウト",
+      "paragraphsHtml": [
+        "<strong>二分</strong>は画面を入れ子状に分割します。<strong>列</strong>はウィンドウを横に並べ、<strong>行</strong>は縦に積み上げます。ディスプレイごとに異なるレイアウトを設定できます。",
+        "2 つのウィンドウの共有境界をドラッグしてタイル幅を調整できます。<strong>ktiler を設定 → General</strong> で初期レイアウトを選択できます。"
+      ]
+    },
+    "windowGap": {
+      "title": "余白（ギャップ）",
+      "paragraphsHtml": [
+        "<strong>ktiler Settings → General</strong> で、タイル同士の間隔を <strong>Window gap</strong>、画面端の余白を <strong>Display edge gap</strong> として設定できます。初期値はどちらも <strong>0 px</strong> です。<strong>適用</strong> をクリックすると反映されます。",
+        "画面端の余白を 8 px にすると、隣接するディスプレイの境界ではウィンドウ同士が 16 px 離れます。8 px のままにしたい場合は <strong>Double gap between adjacent displays</strong> のチェックを外してください。"
+      ]
+    },
+    "spreadResize": {
+      "title": "連動リサイズ（Spread Resize）",
+      "paragraphsHtml": [
+        "行・列レイアウトでタイルをリサイズすると、Spread Resize が境界の反対側にある複数ウィンドウへサイズ変更を配分します。オフにすると隣接する 2 枚のみが変わります。二分レイアウトでは常に両側のブランチが調整されます。",
+        "初期設定は <strong>ktiler を設定 → General</strong> で変更でき、現在のセッションのみ <strong>ktiler</strong> ウィンドウサブメニューから切り替えることもできます。"
+      ]
+    },
+    "pause": {
+      "titleHtml": "<strong>ktiler</strong> の一時停止・削除",
+      "paragraphsHtml": [
+        "{altShiftK} を押すとウィンドウ位置を変えずにタイリングを一時停止できます。もう一度押すと再開します。",
+        "通常のウィンドウで {altF3} を押し、<strong>拡張機能 → ktiler</strong> から一時停止・再開・可能な範囲での元の位置への復元が行えます。完全に無効にするには KWin スクリプトでチェックを外して <strong>適用</strong> をクリックしてください。"
+      ]
+    }
+  },
+  "simulator": {
+    "title": "KDE Plasma ウィンドウタイリングシミュレーター — ktiler",
+    "description": "KDE Plasma の自動ウィンドウタイリングをブラウザで体験。ktiler をインストールせずにレイアウト切替、タイルリサイズ、マルチモニター間のウィンドウ移動を試せます。",
+    "schemaName": "ktiler シミュレーター",
+    "schemaDescription": "シミュレートされた複数ディスプレイ上で ktiler のレイアウト切替、リサイズ、ウィンドウ移動を試せます。KDE やインストールは不要です。",
+    "h1": "ウィンドウタイリングシミュレーター",
+    "intro": "シミュレートされたディスプレイ間で ktiler のレイアウト切替やウィンドウ移動を試せます。KDE もインストールも不要で、デスクトップ環境には一切影響しません。",
+    "hintHtml": "ウィンドウをクリックして選択し、<span class=\"shortcuts-right\">右側</span><span class=\"shortcuts-below\">下側</span>のショートカットを使うか、境界線をドラッグしてリサイズしてみてください。",
+    "workspaceLabel": "ディスプレイキャンバス",
+    "tryIt": "試してみよう",
+    "shortcutsTitle": "ショートカット",
+    "shortcutsHint": "デスクトップやブラウザがショートカットを横取りする場合は、ボタンをクリックしてください。"
+  },
+  "runtime": {
+    "copy": {
+      "copied": "コピーしました",
+      "manualFallback": "コピーできませんでした。コマンドを選択して手動でコピーしてください。",
+      "selectedManual": "コマンドを選択しました。手動でコピーしてください。"
+    },
+    "modes": {
+      "binary": "二分",
+      "columns": "列",
+      "horizontal": "行",
+      "layoutDescription": "{mode}レイアウト"
+    },
+    "display": {
+      "name": "ディスプレイ {n}",
+      "activate": "ディスプレイ {n} を選択",
+      "empty": "空",
+      "resizeVertical": "ディスプレイ {n} の縦の境界線をリサイズ",
+      "resizeHorizontal": "ディスプレイ {n} の横の境界線をリサイズ",
+      "resizeTitle": "ドラッグして隣接タイルのサイズを変更"
+    },
+    "directions": {
+      "up": "上",
+      "left": "左",
+      "down": "下",
+      "right": "右"
+    },
+    "shortcutGroups": {
+      "focus": "フォーカス",
+      "move": "移動",
+      "layout": "レイアウト",
+      "rotate": "回転",
+      "rotateRight": "右回転",
+      "rotateLeft": "左回転"
+    },
+    "tutorial": {
+      "focusUp": "上の {window} にフォーカスします。",
+      "focusLeft": "左の {window} にフォーカスします。",
+      "focusDown": "下の {window} にフォーカスします。",
+      "focusRight": "右の {window} にフォーカスします。",
+      "moveSelectedUp": "{window} を上のディスプレイ {display} へ移動します。",
+      "moveSelectedLeft": "{window} を左のディスプレイ {display} へ移動します。",
+      "moveSelectedDown": "{window} を下のディスプレイ {display} へ移動します。",
+      "moveSelectedRight": "{window} を右のディスプレイ {display} へ移動します。",
+      "moveUnselectedUp": "{window} を選択してから上のディスプレイ {display} へ移動します。",
+      "moveUnselectedLeft": "{window} を選択してから左のディスプレイ {display} へ移動します。",
+      "moveUnselectedDown": "{window} を選択してから下のディスプレイ {display} へ移動します。",
+      "moveUnselectedRight": "{window} を選択してから右のディスプレイ {display} へ移動します。"
+    },
+    "status": {
+      "minDisplaySize": "最小ディスプレイサイズ：320 × 240。",
+      "noActiveWindow": "アクティブなウィンドウがありません。",
+      "selectedWindow": "ウィンドウ {window} を選択しました。",
+      "swappedWindows": "ウィンドウ {first} と {second} を入れ替えました。",
+      "noDisplayUp": "上にディスプレイがありません。",
+      "noDisplayLeft": "左にディスプレイがありません。",
+      "noDisplayDown": "下にディスプレイがありません。",
+      "noDisplayRight": "右にディスプレイがありません。",
+      "displayEmpty": "ディスプレイ {display} は空です。",
+      "movedWindow": "ウィンドウ {window} → ディスプレイ {display}。",
+      "rotatedClockwise": "時計回りに回転しました。",
+      "rotatedCounterclockwise": "反時計回りに回転しました。"
+    },
+    "apps": {
+      "names": {
+        "terminal": "ターミナル",
+        "code": "コードエディター",
+        "browser": "Chrome",
+        "solitaire": "ソリティア",
+        "sheet": "スプレッドシート",
+        "image": "画像エディター",
+        "files": "ファイルマネージャー",
+        "notes": "メモ",
+        "music": "音楽プレーヤー",
+        "calendar": "カレンダー"
+      },
+      "numbered": "{name} {n}",
+      "browserTabShopping": "ウィンドウショッピング",
+      "browserTabVim": "Vim の終了方法",
+      "browserNav": ["ホーム", "導入", "デモ", "ヘルプ", "GitHub"],
+      "browserTitle": "KDE Plasma の自動ウィンドウタイリング",
+      "browserTagline": "次のウィンドウのための余白を。",
+      "browserInstall": "ktiler を導入",
+      "sheetRows": ["計画", "下書き", "確認"],
+      "filesHome": "ホーム",
+      "filesNav": ["ホーム", "最近", "企画"],
+      "filesFolders": ["素材", "文書", "テスト", "配置", "テーマ", "メモ"],
+      "notesTitle": "レイアウト案",
+      "musicTrack": "ブルーアワー",
+      "musicGenre": "インスト",
+      "calendarMonth": "2026年6月",
+      "calendarDays": ["月", "火", "水", "木", "金", "土", "日"]
+    }
+  },
+  "llms": {
+    "summary": "ktiler は KDE Plasma 上でウィンドウを自動タイル配置する無料・オープンソースの KWin スクリプトです。",
+    "intro": "デスクトップ用スクリプトには Wayland セッション上の KDE Plasma 6.3 以降が必要です。\nPlasma 5 および X11 は非対応です。ktiler はディスプレイごとのレイアウト設定、\n共有境界線のドラッグによるリサイズ、そしてマルチディスプレイ間でフォーカス・\n入れ替え・移動を行うカスタマイズ可能なショートカットに対応しています。\nブラウザシミュレーターはインストール不要で、デスクトップを変更しません。",
+    "getStartedHeading": "はじめに",
+    "installTitle": "ktiler をインストール",
+    "installDesc": "ターミナルおよびシステム設定からのインストール手順。",
+    "compatTitle": "互換性を確認",
+    "compatDesc": "対応ディストリビューションと Plasma バージョン・セッション種別の確認方法。",
+    "helpTitle": "ヘルプガイドを読む",
+    "helpDesc": "セットアップ、キーボードショートカット、レイアウト、リサイズ、一時停止・無効化の手順。",
+    "simulatorTitle": "ブラウザシミュレーターを試す",
+    "simulatorDesc": "ktiler をインストールせずにタイリングやウィンドウ移動を体験。",
+    "sourceHeading": "ソースコードとサポート",
+    "sourceTitle": "ソースコード",
+    "sourceDesc": "プロジェクトのソースコードと開発ドキュメント。",
+    "issuesTitle": "問題を報告",
+    "issuesDesc": "バグ報告および機能要望。",
+    "contactTitle": "Jordan Arsenault への連絡",
+    "contactDesc": "質問・フィードバック（`jordan@ktiler.org`）。",
+    "licenseTitle": "MIT ライセンス",
+    "licenseDesc": "プロジェクトのソフトウェアライセンス。",
+    "languagesHeading": "言語"
+  }
+}

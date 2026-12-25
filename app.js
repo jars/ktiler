@@ -1,4 +1,5 @@
 import { applyAction, getActiveDisplay, getBoundaries, getTiles } from "./engine.js";
+import { formatEngineStatus, getRuntimeStrings } from "./i18n-runtime.js";
 import { createSimulatorState, getShortcutAction, shortcutGroups } from "./simulator.js";
 import { createMoveTutorial } from "./move-tutorial.js";
 import { createDisplayView } from "./display-view.js";
@@ -40,28 +41,50 @@ function render(motion) {
   document.querySelectorAll("[data-mode]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.mode === active.mode));
   });
-  $("#status").textContent = state.message;
+  $("#status").textContent = formatEngineStatus(state.message);
   tutorial.render(state);
 }
 
+function localizedGroupTitle(title, strings) {
+  const map = {
+    Focus: strings.shortcutGroups.focus,
+    Move: strings.shortcutGroups.move,
+    Layout: strings.shortcutGroups.layout,
+    Rotate: strings.shortcutGroups.rotate,
+  };
+  return map[title] ?? title;
+}
+
+function localizedBindingLabel(action, label, strings) {
+  if (action.direction) return strings.directions[action.direction] ?? label;
+  if (action.type === "set-layout") return strings.modes[action.mode] ?? label;
+  if (action.type === "rotate") {
+    return action.clockwise === false ? strings.shortcutGroups.rotateLeft : strings.shortcutGroups.rotateRight;
+  }
+  return label;
+}
+
 function renderShortcuts() {
+  const strings = getRuntimeStrings();
   const list = $("#shortcut-list");
   const directions = document.createElement("div");
   directions.className = "direction-shortcuts";
   list.append(directions);
   for (const { title, bindings } of shortcutGroups) {
+    const displayTitle = localizedGroupTitle(title, strings);
     const heading = document.createElement("h3");
-    heading.textContent = title;
+    heading.textContent = displayTitle;
     const group = document.createElement("ul");
     const directional = bindings.every(({ action }) => action.direction);
     group.className = directional ? "wasd-keys" : "shortcut-actions";
     for (const { keys, label, action } of bindings) {
+      const displayLabel = localizedBindingLabel(action, label, strings);
       const item = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
       button.className = "shortcut-button";
       if (action.mode) button.dataset.mode = action.mode;
-      button.setAttribute("aria-label", `${title}: ${label}`);
+      button.setAttribute("aria-label", `${displayTitle}: ${displayLabel}`);
       button.setAttribute("aria-keyshortcuts", keys);
       const chord = keys.split("+");
       if (directional) {
@@ -69,7 +92,7 @@ function renderShortcuts() {
         button.append(createKeycap(chord.at(-1)));
       } else {
         const text = document.createElement("span");
-        text.textContent = label;
+        text.textContent = displayLabel;
         button.append(text, createKeyChord(chord));
       }
       let releaseTimer;
