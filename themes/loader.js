@@ -42,6 +42,21 @@
     return null;
   }
 
+  const chineseElements = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  const chineseAnimals = [
+    "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake",
+    "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig",
+  ];
+
+  function getChineseZodiac(year) {
+    const stem = ((year - 4) % 10 + 10) % 10;
+    const branch = ((year - 4) % 12 + 12) % 12;
+    return {
+      element: chineseElements[Math.floor(stem / 2)],
+      animal: chineseAnimals[branch],
+    };
+  }
+
   // Kazimierz Borkowski's Solar Hijri algorithm for Nowruz (1 Farvardin).
   const persianBreaks = [
     -61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181,
@@ -145,6 +160,7 @@
     globalThis.__ktilerThemes = {
       themes,
       getChineseNewYearDate,
+      getChineseZodiac,
       getPersianNewYearDate,
       getEasterDate,
       resolveThemeForDate,
@@ -155,12 +171,22 @@
   if (typeof document === "undefined") return;
   const root = document.documentElement;
   const override = root.dataset.themeOverride;
+  const now = new Date();
   const active = override === "none"
     ? null
-    : (override && Object.hasOwn(themes, override) ? override : resolveThemeForDate(new Date()));
+    : (override && Object.hasOwn(themes, override) ? override : resolveThemeForDate(now));
   if (!active) return;
 
+  const yearOverride = root.dataset.themeYear;
+  const activeYear = /^\d{4}$/.test(yearOverride ?? "") ? Number(yearOverride) : now.getFullYear();
+
   root.dataset.theme = active;
+  if (active === "chinese-new-year") {
+    const zodiac = getChineseZodiac(activeYear);
+    root.dataset.themeYear = String(activeYear);
+    root.dataset.themeElement = zodiac.element.toLowerCase();
+    root.dataset.themeAnimal = zodiac.animal.toLowerCase();
+  }
   const head = document.head;
   if (!head) return;
   for (const asset of themes[active].assets) {

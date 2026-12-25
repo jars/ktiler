@@ -108,15 +108,20 @@ test("deploy CLI argument parser accepts only --dry-run and --help", () => {
 });
 
 test("site deploy rejects dev theme overrides and bundles automatic holiday themes without node registry files", async (t) => {
-  await assert.rejects(deploySite({
-    dryRun: true,
-    env: {},
-    build: async (options) => {
-      await buildFixture(options);
-      await writeFile(path.join(options.destination, "index.html"), '<html lang="en" data-theme-override="christmas">');
-    },
-    wrangler: unexpectedCLI,
-  }), /Unexpected dev theme override in index\.html/);
+  for (const badHtml of [
+    '<html lang="en" data-theme-override="christmas">',
+    '<html lang="en" data-theme-year="2027">',
+  ]) {
+    await assert.rejects(deploySite({
+      dryRun: true,
+      env: {},
+      build: async (options) => {
+        await buildFixture(options);
+        await writeFile(path.join(options.destination, "index.html"), badHtml);
+      },
+      wrangler: unexpectedCLI,
+    }), /Unexpected dev theme override in index\.html/);
+  }
 
   const scratch = await mkdtemp(path.join(tmpdir(), "ktiler-site-build-"));
   t.after(() => rm(scratch, { recursive: true, force: true }));

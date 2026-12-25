@@ -3,10 +3,12 @@ import { readFileSync } from "node:fs";
 import {
   applyThemeOverride,
   getChineseNewYearDate,
+  getChineseZodiac,
   getEasterDate,
   getPersianNewYearDate,
   resolveThemeForDate,
   resolveThemeOverride,
+  resolveThemeYearOverride,
   siteThemes,
   themePublicFiles,
 } from "./themes/index.mjs";
@@ -16,10 +18,12 @@ export const brandedArchive = `releases/${version}/ktiler.kwinscript`;
 export {
   applyThemeOverride,
   getChineseNewYearDate,
+  getChineseZodiac,
   getEasterDate,
   getPersianNewYearDate,
   resolveThemeForDate,
   resolveThemeOverride,
+  resolveThemeYearOverride,
   siteThemes,
 };
 
@@ -78,9 +82,10 @@ export const siteFiles = new Map([
   ...themePublicFiles,
 ]);
 
-export function parseDevCliArgs(args, { usage = "Usage: bun run dev [--theme <name|none>]" } = {}) {
+export function parseDevCliArgs(args, { usage = "Usage: bun run dev [--theme <name|none>] [--year <YYYY>]" } = {}) {
   let help = false;
   let theme;
+  let year;
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (arg === "--help") {
@@ -91,10 +96,16 @@ export function parseDevCliArgs(args, { usage = "Usage: bun run dev [--theme <na
       const value = arg === "--theme" ? args[++i] : arg.slice("--theme=".length);
       if (!value || value.startsWith("-")) throw new Error(usage);
       theme = value;
+    } else if (arg === "--year" || arg.startsWith("--year=")) {
+      if (year !== undefined) throw new Error(usage);
+      const value = arg === "--year" ? args[++i] : arg.slice("--year=".length);
+      if (!value || value.startsWith("-")) throw new Error(usage);
+      year = value;
     } else {
       throw new Error(usage);
     }
   }
-  if (help && theme !== undefined) throw new Error(usage);
-  return { help, theme: resolveThemeOverride(theme) };
+  if (help && (theme !== undefined || year !== undefined)) throw new Error(usage);
+  if (theme === "none" && year !== undefined) throw new Error(usage);
+  return { help, theme: resolveThemeOverride(theme), year: resolveThemeYearOverride(year) };
 }

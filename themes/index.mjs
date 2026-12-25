@@ -17,6 +17,7 @@ vm.runInNewContext(loaderSource, sandbox, { filename: "themes/loader.js" });
 const {
   themes: rawThemes,
   getChineseNewYearDate: rawGetChineseNewYearDate,
+  getChineseZodiac: rawGetChineseZodiac,
   getPersianNewYearDate: rawGetPersianNewYearDate,
   getEasterDate: rawGetEasterDate,
   resolveThemeForDate,
@@ -25,6 +26,7 @@ export const getChineseNewYearDate = (year) => {
   const date = rawGetChineseNewYearDate(year);
   return date ? { ...date } : null;
 };
+export const getChineseZodiac = (year) => ({ ...rawGetChineseZodiac(year) });
 export const getPersianNewYearDate = (year) => ({ ...rawGetPersianNewYearDate(year) });
 export const getEasterDate = (year) => ({ ...rawGetEasterDate(year) });
 export { resolveThemeForDate };
@@ -61,12 +63,29 @@ export function resolveThemeOverride(theme) {
   return theme;
 }
 
-export function applyThemeOverride(pathname, html, theme) {
+export function resolveThemeYearOverride(year) {
+  if (year === undefined || year === null) return null;
+  const text = typeof year === "number" ? String(year) : year;
+  if (typeof text !== "string" || !/^\d{4}$/.test(text)) {
+    throw new Error(`Invalid year "${year}". Expected a 4-digit year (YYYY).`);
+  }
+  return Number(text);
+}
+
+export function applyThemeOverride(pathname, html, theme, year = null) {
   const override = resolveThemeOverride(theme);
-  if (!override || !pathname.endsWith(".html")) return html;
-  const themed = html.replace('<html lang="en">', `<html lang="en" data-theme-override="${override}">`);
-  if (!themed.includes(`data-theme-override="${override}"`)) {
+  const resolvedYear = resolveThemeYearOverride(year);
+  if ((!override && !resolvedYear) || !pathname.endsWith(".html")) return html;
+  const attrs = [
+    override ? ` data-theme-override="${override}"` : "",
+    resolvedYear ? ` data-theme-year="${resolvedYear}"` : "",
+  ].join("");
+  const themed = html.replace('<html lang="en">', `<html lang="en"${attrs}>`);
+  if (override && !themed.includes(`data-theme-override="${override}"`)) {
     throw new Error(`Could not inject data-theme-override="${override}" into ${pathname}`);
+  }
+  if (resolvedYear && !themed.includes(`data-theme-year="${resolvedYear}"`)) {
+    throw new Error(`Could not inject data-theme-year="${resolvedYear}" into ${pathname}`);
   }
   return themed;
 }

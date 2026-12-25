@@ -16,6 +16,7 @@
 [data-theme="valentines"] .site-header {
   position: relative;
   padding-top: 22px;
+  column-gap: 16px;
   border-bottom-color: color-mix(in srgb, var(--val-rose) 26%, var(--surface));
 }
 [data-theme="valentines"] .site-header:has(.valentines-garland) {
@@ -67,20 +68,20 @@
   50% { transform: rotate(4deg); }
 }
 
-/* Homepage greeting pill. */
+/* Header greeting pill. */
 .valentines-greeting {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  padding: 4px 12px 4px 10px;
+  gap: 6px;
+  margin-inline-end: auto;
+  padding: 3px 10px 3px 8px;
   border: 1px solid color-mix(in srgb, var(--val-rose) 28%, var(--paper));
   border-radius: 999px;
   background: var(--val-rose-soft);
   color: var(--val-rose-dark);
-  font-size: .875rem;
+  font-size: .78rem;
   font-weight: 650;
-  line-height: 1.3;
+  line-height: 1.25;
   letter-spacing: -.01em;
 }
 .valentines-hearts { flex: none; }

@@ -1,9 +1,16 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { applyThemeOverride, parseDevCliArgs, resolveThemeOverride, siteFiles } from "./site-files.mjs";
+import {
+  applyThemeOverride,
+  parseDevCliArgs,
+  resolveThemeOverride,
+  resolveThemeYearOverride,
+  siteFiles,
+} from "./site-files.mjs";
 
-const usage = "Usage: bun run dev [--theme <name|none>]";
+const usage = "Usage: bun run dev [--theme <name|none>] [--year <YYYY>]";
 let theme = null;
+let year = null;
 try {
   const parsed = parseDevCliArgs(process.argv.slice(2), { usage });
   if (parsed.help) {
@@ -11,6 +18,7 @@ try {
     process.exit(0);
   }
   theme = parsed.theme ?? resolveThemeOverride(process.env.KTILER_THEME || null);
+  year = parsed.year ?? resolveThemeYearOverride(process.env.KTILER_THEME_YEAR || null);
 } catch (error) {
   console.error(error.message);
   process.exit(1);
@@ -31,8 +39,8 @@ const server = createServer(async (request, response) => {
   }
   try {
     let body = await readFile(new URL(file.source, import.meta.url));
-    if (theme && resolved.endsWith(".html")) {
-      body = applyThemeOverride(resolved, body.toString("utf8"), theme);
+    if ((theme || year) && resolved.endsWith(".html")) {
+      body = applyThemeOverride(resolved, body.toString("utf8"), theme, year);
     }
     response.writeHead(200, {
       "Content-Type": file.mime,
@@ -54,4 +62,8 @@ server.on("error", (error) => {
   console.error(error.message);
   process.exitCode = 1;
 });
-server.listen(port, host, () => console.log(`ktiler website: http://${host}:${server.address().port}${theme ? ` (theme override: ${theme})` : ""}`));
+const overrideSummary = [
+  theme ? `theme override: ${theme}` : null,
+  year ? `year: ${year}` : null,
+].filter(Boolean).join(", ");
+server.listen(port, host, () => console.log(`ktiler website: http://${host}:${server.address().port}${overrideSummary ? ` (${overrideSummary})` : ""}`));

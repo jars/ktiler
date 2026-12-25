@@ -206,17 +206,17 @@ function mountAmbientCanvas() {
   update();
 }
 
-function mountHeroGreeting() {
-  const heading = document.querySelector("#hero-title");
-  if (!heading || heading.parentElement?.querySelector(".st-patricks-greeting")) return;
+function mountHeaderGreeting() {
+  const brand = document.querySelector(".site-header .brand");
+  if (!brand || brand.parentElement?.querySelector(".st-patricks-greeting")) return;
   const greeting = document.createElement("p");
   greeting.className = "st-patricks-greeting";
-  greeting.innerHTML = `<svg class="st-patricks-clover" viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path class="clover-leaf" d="M9 9C6.8 6.4 6.5 2.4 9 1.6C11.5 2.4 11.2 6.4 9 9ZM9 9C6.4 6.8 2.4 6.5 1.6 9C2.4 11.5 6.4 11.2 9 9ZM9 9C11.6 6.8 15.6 6.5 16.4 9C15.6 11.5 11.6 11.2 9 9Z"/><path class="clover-stem" d="M9 9C9 12.2 10 14.6 11.8 16.2" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg><span>Happy St. Patrick’s Day!</span>`;
-  heading.before(greeting);
+  greeting.innerHTML = `<svg class="st-patricks-clover" viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><path class="clover-leaf" d="M9 9C6.8 6.4 6.5 2.4 9 1.6C11.5 2.4 11.2 6.4 9 9ZM9 9C6.4 6.8 2.4 6.5 1.6 9C2.4 11.5 6.4 11.2 9 9ZM9 9C11.6 6.8 15.6 6.5 16.4 9C15.6 11.5 11.6 11.2 9 9Z"/><path class="clover-stem" d="M9 9C9 12.2 10 14.6 11.8 16.2" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg><span>Happy St. Patrick’s Day!</span>`;
+  brand.after(greeting);
 }
 
 function init() {
-  mountHeroGreeting();
+  mountHeaderGreeting();
   mountLogoAccessory();
   mountHeaderGarland();
   mountAmbientCanvas();

@@ -209,17 +209,17 @@ function mountSnowfall() {
   updateSnow();
 }
 
-function mountHeroGreeting() {
-  const heading = document.querySelector("#hero-title");
-  if (!heading || heading.parentElement?.querySelector(".christmas-greeting")) return;
+function mountHeaderGreeting() {
+  const brand = document.querySelector(".site-header .brand");
+  if (!brand || brand.parentElement?.querySelector(".christmas-greeting")) return;
   const greeting = document.createElement("p");
   greeting.className = "christmas-greeting";
-  greeting.innerHTML = `<svg class="christmas-holly" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path class="holly-leaf" d="M11 8C8.5 3.5 4.2 2.2 1.2 4.2c1.2 1.6 1 3.2-.2 4.6 2.5.3 4.1 1.6 4.7 3.7 2.2-.8 3.9-2.2 5.3-4.5Zm0 0c2.5-4.5 6.8-5.8 9.8-3.8-1.2 1.6-1 3.2.2 4.6-2.5.3-4.1 1.6-4.7 3.7-2.2-.8-3.9-2.2-5.3-4.5Z"/><circle class="holly-berry" cx="11" cy="7.6" r="2.1"/><circle class="holly-berry" cx="8.6" cy="9.7" r="1.7"/><circle class="holly-berry" cx="13.4" cy="9.7" r="1.7"/></svg><span>Merry Christmas!</span>`;
-  heading.before(greeting);
+  greeting.innerHTML = `<svg class="christmas-holly" viewBox="0 0 22 14" width="18" height="12" aria-hidden="true"><path class="holly-leaf" d="M11 8C8.5 3.5 4.2 2.2 1.2 4.2c1.2 1.6 1 3.2-.2 4.6 2.5.3 4.1 1.6 4.7 3.7 2.2-.8 3.9-2.2 5.3-4.5Zm0 0c2.5-4.5 6.8-5.8 9.8-3.8-1.2 1.6-1 3.2.2 4.6-2.5.3-4.1 1.6-4.7 3.7-2.2-.8-3.9-2.2-5.3-4.5Z"/><circle class="holly-berry" cx="11" cy="7.6" r="2.1"/><circle class="holly-berry" cx="8.6" cy="9.7" r="1.7"/><circle class="holly-berry" cx="13.4" cy="9.7" r="1.7"/></svg><span>Merry Christmas!</span>`;
+  brand.after(greeting);
 }
 
 function init() {
-  mountHeroGreeting();
+  mountHeaderGreeting();
   mountSantaHat();
   mountHeaderLights();
   mountSnowfall();

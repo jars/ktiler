@@ -217,17 +217,17 @@ function mountAmbientCanvas() {
   update();
 }
 
-function mountHeroGreeting() {
-  const heading = document.querySelector("#hero-title");
-  if (!heading || heading.parentElement?.querySelector(".halloween-greeting")) return;
+function mountHeaderGreeting() {
+  const brand = document.querySelector(".site-header .brand");
+  if (!brand || brand.parentElement?.querySelector(".halloween-greeting")) return;
   const greeting = document.createElement("p");
   greeting.className = "halloween-greeting";
-  greeting.innerHTML = `<svg class="halloween-pumpkin" viewBox="0 0 18 16" width="17" height="15" aria-hidden="true"><path class="pumpkin-stem" d="M9 4.2C9.1 2.4 10 1.4 11.4 1.2" fill="none" stroke-width="1.6" stroke-linecap="round"/><ellipse class="pumpkin-body" cx="9" cy="9.6" rx="7.2" ry="5.4"/><path class="pumpkin-face" d="M5.4 8.6L6.8 6.8L8.1 8.6ZM9.9 8.6L11.2 6.8L12.6 8.6ZM5.7 11.1L7.1 12.1L8.3 11.2L9.7 12.1L10.9 11.2L12.3 11.1C11.4 13 6.6 13 5.7 11.1Z"/></svg><span>Happy Halloween!</span>`;
-  heading.before(greeting);
+  greeting.innerHTML = `<svg class="halloween-pumpkin" viewBox="0 0 18 16" width="15" height="13" aria-hidden="true"><path class="pumpkin-stem" d="M9 4.2C9.1 2.4 10 1.4 11.4 1.2" fill="none" stroke-width="1.6" stroke-linecap="round"/><ellipse class="pumpkin-body" cx="9" cy="9.6" rx="7.2" ry="5.4"/><path class="pumpkin-face" d="M5.4 8.6L6.8 6.8L8.1 8.6ZM9.9 8.6L11.2 6.8L12.6 8.6ZM5.7 11.1L7.1 12.1L8.3 11.2L9.7 12.1L10.9 11.2L12.3 11.1C11.4 13 6.6 13 5.7 11.1Z"/></svg><span>Happy Halloween!</span>`;
+  brand.after(greeting);
 }
 
 function init() {
-  mountHeroGreeting();
+  mountHeaderGreeting();
   mountLogoAccessory();
   mountHeaderGarland();
   mountAmbientCanvas();

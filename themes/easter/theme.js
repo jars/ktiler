@@ -208,17 +208,17 @@ function mountAmbientCanvas() {
   update();
 }
 
-function mountHeroGreeting() {
-  const heading = document.querySelector("#hero-title");
-  if (!heading || heading.parentElement?.querySelector(".easter-greeting")) return;
+function mountHeaderGreeting() {
+  const brand = document.querySelector(".site-header .brand");
+  if (!brand || brand.parentElement?.querySelector(".easter-greeting")) return;
   const greeting = document.createElement("p");
   greeting.className = "easter-greeting";
-  greeting.innerHTML = `<svg class="easter-egg-icon" viewBox="0 0 16 18" width="14" height="16" aria-hidden="true"><path class="egg-shell" d="M8 1.2C4.6 1.2 2.2 6.6 2.2 10.8C2.2 14.4 4.8 16.8 8 16.8C11.2 16.8 13.8 14.4 13.8 10.8C13.8 6.6 11.4 1.2 8 1.2Z"/><path class="egg-stripe" d="M2.9 10.2L5.4 8.2L8 10.2L10.6 8.2L13.1 10.2" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="egg-dot" cx="5.8" cy="13.2" r="1"/><circle class="egg-dot" cx="10.2" cy="13.2" r="1"/><circle class="egg-dot" cx="8" cy="5.4" r="1"/></svg><span>Happy Easter!</span>`;
-  heading.before(greeting);
+  greeting.innerHTML = `<svg class="easter-egg-icon" viewBox="0 0 16 18" width="12" height="14" aria-hidden="true"><path class="egg-shell" d="M8 1.2C4.6 1.2 2.2 6.6 2.2 10.8C2.2 14.4 4.8 16.8 8 16.8C11.2 16.8 13.8 14.4 13.8 10.8C13.8 6.6 11.4 1.2 8 1.2Z"/><path class="egg-stripe" d="M2.9 10.2L5.4 8.2L8 10.2L10.6 8.2L13.1 10.2" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="egg-dot" cx="5.8" cy="13.2" r="1"/><circle class="egg-dot" cx="10.2" cy="13.2" r="1"/><circle class="egg-dot" cx="8" cy="5.4" r="1"/></svg><span>Happy Easter!</span>`;
+  brand.after(greeting);
 }
 
 function init() {
-  mountHeroGreeting();
+  mountHeaderGreeting();
   mountLogoAccessory();
   mountHeaderGarland();
   mountAmbientCanvas();

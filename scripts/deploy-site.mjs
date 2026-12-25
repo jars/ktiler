@@ -40,7 +40,7 @@ export async function verifySite(directory) {
   for (const name of publicFiles.keys()) {
     if (!name.endsWith(".html")) continue;
     const html = await readFile(path.join(directory, name), "utf8");
-    if (/data-theme-override=/.test(html)) {
+    if (/data-theme-(?:override|year)=/.test(html)) {
       throw new Error(`Unexpected dev theme override in ${name}`);
     }
   }

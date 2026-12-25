@@ -5,6 +5,7 @@ import { createInterface } from "node:readline";
 import test from "node:test";
 import {
   getChineseNewYearDate,
+  getChineseZodiac,
   getEasterDate,
   getPersianNewYearDate,
   parseDevCliArgs,
@@ -169,7 +170,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   }
   for (const html of [home, simulator, help, errorPage]) {
     assert.match(html, /<script src="\/themes\/loader\.js"><\/script>/);
-    assert.doesNotMatch(html, /data-theme-override=/);
+    assert.doesNotMatch(html, /data-theme-(?:override|year)=/);
   }
 
   await t.test("crawler files and structured data agree on the canonical pages", async () => {
@@ -262,6 +263,27 @@ test("holiday schedule resolves exact browser-local dates including Chinese New 
     assert.equal(resolveThemeForDate(new Date(year, month - 1, day + 1)), nextDayExpected);
   }
 
+  const knownZodiacs = [
+    [2020, "Metal", "Rat"],
+    [2021, "Metal", "Ox"],
+    [2022, "Water", "Tiger"],
+    [2023, "Water", "Rabbit"],
+    [2024, "Wood", "Dragon"],
+    [2025, "Wood", "Snake"],
+    [2026, "Fire", "Horse"],
+    [2027, "Fire", "Goat"],
+    [2028, "Earth", "Monkey"],
+    [2029, "Earth", "Rooster"],
+    [2030, "Metal", "Dog"],
+    [2031, "Metal", "Pig"],
+    [2032, "Water", "Rat"],
+    [2057, "Fire", "Ox"],
+    [2089, "Earth", "Rooster"],
+  ];
+  for (const [year, element, animal] of knownZodiacs) {
+    assert.deepEqual(getChineseZodiac(year), { element, animal }, `Chinese zodiac ${year}`);
+  }
+
   const knownPersianNewYears = [
     [2025, 3, 21],
     [2026, 3, 21],
@@ -310,21 +332,64 @@ test("holiday schedule resolves exact browser-local dates including Chinese New 
   }
 });
 
-test("dev server --theme flag parses overrides and injects data-theme-override for off-holiday testing", async (t) => {
-  assert.deepEqual(parseDevCliArgs([]), { help: false, theme: null });
-  assert.deepEqual(parseDevCliArgs(["--help"]), { help: true, theme: null });
+test("dev server --theme and --year flags parse overrides and inject HTML attributes for off-holiday testing", async (t) => {
+  assert.deepEqual(parseDevCliArgs([]), { help: false, theme: null, year: null });
+  assert.deepEqual(parseDevCliArgs(["--help"]), { help: true, theme: null, year: null });
   for (const theme of [...siteThemes.keys(), "none"]) {
-    assert.deepEqual(parseDevCliArgs(["--theme", theme]), { help: false, theme });
-    assert.deepEqual(parseDevCliArgs([`--theme=${theme}`]), { help: false, theme });
+    assert.deepEqual(parseDevCliArgs(["--theme", theme]), { help: false, theme, year: null });
+    assert.deepEqual(parseDevCliArgs([`--theme=${theme}`]), { help: false, theme, year: null });
   }
-  for (const invalid of [["--christmas"], ["--theme"], ["--theme="], ["--help", "--theme", "christmas"], ["--theme", "christmas", "--theme", "easter"]]) {
-    assert.throws(() => parseDevCliArgs(invalid), /Usage: bun run dev \[--theme <name\|none>\]/);
+  assert.deepEqual(parseDevCliArgs(["--theme", "chinese-new-year", "--year", "2027"]), {
+    help: false,
+    theme: "chinese-new-year",
+    year: 2027,
+  });
+  assert.deepEqual(parseDevCliArgs(["--year=2024", "--theme=chinese-new-year"]), {
+    help: false,
+    theme: "chinese-new-year",
+    year: 2024,
+  });
+  for (const invalid of [
+    ["--christmas"],
+    ["--theme"],
+    ["--theme="],
+    ["--year"],
+    ["--year="],
+    ["--help", "--theme", "christmas"],
+    ["--help", "--year", "2026"],
+    ["--theme", "none", "--year", "2026"],
+    ["--theme", "christmas", "--theme", "easter"],
+    ["--year", "2026", "--year", "2027"],
+  ]) {
+    assert.throws(() => parseDevCliArgs(invalid), /Usage: bun run dev \[--theme <name\|none>\] \[--year <YYYY>\]/);
   }
   assert.throws(() => parseDevCliArgs(["--theme", "unknown"]), /Unknown theme "unknown"/);
+  for (const badYear of ["26", "20265", "abcd"]) {
+    assert.throws(() => parseDevCliArgs(["--theme", "chinese-new-year", "--year", badYear]), /Invalid year/);
+  }
 
-  for (const override of ["halloween", "none"]) {
-    await t.test(`--theme ${override}`, async (st) => {
-      const server = spawn(process.execPath, [new URL("../server.mjs", import.meta.url).pathname, "--theme", override], {
+  for (const { label, args, banner, attr } of [
+    {
+      label: "--theme halloween",
+      args: ["--theme", "halloween"],
+      banner: /\(theme override: halloween\)$/,
+      attr: 'data-theme-override="halloween"',
+    },
+    {
+      label: "--theme none",
+      args: ["--theme", "none"],
+      banner: /\(theme override: none\)$/,
+      attr: 'data-theme-override="none"',
+    },
+    {
+      label: "--theme chinese-new-year --year 2024",
+      args: ["--theme", "chinese-new-year", "--year", "2024"],
+      banner: /\(theme override: chinese-new-year, year: 2024\)$/,
+      attr: 'data-theme-override="chinese-new-year" data-theme-year="2024"',
+    },
+  ]) {
+    await t.test(label, async (st) => {
+      const server = spawn(process.execPath, [new URL("../server.mjs", import.meta.url).pathname, ...args], {
         env: { ...process.env, HOST: "127.0.0.1", PORT: "0" },
         stdio: ["ignore", "pipe", "inherit"],
       });
@@ -338,15 +403,15 @@ test("dev server --theme flag parses overrides and injects data-theme-override f
       const stdout = createInterface({ input: server.stdout });
       const [message] = await Promise.race([
         once(stdout, "line", { signal: AbortSignal.timeout(5000) }),
-        once(server, "exit").then(() => assert.fail(`Dev server (--theme ${override}) exited before listening`)),
+        once(server, "exit").then(() => assert.fail(`Dev server (${label}) exited before listening`)),
       ]);
-      assert.match(message, new RegExp(`\\(theme override: ${override}\\)$`));
+      assert.match(message, banner);
       const origin = message.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
       assert.ok(origin, message);
 
       for (const pathname of ["/", "/simulator/", "/help/", "/404.html"]) {
         const html = await (await fetch(`${origin}${pathname}`)).text();
-        assert.ok(html.includes(`<html lang="en" data-theme-override="${override}">`));
+        assert.ok(html.includes(`<html lang="en" ${attr}>`));
         assert.ok(html.includes('<script src="/themes/loader.js"></script>'));
       }
     });

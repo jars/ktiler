@@ -16,6 +16,7 @@
 [data-theme="halloween"] .site-header {
   position: relative;
   padding-top: 28px;
+  column-gap: 16px;
   border-bottom-color: color-mix(in srgb, var(--hw-violet) 28%, var(--surface));
 }
 [data-theme="halloween"] .site-header:has(.halloween-garland) {
@@ -69,20 +70,20 @@
   50% { transform: translateY(1.8px); }
 }
 
-/* Homepage greeting pill. */
+/* Header greeting pill. */
 .halloween-greeting {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  padding: 4px 12px 4px 10px;
+  gap: 6px;
+  margin-inline-end: auto;
+  padding: 3px 10px 3px 8px;
   border: 1px solid color-mix(in srgb, var(--hw-pumpkin) 30%, var(--paper));
   border-radius: 999px;
   background: var(--hw-pumpkin-soft);
   color: var(--hw-pumpkin-dark);
-  font-size: .875rem;
+  font-size: .78rem;
   font-weight: 650;
-  line-height: 1.3;
+  line-height: 1.25;
   letter-spacing: -.01em;
 }
 .halloween-pumpkin { flex: none; }

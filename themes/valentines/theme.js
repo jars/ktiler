@@ -196,17 +196,17 @@ function mountAmbientCanvas() {
   update();
 }
 
-function mountHeroGreeting() {
-  const heading = document.querySelector("#hero-title");
-  if (!heading || heading.parentElement?.querySelector(".valentines-greeting")) return;
+function mountHeaderGreeting() {
+  const brand = document.querySelector(".site-header .brand");
+  if (!brand || brand.parentElement?.querySelector(".valentines-greeting")) return;
   const greeting = document.createElement("p");
   greeting.className = "valentines-greeting";
-  greeting.innerHTML = `<svg class="valentines-hearts" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path class="heart-back" d="M15.4 3.4c-1.1 0-2 .6-2.4 1.4-.4-.8-1.3-1.4-2.4-1.4-1.5 0-2.6 1.2-2.6 2.7 0 2.5 3.4 4.4 5 5.7 1.6-1.3 5-3.2 5-5.7 0-1.5-1.1-2.7-2.6-2.7Z"/><path class="heart-front" d="M10.4 2.2c-1.3 0-2.3.7-2.8 1.6-.5-.9-1.5-1.6-2.8-1.6-1.8 0-3.1 1.4-3.1 3.2 0 3 4 5.2 5.9 6.7 1.9-1.5 5.9-3.7 5.9-6.7 0-1.8-1.3-3.2-3.1-3.2Z"/></svg><span>Happy Valentine’s Day!</span>`;
-  heading.before(greeting);
+  greeting.innerHTML = `<svg class="valentines-hearts" viewBox="0 0 22 14" width="18" height="12" aria-hidden="true"><path class="heart-back" d="M15.4 3.4c-1.1 0-2 .6-2.4 1.4-.4-.8-1.3-1.4-2.4-1.4-1.5 0-2.6 1.2-2.6 2.7 0 2.5 3.4 4.4 5 5.7 1.6-1.3 5-3.2 5-5.7 0-1.5-1.1-2.7-2.6-2.7Z"/><path class="heart-front" d="M10.4 2.2c-1.3 0-2.3.7-2.8 1.6-.5-.9-1.5-1.6-2.8-1.6-1.8 0-3.1 1.4-3.1 3.2 0 3 4 5.2 5.9 6.7 1.9-1.5 5.9-3.7 5.9-6.7 0-1.8-1.3-3.2-3.1-3.2Z"/></svg><span>Happy Valentine’s Day!</span>`;
+  brand.after(greeting);
 }
 
 function init() {
-  mountHeroGreeting();
+  mountHeaderGreeting();
   mountLogoAccessory();
   mountHeaderGarland();
   mountAmbientCanvas();

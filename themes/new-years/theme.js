@@ -202,17 +202,17 @@ function mountAmbientCanvas() {
   update();
 }
 
-function mountHeroGreeting() {
-  const heading = document.querySelector("#hero-title");
-  if (!heading || heading.parentElement?.querySelector(".new-years-greeting")) return;
+function mountHeaderGreeting() {
+  const brand = document.querySelector(".site-header .brand");
+  if (!brand || brand.parentElement?.querySelector(".new-years-greeting")) return;
   const greeting = document.createElement("p");
   greeting.className = "new-years-greeting";
-  greeting.innerHTML = `<svg class="new-years-sparkle" viewBox="0 0 18 16" width="16" height="15" aria-hidden="true"><path class="sparkle-main" d="M7.5 1.2L8.9 5.9L13.6 7.3L8.9 8.7L7.5 13.4L6.1 8.7L1.4 7.3L6.1 5.9Z"/><path class="sparkle-accent" d="M14.2 1.6L14.9 3.6L16.9 4.3L14.9 5L14.2 7L13.5 5L11.5 4.3L13.5 3.6Z"/><circle class="sparkle-dot" cx="14" cy="12" r="1.2"/></svg><span>Happy New Year!</span>`;
-  heading.before(greeting);
+  greeting.innerHTML = `<svg class="new-years-sparkle" viewBox="0 0 18 16" width="14" height="13" aria-hidden="true"><path class="sparkle-main" d="M7.5 1.2L8.9 5.9L13.6 7.3L8.9 8.7L7.5 13.4L6.1 8.7L1.4 7.3L6.1 5.9Z"/><path class="sparkle-accent" d="M14.2 1.6L14.9 3.6L16.9 4.3L14.9 5L14.2 7L13.5 5L11.5 4.3L13.5 3.6Z"/><circle class="sparkle-dot" cx="14" cy="12" r="1.2"/></svg><span>Happy New Year!</span>`;
+  brand.after(greeting);
 }
 
 function init() {
-  mountHeroGreeting();
+  mountHeaderGreeting();
   mountLogoAccessory();
   mountHeaderGarland();
   mountAmbientCanvas();

@@ -56,14 +56,16 @@ function mountHeaderGarland() {
       const kind = i % 3;
       if (kind === 0) {
         charms += `
-          <g class="persian-new-year-charm" data-phase="0" transform="translate(${mid.toFixed(1)} 5.7)">
-            <circle class="persian-new-year-glow" cx="0" cy="8.2" r="7" fill="#5fd4d9"/>
-            <line x1="0" y1="0" x2="0" y2="3" stroke="#176d75" stroke-width="0.95"/>
-            <g transform="translate(0 8.2)">
-              <rect x="-3.4" y="-3.4" width="6.8" height="6.8" fill="#138491" stroke="#084c56" stroke-width="0.65"/>
-              <rect x="-3.4" y="-3.4" width="6.8" height="6.8" transform="rotate(45)" fill="#1ca3ad" stroke="#084c56" stroke-width="0.65"/>
-              <circle cx="0" cy="0" r="1.7" fill="#f0bd3a"/>
-              <circle cx="0" cy="0" r="0.65" fill="#fff8de"/>
+          <g transform="translate(${mid.toFixed(1)} 5.7)">
+            <g class="persian-new-year-charm" data-phase="0">
+              <circle class="persian-new-year-glow" cx="0" cy="8.2" r="7" fill="#5fd4d9"/>
+              <line x1="0" y1="0" x2="0" y2="3" stroke="#176d75" stroke-width="0.95"/>
+              <g transform="translate(0 8.2)">
+                <rect x="-3.4" y="-3.4" width="6.8" height="6.8" fill="#138491" stroke="#084c56" stroke-width="0.65"/>
+                <rect x="-3.4" y="-3.4" width="6.8" height="6.8" transform="rotate(45)" fill="#1ca3ad" stroke="#084c56" stroke-width="0.65"/>
+                <circle cx="0" cy="0" r="1.7" fill="#f0bd3a"/>
+                <circle cx="0" cy="0" r="0.65" fill="#fff8de"/>
+              </g>
             </g>
           </g>`;
       } else if (kind === 1) {
@@ -78,13 +80,15 @@ function mountHeaderGarland() {
           </g>`;
       } else {
         charms += `
-          <g class="persian-new-year-charm" data-phase="2" transform="translate(${mid.toFixed(1)} 5.7)">
-            <circle class="persian-new-year-glow" cx="0" cy="8.2" r="6.8" fill="#ffd96b"/>
-            <line x1="0" y1="0" x2="0" y2="3" stroke="#996d12" stroke-width="0.95"/>
-            <g transform="translate(0 8.2)">
-              <circle cx="0" cy="0" r="4.1" fill="#eab528" stroke="#94680c" stroke-width="0.75"/>
-              <path d="M0 -2.6L0.7 -0.7L2.6 0L0.7 0.7L0 2.6L-0.7 0.7L-2.6 0L-0.7 -0.7Z" fill="#0c6975"/>
-              <circle cx="0" cy="0" r="0.85" fill="#fff9e3"/>
+          <g transform="translate(${mid.toFixed(1)} 5.7)">
+            <g class="persian-new-year-charm" data-phase="2">
+              <circle class="persian-new-year-glow" cx="0" cy="8.2" r="6.8" fill="#ffd96b"/>
+              <line x1="0" y1="0" x2="0" y2="3" stroke="#996d12" stroke-width="0.95"/>
+              <g transform="translate(0 8.2)">
+                <circle cx="0" cy="0" r="4.1" fill="#eab528" stroke="#94680c" stroke-width="0.75"/>
+                <path d="M0 -2.6L0.7 -0.7L2.6 0L0.7 0.7L0 2.6L-0.7 0.7L-2.6 0L-0.7 -0.7Z" fill="#0c6975"/>
+                <circle cx="0" cy="0" r="0.85" fill="#fff9e3"/>
+              </g>
             </g>
           </g>`;
       }
@@ -230,17 +234,17 @@ function mountAmbientCanvas() {
   update();
 }
 
-function mountHeroGreeting() {
-  const heading = document.querySelector("#hero-title");
-  if (!heading || heading.parentElement?.querySelector(".persian-new-year-greeting")) return;
+function mountHeaderGreeting() {
+  const brand = document.querySelector(".site-header .brand");
+  if (!brand || brand.parentElement?.querySelector(".persian-new-year-greeting")) return;
   const greeting = document.createElement("p");
   greeting.className = "persian-new-year-greeting";
-  greeting.innerHTML = `<svg class="persian-new-year-star-icon" viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><rect class="pny-star-outer" x="4" y="4" width="10" height="10" rx="0.6"/><rect class="pny-star-outer" x="4" y="4" width="10" height="10" rx="0.6" transform="rotate(45 9 9)"/><circle class="pny-star-inner" cx="9" cy="9" r="3.2"/><circle class="pny-star-dot" cx="9" cy="9" r="1.2"/></svg><span>Happy Nowruz!</span>`;
-  heading.before(greeting);
+  greeting.innerHTML = `<svg class="persian-new-year-star-icon" viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><rect class="pny-star-outer" x="4" y="4" width="10" height="10" rx="0.6"/><rect class="pny-star-outer" x="4" y="4" width="10" height="10" rx="0.6" transform="rotate(45 9 9)"/><circle class="pny-star-inner" cx="9" cy="9" r="3.2"/><circle class="pny-star-dot" cx="9" cy="9" r="1.2"/></svg><span>Happy Nowruz!</span>`;
+  brand.after(greeting);
 }
 
 function init() {
-  mountHeroGreeting();
+  mountHeaderGreeting();
   mountLogoAccessory();
   mountHeaderGarland();
   mountAmbientCanvas();

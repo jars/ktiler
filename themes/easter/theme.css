@@ -16,6 +16,7 @@
 [data-theme="easter"] .site-header {
   position: relative;
   padding-top: 29px;
+  column-gap: 16px;
   border-bottom-color: color-mix(in srgb, var(--easter-violet) 26%, var(--surface));
 }
 [data-theme="easter"] .site-header:has(.easter-garland) {
@@ -65,20 +66,20 @@
   50% { transform: rotate(3.5deg); }
 }
 
-/* Homepage greeting pill. */
+/* Header greeting pill. */
 .easter-greeting {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  padding: 4px 12px 4px 10px;
+  gap: 6px;
+  margin-inline-end: auto;
+  padding: 3px 10px 3px 8px;
   border: 1px solid color-mix(in srgb, var(--easter-violet) 28%, var(--paper));
   border-radius: 999px;
   background: var(--easter-violet-soft);
   color: var(--easter-violet-dark);
-  font-size: .875rem;
+  font-size: .78rem;
   font-weight: 650;
-  line-height: 1.3;
+  line-height: 1.25;
   letter-spacing: -.01em;
 }
 .easter-egg-icon { flex: none; }
