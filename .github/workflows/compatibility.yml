@@ -1,7 +1,7 @@
 name: Plasma compatibility
 on:
   schedule:
-    - cron: '17 20 * * 0'
+    - cron: '0 20 * * *'
       timezone: America/Halifax
   workflow_dispatch:
 
@@ -27,7 +27,7 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       build: ${{ steps.plan.outputs.build }}
-      alerts: ${{ steps.plan.outputs.alerts }}
+      trials: ${{ steps.plan.outputs.trials }}
       version: ${{ steps.package.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,7 +40,7 @@ jobs:
         id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node ci/weekly.mjs | tee -a "$GITHUB_OUTPUT"
+        run: node ci/schedule.mjs | tee -a "$GITHUB_OUTPUT"
       - name: Reuse unchanged results
         if: steps.plan.outputs.reused != '0'
         run: echo "See the run summary for the original passing jobs."
@@ -108,8 +108,15 @@ jobs:
             cat "$RUNNER_TEMP/versions.txt" dist/SHA256SUMS
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Node tests
-        run: ci/run.sh ktiler-test unit
+      - name: ${{ matrix.experimental && 'Node tests and promotion preview' || 'Node tests' }}
+        env:
+          TRIAL: ${{ matrix.experimental && toJSON(matrix) || '' }}
+        run: |
+          if [[ -n "$TRIAL" ]]; then
+            node ci/proposal.mjs
+            node scripts/deploy-site.mjs --dry-run
+          fi
+          ci/run.sh ktiler-test unit
       - name: Qt configuration
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: ci/run.sh ktiler-test branding
@@ -126,22 +133,29 @@ jobs:
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: ci/run.sh ktiler-test direct
 
-  notify:
+  promote:
+    name: Propose passing distributions
     needs: [build, test]
     if: >-
       ${{ !cancelled() && github.event_name == 'schedule' && github.repository == 'jars/ktiler' &&
-          needs.build.result == 'success' && needs.build.outputs.alerts != '[]' }}
+          github.ref == 'refs/heads/master' && needs.build.result == 'success' &&
+          needs.build.outputs.trials != '' && needs.build.outputs.trials != '[]' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
-      contents: read
-      issues: write
+      actions: read
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Report new distributions and retired versions
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Open review PRs for verified candidates
         env:
           GH_TOKEN: ${{ github.token }}
-          ALERTS: ${{ needs.build.outputs.alerts }}
-        run: node ci/notify.mjs
+          TRIALS: ${{ needs.build.outputs.trials }}
+        run: node ci/promote.mjs

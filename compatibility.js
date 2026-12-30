@@ -1,5 +1,6 @@
 const api = "https://api.github.com/repos/jars/ktiler/actions";
 const runs = "https://github.com/jars/ktiler/actions/runs";
+export const reuseLimit = 14;
 
 // Scheduled runs can omit unchanged jobs. Follow the explicit reuse marker
 // back to the actual tests, stopping at a full run or a different commit.
@@ -32,7 +33,8 @@ export async function latestChecks(request = fetch) {
     return response.json();
   }
   // Include failed runs. Never substitute a passing run or results from a PR.
-  const { workflow_runs } = await get("/workflows/compatibility.yml/runs?branch=master&status=completed&per_page=14");
+  // The newest run can reuse a job from any of the preceding runs.
+  const { workflow_runs } = await get(`/workflows/compatibility.yml/runs?branch=master&status=completed&per_page=${reuseLimit + 1}`);
   const report = await recentChecks(workflow_runs,
     async (id) => (await get(`/runs/${id}/jobs?per_page=100`)).jobs, "master");
   if (!report) throw new Error("No completed compatibility run");

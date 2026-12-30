@@ -13,16 +13,17 @@ and [jobs](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a
 APIs. The heading of each result shows the whole job, including unit and
 configuration tests. The three rows show KWin and the two install paths.
 Each card shows the date of the actual test and links to the original job, even
-when the latest Sunday check reused its result. A missing or failed check never
+when the latest daily check reused its result. A missing or failed check never
 counts as a pass. If GitHub rate-limits the requests, follow the GitHub Actions link.
 
 ## When the tests run
 
 GitHub [schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
-the workflow every Sunday at **8:17 p.m. Atlantic time** (`America/Halifax`),
-including daylight saving time. The schedule takes effect on the default branch.
+the workflow daily at **8:00 p.m. Atlantic time** (`America/Halifax`),
+including daylight saving time. GitHub runs the default branch and may queue
+a run later than the scheduled time, particularly at the top of the hour.
 Pushes and pull requests do not start runs. **Run workflow** in GitHub Actions
-forces a full test, including when the hashes match.
+forces a full test, including when the hashes match. Manual runs never open PRs.
 
 The planner checks for releases and resolves the Linux amd64 SHA-256 digest of
 each container image without pulling its layers. A previous pass can be reused
@@ -34,7 +35,8 @@ only for the same branch, commit SHA, distribution and image digest.
   If history expires or GitHub cannot supply it, the tests run again. When the
   registry cannot provide a digest, a test by tag is attempted and never cached.
 - If everything matches, the workflow skips packaging, artifact uploads and
-  distro jobs. The small planning job still runs. Release alerts stay active.
+  distro jobs. Release discovery still runs. A verified
+  experimental result can still be used to retry an interrupted PR.
 
 An image hash covers the base filesystem. Packages installed from external
 repositories can change independently. Use a manual run to pick up a KDE update
@@ -101,7 +103,7 @@ own package recipe. For example, build Fedora with
 ci/build.sh registry.fedoraproject.org/fedora:45 fedora
 ```
 
-Run `GITHUB_EVENT_NAME=workflow_dispatch node ci/weekly.mjs` to see the exact
+Run `GITHUB_EVENT_NAME=workflow_dispatch node ci/schedule.mjs` to see the exact
 `image`, `recipe` and `digest` for each target. To pin a specific image, append
 `@sha256:…` to the tag. Run one step with `ci/run.sh ktiler-test terminal`.
 Rebuild the release after changing the installer or script. Rebuild the image
@@ -113,7 +115,7 @@ to pick up current packages.
 [distributions.mjs](../ci/distributions.mjs) maps families to approved registries
 and package recipes. KDE neon User Edition, openSUSE Tumbleweed and Arch Linux
 track rolling tags. Run `GITHUB_EVENT_NAME=workflow_dispatch node ci/matrix.mjs`
-to preview release discovery without Docker or issue creation.
+to preview release discovery without Docker or GitHub writes.
 
 - The [Kubuntu image index](https://cdimage.ubuntu.com/kubuntu/releases/) must
   list an amd64 desktop beta or final ISO. Snapshot folders alone are ignored.
@@ -122,21 +124,56 @@ to preview release discovery without Docker or issue creation.
 - [endoflife.date](https://endoflife.date/docs/api/v1/) supplies new releases
   and end-of-life reminders. New Debian, Fedora, Kinoite and openSUSE Leap
   releases get experimental jobs. Fedora and Kinoite share a release calendar
-  and have separate container images. Check vendor dates before retiring a target, especially for
-  Kubuntu, whose support period may differ from Ubuntu's. A failed feed
-  produces a warning while regular tests continue.
-- Only a scheduled run in `jars/ktiler` can open an issue. Enable Issues and
-  subscribe to issue notifications in the repository's **Watch** menu.
-  The notification job alone requests write access to issues. It checks both
-  open and closed bot issues by title so a beta and final release each get a
-  single notice. Failed experimental jobs retry on the next discovery run.
-  GitHub can [pause scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
-  after 60 days without activity in a public repository.
+  and have separate container images. End-of-life notices appear as warnings
+  and in the run summary. Verify vendor support dates before removing targets,
+  especially for Kubuntu, whose support period can differ from Ubuntu's.
+  A failed feed produces a warning while regular tests continue.
 
-After checking the job logs, add the family and version to `targets`.
-Add its badge to the README using the exact
-URL-encoded job name for both `nameFilter` and `label`. Run `npm test` to verify
-the names and localized Help pages. New releases inherit their family's Help
-notes. Review any exceptions in `renderChecks` and the localized notes in
-`help.compatibility.checks.notes`. Adding a new package manager also requires a matching
-image recipe, version probes and a target mapping.
+### Reviewing a new release
+
+1. The planner adds new releases as experimental targets. Each trial prepares
+   the proposed [matrix](../ci/distributions.json) and README badge in its own
+   checkout, builds the website with deployment disabled, and runs the tests.
+   The Help renderer uses the matrix to create cards and family notes for all
+   12 languages. Generated pages stay out of Git.
+2. Only scheduled runs on `jars/ktiler`'s `master` branch can open PRs.
+   [The promotion job](../ci/promote.mjs) verifies the individual job, every
+   required step, the commit and the image digest. It regenerates the two files
+   from the tested commit, without downloading artifacts from the trial.
+   A failed trial retries on the next run where the release is detected.
+   An unresolved image tag can be tested but cannot qualify for a PR.
+3. Review the PR's linked job, KDE versions, image and release information.
+   Merging adds that release to the regular matrix for the next daily run.
+   To test it sooner, run the workflow manually on `master`. Deploy the site
+   as usual to publish the new Help card. No PR is approved or merged automatically.
+4. An existing PR prevents another proposal for the same milestone, even after
+   you close it. A Kubuntu final release gets a fresh test and can get its own
+   PR after a declined beta. An open beta PR blocks a duplicate final PR.
+   If you merge the beta, the same version is already tracked.
+
+### One-time repository setup
+
+In [Settings → Actions → General](https://github.com/jars/ktiler/settings/actions),
+scroll to **Workflow permissions**. Keep **Read repository contents and packages
+permissions** selected, check **Allow GitHub Actions to create and approve pull
+requests**, then click **Save**. GitHub [combines these permissions in one
+setting](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests).
+Only the promotion job requests write access. To get notifications, watch pull
+requests in this repository. GitHub can [pause scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+after 60 days without activity in a public repository.
+
+### Manual additions
+
+For a new version of a tracked family, run the same generator in a clean
+checkout. For example, to preview Debian 14 before it is tracked, run
+
+```sh
+TRIAL='{"family":"debian","version":"14"}' node ci/proposal.mjs
+npm test
+node scripts/deploy-site.mjs --dry-run
+```
+
+This edits `ci/distributions.json` and `README.md` locally. Review exceptions
+in `renderChecks` and the localized notes in `help.compatibility.checks.notes`.
+A new family requires a target mapping, a trusted image and package recipe,
+version probes and a discovery source.

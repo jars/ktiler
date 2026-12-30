@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import { recentChecks } from "../compatibility.js";
+import { jobChecks, recentChecks, reuseLimit } from "../compatibility.js";
 import { plan } from "./matrix.mjs";
 
 const exec = promisify(execFile);
@@ -35,20 +35,22 @@ async function history({ GITHUB_REPOSITORY, GITHUB_REF_NAME, GITHUB_SHA, GH_TOKE
     return response.json();
   }
   const query = new URLSearchParams({
-    branch: GITHUB_REF_NAME, head_sha: GITHUB_SHA, status: "completed", per_page: "14",
+    branch: GITHUB_REF_NAME, head_sha: GITHUB_SHA, status: "completed", per_page: String(reuseLimit),
   });
   const { workflow_runs } = await get(`/workflows/compatibility.yml/runs?${query}`);
   return recentChecks(workflow_runs,
     async (id) => (await get(`/runs/${id}/jobs?per_page=100`)).jobs, GITHUB_REF_NAME, GITHUB_SHA);
 }
 
-function verified(job, digest) {
-  if (!digest || job?.conclusion !== "success" || !job.steps?.every((step) => step.conclusion === "success")) {
+export function verified(job, digest, experimental = false) {
+  if (!validDigest.test(digest) || job?.conclusion !== "success" ||
+      !job.steps?.every((step) => step.conclusion === "success")) {
     return false;
   }
   const names = job.steps.map((step) => step.name);
-  return names.some((name) => name.startsWith("Native KWin ")) &&
-    [`Prepare KDE packages ${digest}`, "Node tests", "Qt configuration", "Installer suite",
+  const tests = experimental ? "Node tests and promotion preview" : "Node tests";
+  return Boolean(jobChecks(job).versions) &&
+    [`Prepare KDE packages ${digest}`, tests, "Qt configuration", "Installer suite",
       "Terminal release", "Direct archive"].every((step) => names.includes(step));
 }
 
@@ -56,6 +58,7 @@ export async function selectTargets(rows, sha, previous, resolve = inspect) {
   const results = await Promise.allSettled(rows.map(({ image }) => resolve(image)));
   const include = [];
   const reused = [];
+  const trials = [];
   const warnings = [];
   for (const [index, row] of rows.entries()) {
     const result = results[index];
@@ -63,13 +66,18 @@ export async function selectTargets(rows, sha, previous, resolve = inspect) {
     const digest = validDigest.test(result.value) ? result.value : "";
     if (!digest) warnings.push(`Cannot resolve ${row.image}. Testing the tag directly.`);
     const job = previous?.jobs.find(({ name }) => name === row.name);
-    if (sha && previous?.run.head_sha === sha && verified(job, digest)) {
+    const reuse = sha && previous?.run.head_sha === sha && verified(job, digest, row.experimental);
+    if (reuse) {
       reused.push(job);
     } else {
       include.push({ ...row, digest });
     }
+    // Retry a missed PR even if the tests were reused. Never promote an unpinned image.
+    if (row.experimental && digest) {
+      trials.push({ ...row, digest, previousRun: reuse ? job.run_id : undefined });
+    }
   }
-  return { include, reused, warnings };
+  return { include, reused, trials, warnings };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -83,8 +91,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       console.error(`::warning::History unavailable. Retesting all targets. ${error.message}`);
     }
   }
-  const { include, reused, warnings } = await selectTargets(discovery.include, env.GITHUB_SHA, previous);
+  const { include, reused, trials, warnings } = await selectTargets(discovery.include, env.GITHUB_SHA, previous);
   for (const message of [...discovery.warnings, ...warnings]) console.error(`::warning::${message}`);
+  for (const { name, url } of discovery.retirements) {
+    console.error(`::warning::Check ${name} support dates before retiring this target. ${url}`);
+    if (env.GITHUB_STEP_SUMMARY) {
+      appendFileSync(env.GITHUB_STEP_SUMMARY, `- [${name} reached end of life](${url}). Verify vendor support dates.\n`);
+    }
+  }
   if (env.GITHUB_STEP_SUMMARY && reused.length) {
     const summary = ["### Unchanged since a passing run", ""];
     for (const job of reused) {
@@ -95,5 +109,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(`matrix=${JSON.stringify({ include })}`);
   console.log(`build=${include.length > 0}`);
   console.log(`reused=${reused.length}`);
-  console.log(`alerts=${JSON.stringify(discovery.alerts)}`);
+  console.log(`trials=${JSON.stringify(trials)}`);
 }

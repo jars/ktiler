@@ -3,17 +3,24 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { distributions, target, targets } from "../ci/distributions.mjs";
 import { plan } from "../ci/matrix.mjs";
-import { notify } from "../ci/notify.mjs";
-import { linuxDigest, selectTargets } from "../ci/weekly.mjs";
-import { jobChecks, latestChecks, recentChecks } from "../compatibility.js";
+import { linuxDigest, selectTargets } from "../ci/schedule.mjs";
+import { jobChecks, latestChecks, recentChecks, reuseLimit } from "../compatibility.js";
 import { loadCatalog, locales } from "../i18n/locales.mjs";
 import { renderHelpHtml } from "../i18n/render.mjs";
 
-test("only the Halifax Sunday schedule and manual dispatch trigger the matrix", () => {
+test("only the 8 pm Halifax daily schedule and manual dispatch trigger the matrix", () => {
   const workflow = readFileSync(new URL("../.github/workflows/compatibility.yml", import.meta.url), "utf8");
   assert.doesNotMatch(workflow, /^  (push|pull_request):/m);
-  assert.match(workflow, /cron: '17 20 \* \* 0'\s+timezone: America\/Halifax/);
+  assert.match(workflow, /cron: '0 20 \* \* \*'\s+timezone: America\/Halifax/);
   assert.match(workflow, /workflow_dispatch:/);
+  const [checks, promotion] = workflow.split("  promote:");
+  assert.doesNotMatch(checks, /: write/);
+  assert.doesNotMatch(workflow, /issues: write/);
+  assert.match(promotion, /github.event_name == 'schedule'/);
+  assert.match(promotion, /github.ref == 'refs\/heads\/master'/);
+  assert.match(promotion, /pull-requests: write/);
+  assert.match(promotion, /node ci\/promote.mjs/);
+  assert.match(checks, /node ci\/proposal.mjs[\s\S]*deploy-site.mjs --dry-run[\s\S]*ci\/run.sh ktiler-test unit/);
   assert.match(workflow, /name: Prepare KDE packages \$\{\{ matrix.digest \}\}/);
   assert.match(workflow, /if: needs.build.outputs.build == 'true'/);
   assert.equal(new Set(distributions.map(({ name }) => name)).size, distributions.length);
@@ -64,15 +71,17 @@ test("discovery tests new releases of versioned families and flags end-of-life t
     "ubuntu:99.04", "debian:99-slim", "registry.fedoraproject.org/fedora:98",
     "quay.io/fedora/fedora-kinoite:98", "registry.opensuse.org/opensuse/leap:99.2",
   ]);
-  assert.deepEqual(result.alerts.filter((a) => !a.trial).map((a) => [a.name, a.stage]), [
-    ["Debian " + targets.find((row) => row.family === "debian").version, "end of life"],
+  assert.deepEqual(result.retirements.map((row) => row.name), [
+    "Debian " + targets.find((row) => row.family === "debian").version,
   ]);
-  assert.equal(result.alerts.filter((a) => a.trial).length, 5);
-  assert.equal(result.alerts[0].stage, "beta");
+  assert.equal(candidates[0].stage, "beta");
+  assert.equal(candidates[0].name, "Ubuntu 99.04 (beta)");
   const manual = await plan("workflow_dispatch", feeds("release"));
-  assert.equal(manual.alerts[0].stage, "release");
+  const release = manual.include.find((row) => row.family === "ubuntu");
+  assert.equal(release.stage, "release");
+  assert.notEqual(release.name, candidates[0].name);
   const preview = await plan("schedule", feeds("snapshot"));
-  assert.equal(preview.alerts.some(({ name }) => name.startsWith("Ubuntu ")), false);
+  assert.equal(preview.include.some((row) => row.family === "ubuntu"), false);
 });
 
 test("malformed or offline discovery feeds leave the regular matrix intact", async () => {
@@ -81,26 +90,9 @@ test("malformed or offline discovery feeds leave the regular matrix intact", asy
     return Response.json({ result: { name: "fedora", releases: [{ name: "latest" }] } });
   });
   assert.deepEqual(result.include, distributions);
-  assert.deepEqual(result.alerts, []);
+  assert.deepEqual(result.retirements, []);
   assert.equal(result.warnings.length, 5);
   assert.ok(result.warnings.includes("offline"));
-});
-
-test("release issues are deduplicated across closed issues and pages, with a new issue for the final release", async () => {
-  const posts = [];
-  const request = async (query, issue) => {
-    if (issue) return posts.push(issue);
-    assert.match(query, /state=all/);
-    return query.endsWith("page=1") ? Array(100).fill({ title: "Other" }) : posts.slice();
-  };
-  const beta = (await plan("schedule", feeds("beta"))).alerts[0];
-  const release = (await plan("schedule", feeds("release"))).alerts[0];
-  await notify([beta], 42, request);
-  await notify([beta, release, release], 43, request);
-  assert.equal(posts.length, 2);
-  assert.match(posts[0].title, /beta/);
-  assert.match(posts[1].title, /release/);
-  assert.match(posts[1].body, /actions\/runs\/43/);
 });
 
 test("Help and README badges use the same job names as the regular matrix", () => {
@@ -227,7 +219,7 @@ test("unchanged commits reuse only identical successful images, with independent
   assert.equal(retry.warnings.length, 1);
 });
 
-test("carry results through quiet weeks without hiding failures or crossing commits", async () => {
+test("carry results through quiet days without hiding failures or crossing commits", async () => {
   const runs = [4, 3, 2, 1].map((id) => ({
     id, head_branch: "master", head_sha: id === 1 ? "old" : sha, event: "schedule",
   }));
@@ -248,4 +240,20 @@ test("carry results through quiet weeks without hiding failures or crossing comm
   assert.equal(await recentChecks(runs, getJobs, "master", "other"), null);
   const fresh = await recentChecks(runs, async () => [], "master", sha);
   assert.deepEqual(fresh.jobs, []);
+});
+
+test("Help can still show a pass on the last day the daily planner reuses it", async () => {
+  const runs = Array.from({ length: reuseLimit + 1 }, (_, i) => ({
+    id: reuseLimit + 1 - i, head_sha: sha, head_branch: "master", event: "schedule",
+  }));
+  const report = await latestChecks(async (url) => {
+    if (url.includes("/workflows/")) {
+      const count = Number(new URL(url).searchParams.get("per_page"));
+      return Response.json({ workflow_runs: runs.slice(0, count) });
+    }
+    const reused = { name: "Plan and build", conclusion: "success",
+      steps: [{ name: "Reuse unchanged results", conclusion: "success" }] };
+    return Response.json({ jobs: url.includes("/runs/1/jobs") ? [pass(distributions[0])] : [reused] });
+  });
+  assert.equal(report.jobs.find((job) => job.name === distributions[0].name)?.run_id, 1);
 });

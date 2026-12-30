@@ -61,9 +61,16 @@ async function lifecycle(family, fetchUrl) {
   return changes;
 }
 
+// A final image must earn its own pass even if the beta used the same tag.
+export function trialTarget(release) {
+  const row = target(release, true);
+  if (release.stage === "beta") row.name += " (beta)";
+  return { ...row, family: release.family, version: release.version, stage: release.stage, url: release.url };
+}
+
 export async function plan(event, fetchUrl = get) {
   const include = [...distributions];
-  const alerts = [];
+  const retirements = [];
   const warnings = [];
   if (event === "schedule" || event === "workflow_dispatch") {
     const feeds = [kubuntuReleases(fetchUrl), ...["debian", "ubuntu", "fedora", "opensuse"].map((family) => lifecycle(family, fetchUrl))];
@@ -73,22 +80,21 @@ export async function plan(event, fetchUrl = get) {
         continue;
       }
       for (const release of result.value) {
-        const { stage, url } = release;
-        const candidate = target(release, true);
-        const { name } = candidate;
-        const trial = stage !== "end of life";
-        if (alerts.some((alert) => alert.name === name && alert.stage === stage)) continue;
-        if (trial) include.push(candidate);
-        alerts.push({ name, stage, url, trial });
+        if (release.stage === "end of life") {
+          retirements.push({ name: target(release).name, url: release.url });
+        } else {
+          const candidate = trialTarget(release);
+          if (!include.some((row) => row.image === candidate.image)) include.push(candidate);
+        }
       }
     }
   }
-  return { include, alerts, warnings };
+  return { include, retirements, warnings };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { include, alerts, warnings } = await plan(process.env.GITHUB_EVENT_NAME);
+  const { include, retirements, warnings } = await plan(process.env.GITHUB_EVENT_NAME);
   for (const message of warnings) console.error(`::warning::Release discovery failed. ${message}`);
   console.log(`matrix=${JSON.stringify({ include })}`);
-  console.log(`alerts=${JSON.stringify(alerts)}`);
+  console.log(`retirements=${JSON.stringify(retirements)}`);
 }

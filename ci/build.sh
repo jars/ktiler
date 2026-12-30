@@ -1,6 +1,6 @@
 #!/bin/sh
 # Run from the checkout root. The optional digest pins the image selected
-# by the weekly planner, even if the registry retags it before this build.
+# by the daily planner, even if the registry retags it before this build.
 set -eu
 image=$1
 recipe=$2
