@@ -2,7 +2,7 @@ name: Plasma compatibility
 on:
   pull_request:
   push:
-    branches: [master]
+    branches: [master, feature/distro-compatibility]
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:
