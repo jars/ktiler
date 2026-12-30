@@ -72,15 +72,14 @@
     ]
   },
   "help": {
-    "title": "ktiler 도움말: KDE Plasma 호환성, 설정 및 단축키",
-    "description": "사용 중인 KDE Plasma 데스크톱에서 ktiler를 실행할 수 있는지 확인하고, 설정을 마친 뒤 창 이동, 레이아웃 전환 및 일시 정지 단축키를 익혀 보세요.",
+    "title": "ktiler 도움말 – KDE Plasma 호환성 및 단축키",
+    "description": "사용 중인 KDE Plasma 데스크톱에서 ktiler를 실행할 수 있는지 확인하고 창 이동, 레이아웃 전환 및 일시 정지 단축키를 익혀 보세요.",
     "schemaHeadline": "ktiler 도움말",
-    "schemaDescription": "KDE Plasma용 ktiler의 호환성, 설정, 키보드 단축키, 레이아웃 및 크기 조절 안내.",
+    "schemaDescription": "KDE Plasma용 ktiler의 호환성, 키보드 단축키, 레이아웃 및 크기 조절 안내.",
     "h1": "ktiler 도움말",
     "onThisPageLabel": "이 페이지 목차",
     "toc": {
       "compatibility": "호환성",
-      "setup": "설정",
       "shortcuts": "단축키",
       "layouts": "레이아웃",
       "gaps": "간격",
@@ -91,40 +90,26 @@
       "title": "KDE Plasma 호환성",
       "leadHtml": "<strong>ktiler는 Wayland 세션의 KDE Plasma 6.3 이상이 필요합니다.</strong> Plasma 5와 X11 세션은 지원하지 않습니다.",
       "checks": {
-        "coverage": "개발자는 Kubuntu 26.04 LTS 데스크톱에서 ktiler를 사용합니다. 나머지 배포판은 Plasma와 Wayland 지원 여부를 기준으로 목록에 포함했습니다.",
-        "summary": "GitHub에서 최신 테스트 결과 보기",
+        "heading": "배포판별 테스트",
         "scope": "각 배포판의 KDE 패키지를 컨테이너에서 실행하여 Wayland 기반 KWin의 창 타일링 기능과 두 가지 설치 방법을 확인합니다. 전체 데스크톱 세션은 테스트 범위에 포함되지 않습니다.",
+        "info": "{name} 참고 사항",
+        "notes": {
+          "kubuntu": "개발자는 Kubuntu 26.04 LTS에서 ktiler를 사용합니다. 이 버전에는 Plasma 6.6이 포함되며 기본 세션은 Wayland입니다. Kubuntu 24.04 LTS는 Plasma 5.27을 사용하므로 ktiler를 실행할 수 없습니다.",
+          "ubuntu": "Kubuntu는 KDE Plasma를 사용하는 Ubuntu 버전입니다.",
+          "fedora": "현재 지원되는 Fedora KDE Plasma Desktop 또는 Kinoite 릴리스를 사용하세요. Fedora Workstation은 다른 데스크톱 환경을 사용합니다.",
+          "neon": "최신 상태로 업데이트된 User Edition을 사용하세요. Neon은 Ubuntu LTS 기반과 별도로 Plasma를 업데이트합니다.",
+          "selectPlasma": "설치 시 KDE Plasma를 선택하세요.",
+          "rolling": "최신 상태로 업데이트된 KDE Plasma 환경을 사용하세요."
+        },
         "loading": "결과 불러오는 중…",
         "passed": "통과",
         "failed": "실패",
         "unavailable": "결과 없음"
       },
-      "releasesHeading": "요구 사항을 충족하는 배포판",
-      "releasesHtml": [
-        "<strong>Kubuntu 26.04 LTS 이상:</strong> 26.04 LTS는 Plasma 6.6을 포함하며 기본으로 Wayland를 사용합니다. Kubuntu 24.04 LTS는 Plasma 5.27이므로 지원되지 않습니다.",
-        "<strong>Fedora KDE Plasma Desktop 또는 Kinoite:</strong> 현재 지원되는 릴리스를 사용하세요. Fedora Workstation이 아닌 KDE 에디션입니다.",
-        "<strong>KDE neon:</strong> 최신 상태로 업데이트된 User Edition을 사용하세요. Neon은 Ubuntu LTS 기반과 별도로 Plasma를 업데이트합니다.",
-        "<strong>openSUSE Leap 16.0 이상:</strong> 설치 시 KDE Plasma를 선택하세요. Leap 16.0은 Wayland 세션과 함께 Plasma 6.4를 제공합니다.",
-        "<strong>Debian 13 이상:</strong> 설치 시 KDE Plasma를 선택하세요. Debian 13은 Plasma 6.3을 제공합니다.",
-        "<strong>openSUSE Tumbleweed 또는 Arch Linux:</strong> 최신 상태로 업데이트된 KDE Plasma 환경을 사용하세요."
-      ],
-      "checkHeading": "시스템 확인하기",
+      "checkSummary": "어떻게 확인하나요?",
       "checkGuiHtml": "시스템 설정에서 <strong>이 시스템 정보</strong>를 검색해 <strong>KDE Plasma 버전: 6.3 이상</strong>과 <strong>그래픽 플랫폼: Wayland</strong>를 확인하세요.",
-      "checkCliIntro": "또는 데스크톱 세션의 터미널에서 다음 명령을 실행하세요:",
-      "checkCliOutroHtml": "첫 줄에는 배포판 이름이 표시되며, 나머지 두 줄에 Plasma 6.3 이상과 <code>Session: wayland</code>가 나타나야 합니다.",
+      "checkCliHtml": "터미널에서 다음 명령을 실행하면 버전 6.3 이상과 <code>wayland</code>가 표시되어야 합니다.",
       "nextLinksHtml": "<a href=\"{installHref}\">설치 단계 보기</a> 또는 <a href=\"{simulatorHref}\">브라우저 시뮬레이터 체험하기</a>. 시뮬레이터는 KDE가 필요 없으며 데스크톱 설정을 변경하지 않습니다."
-    },
-    "setup": {
-      "title": "설정 마무리",
-      "paragraphsHtml": [
-        "터미널 설치 프로그램은 알려진 자동 타일러와 전역 단축키 충돌을 점검한 뒤 ktiler를 활성화합니다. 활성화 시 열려 있는 창이 재배치될 수 있으며, 사용자 승인 없이 다른 타일러를 끄거나 단축키를 삭제하지 않습니다.",
-        "설치 중 <a href=\"#window-gap\">창 간격과 화면 가장자리 간격</a>을 묻습니다. 표시된 값을 유지하려면 <strong>Enter</strong>를 누르세요.",
-        "<strong>업데이트 방법:</strong> 작업을 저장하고 <a href=\"{installHref}\">터미널 설치 명령</a>을 다시 실행합니다. ktiler가 실행 중이면 <strong>Enter</strong>로 업그레이드를 진행하거나 <strong>N</strong>으로 변경 없이 종료할 수 있습니다. 설치 프로그램은 파일을 백업한 뒤 ktiler를 잠시 비활성화했다가 다시 활성화합니다. 다시 불러오면 세션 전용 레이아웃이 초기화되고 열린 창이 이동할 수 있습니다.",
-        "ktiler가 중지된 후 취소하거나 업데이트에 실패하면 이전 버전을 복원하고 재시작을 시도합니다. 복구에 실패하면 <strong>KWin 스크립트</strong>와 터미널에 출력된 백업 경로를 확인하세요.",
-        "<strong>설정이 중단된 경우:</strong> <strong>KWin 스크립트</strong> 또는 <strong>데스크톱 효과</strong>에서 다른 자동 타일러를 비활성화하세요. 단축키 충돌이 있으면 <strong>ktiler Settings → Shortcuts</strong> 또는 <strong>시스템 설정 → 단축키</strong>에서 변경합니다. KDE 기본 창 스냅과 타일 편집기는 별도의 자동 타일러가 아닙니다.",
-        "<strong>수동 활성화:</strong> <strong>시스템 설정 → KWin 스크립트</strong>를 열고 <strong>ktiler</strong>에 체크한 뒤 <strong>적용</strong>을 클릭하세요. <strong>파일에서 설치…</strong> 이후에도 이 단계가 필요합니다. 목록에 보이지 않으면 시스템 설정을 닫았다가 다시 여세요.",
-        "<strong>시스템 트레이:</strong> PyGObject와 Gio가 포함된 Python 3가 설치되어 있으면 터미널 설치 프로그램이 트레이 아이콘을 추가합니다. 클릭해 타일링을 일시 정지하거나 재개할 수 있습니다. 시스템 설정에서 ktiler가 꺼져 있으면 회색 아이콘 클릭 시 <strong>KWin 스크립트</strong>가 열립니다. 단독 <code>.kwinscript</code> 파일에는 트레이 아이콘이 포함되지 않습니다."
-      ]
     },
     "shortcuts": {
       "title": "단축키",
@@ -291,7 +276,7 @@
     "compatTitle": "호환성 확인",
     "compatDesc": "지원 배포판 및 Plasma 버전·세션 유형 확인 방법.",
     "helpTitle": "도움말 가이드 읽기",
-    "helpDesc": "설정, 키보드 단축키, 레이아웃, 크기 조절 및 타일링 일시 정지·비활성화 안내.",
+    "helpDesc": "키보드 단축키, 레이아웃, 크기 조절 및 타일링 일시 정지·비활성화 안내.",
     "simulatorTitle": "브라우저 시뮬레이터 체험",
     "simulatorDesc": "ktiler를 설치하지 않고 타일링과 창 이동을 연습해 보세요.",
     "sourceHeading": "소스 코드 및 지원",

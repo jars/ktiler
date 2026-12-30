@@ -64,7 +64,9 @@ export function jobChecks(job) {
 
 async function showChecks(panel) {
   const message = panel.querySelector('[role="status"]');
+  const grid = panel.querySelector(".compatibility-jobs");
   const labels = panel.dataset;
+  grid.setAttribute("aria-busy", "true");
   message.textContent = labels.loading;
   try {
     const run = await latestChecks();
@@ -78,7 +80,7 @@ async function showChecks(panel) {
       if (Number.isSafeInteger(job?.id)) card.querySelector("a").href = `${runs}/${job.run_id}/job/${job.id}`;
       if (!job) card.querySelector("dl").remove();
       const tested = job?.started_at && new Date(job.started_at).toLocaleDateString(document.documentElement.lang, { dateStyle: "medium" });
-      card.querySelector("[data-versions]").textContent = [checks.versions, tested].filter(Boolean).join(" · ");
+      card.querySelector("[data-versions]").textContent = [checks.versions, tested].filter(Boolean).join("\n");
       for (const result of card.querySelectorAll("[data-check]")) {
         result.dataset.result = checks[result.dataset.check];
         result.textContent = labels[result.dataset.result];
@@ -87,13 +89,13 @@ async function showChecks(panel) {
   } catch {
     // The static workflow links still work without API access.
     message.textContent = labels.unavailable;
+    grid.removeAttribute("aria-busy");
+    return;
   }
+  grid.setAttribute("aria-busy", "false");
 }
 
 if (typeof document !== "undefined") {
   const panel = document.querySelector("#compatibility-checks");
-  // No requests to GitHub until someone asks for results.
-  panel?.addEventListener("toggle", () => {
-    if (panel.open) showChecks(panel);
-  }, { once: true });
+  if (panel) showChecks(panel);
 }

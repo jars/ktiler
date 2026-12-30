@@ -72,15 +72,14 @@
     ]
   },
   "help": {
-    "title": "Ajuda do ktiler: Compatibilidade com KDE Plasma, configuração e atalhos",
-    "description": "Verifique se o seu desktop KDE Plasma suporta o ktiler, conclua a configuração e aprenda os atalhos para mover janelas, alternar layouts e pausar o mosaico.",
+    "title": "Ajuda do ktiler – Compatibilidade com KDE Plasma e atalhos",
+    "description": "Verifique se o seu desktop KDE Plasma suporta o ktiler e aprenda os atalhos para mover janelas, alternar layouts e pausar o mosaico.",
     "schemaHeadline": "Ajuda do ktiler",
-    "schemaDescription": "Compatibilidade, configuração, atalhos de teclado, layouts e redimensionamento do ktiler no KDE Plasma.",
+    "schemaDescription": "Compatibilidade, atalhos de teclado, layouts e redimensionamento do ktiler no KDE Plasma.",
     "h1": "Ajuda do ktiler",
     "onThisPageLabel": "Nesta página",
     "toc": {
       "compatibility": "Compatibilidade",
-      "setup": "Configuração",
       "shortcuts": "Atalhos",
       "layouts": "Layouts",
       "gaps": "Espaçamentos",
@@ -91,40 +90,26 @@
       "title": "Compatibilidade com KDE Plasma",
       "leadHtml": "<strong>O ktiler requer KDE Plasma 6.3 ou superior em uma sessão Wayland.</strong> Plasma 5 e sessões X11 não são suportados.",
       "checks": {
-        "coverage": "O desenvolvedor usa o ktiler em um computador com Kubuntu 26.04 LTS. As demais opções se baseiam no suporte de cada distribuição ao Plasma e ao Wayland.",
-        "summary": "Mostrar os resultados mais recentes dos testes no GitHub",
+        "heading": "Testes por distribuição",
         "scope": "Os testes usam os pacotes do KDE de cada distribuição em um contêiner. Eles verificam a organização das janelas em mosaico no KWin com Wayland e os dois métodos de instalação. Não abrangem sessões completas da área de trabalho.",
+        "info": "Observações sobre {name}",
+        "notes": {
+          "kubuntu": "O desenvolvedor usa o ktiler no Kubuntu 26.04 LTS, que traz o Plasma 6.6 com Wayland por padrão. O Kubuntu 24.04 LTS traz o Plasma 5.27 e não é compatível com o ktiler.",
+          "ubuntu": "O Kubuntu é a edição do Ubuntu com o KDE Plasma.",
+          "fedora": "Use uma versão com suporte ativo do Fedora KDE Plasma Desktop ou do Kinoite. O Fedora Workstation usa outro ambiente de trabalho.",
+          "neon": "Use a User Edition totalmente atualizada. O neon atualiza o Plasma independentemente da base Ubuntu LTS.",
+          "selectPlasma": "Selecione KDE Plasma durante a instalação.",
+          "rolling": "Use uma instalação do KDE Plasma totalmente atualizada."
+        },
         "loading": "Carregando resultados…",
         "passed": "Passou",
         "failed": "Falhou",
         "unavailable": "Sem resultado"
       },
-      "releasesHeading": "Quais distribuições atendem aos requisitos?",
-      "releasesHtml": [
-        "<strong>Kubuntu 26.04 LTS ou superior:</strong> A versão 26.04 LTS traz o Plasma 6.6 com Wayland por padrão. O Kubuntu 24.04 LTS usa o Plasma 5.27 e não atende ao requisito.",
-        "<strong>Fedora KDE Plasma Desktop ou Kinoite:</strong> Use uma versão atualmente suportada. Estas são as edições KDE, não o Fedora Workstation.",
-        "<strong>KDE neon:</strong> Use a User Edition totalmente atualizada. O neon atualiza o Plasma independentemente da base Ubuntu LTS.",
-        "<strong>openSUSE Leap 16.0 ou superior:</strong> Selecione KDE Plasma durante a instalação. O Leap 16.0 traz Plasma 6.4 com sessão Wayland.",
-        "<strong>Debian 13 ou superior:</strong> Selecione KDE Plasma durante a instalação. O Debian 13 traz o Plasma 6.3.",
-        "<strong>openSUSE Tumbleweed ou Arch Linux:</strong> Use uma instalação do KDE Plasma totalmente atualizada."
-      ],
-      "checkHeading": "Verifique seu sistema",
+      "checkSummary": "Como verificar?",
       "checkGuiHtml": "Pesquise por <strong>Sobre este sistema</strong> nas Configurações do sistema. Procure por <strong>Versão do KDE Plasma: 6.3 ou superior</strong> e <strong>Plataforma gráfica: Wayland</strong>.",
-      "checkCliIntro": "Ou execute estes comandos em um terminal dentro da sua sessão de desktop:",
-      "checkCliOutroHtml": "A primeira linha identifica sua distribuição. As outras duas devem mostrar Plasma 6.3 ou superior e <code>Session: wayland</code>.",
+      "checkCliHtml": "No terminal, estes comandos devem mostrar a versão 6.3 ou superior e <code>wayland</code>.",
       "nextLinksHtml": "<a href=\"{installHref}\">Ver passos de instalação</a> ou <a href=\"{simulatorHref}\">testar o simulador no navegador</a>. O simulador não exige KDE e não altera sua área de trabalho."
-    },
-    "setup": {
-      "title": "Concluir a configuração",
-      "paragraphsHtml": [
-        "O instalador de terminal ativa o ktiler após verificar outros organizadores automáticos conhecidos e conflitos de atalhos globais. Ativar o ktiler pode reorganizar janelas abertas. O instalador não desativa outro tiler nem remove atalhos sem a sua aprovação.",
-        "O instalador pergunta sobre os <a href=\"#window-gap\">espaçamentos entre janelas e bordas da tela</a>. Pressione <strong>Enter</strong> para manter cada valor exibido.",
-        "<strong>Para atualizar:</strong> Salve seu trabalho e execute novamente o <a href=\"{installHref}\">comando de instalação no terminal</a>. Se o ktiler estiver rodando, pressione <strong>Enter</strong> para aprovar a atualização ou <strong>N</strong> para mantê-lo sem alterações. O instalador faz backup dos seus arquivos, desativa o ktiler temporariamente e o reativa ao final. Recarregar redefine layouts da sessão e pode mover janelas abertas.",
-        "Se você cancelar ou a atualização falhar depois que o ktiler parar, o instalador tenta restaurar e reiniciar a versão anterior. Se a recuperação falhar, verifique <strong>Scripts do KWin</strong> e o caminho do backup exibido no terminal.",
-        "<strong>Se a configuração parar:</strong> Desative outros organizadores automáticos em <strong>Scripts do KWin</strong> ou <strong>Efeitos da área de trabalho</strong>. Em caso de conflito de atalho, altere a combinação em <strong>ktiler Settings → Shortcuts</strong> ou <strong>Configurações do sistema → Atalhos</strong>. O ajuste de janelas e o editor de mosaicos nativos do KDE não são tilers automáticos separados.",
-        "<strong>Para ativar manualmente:</strong> Abra <strong>Configurações do sistema → Scripts do KWin</strong>, marque <strong>ktiler</strong> e clique em <strong>Aplicar</strong>. Esse passo também é necessário após <strong>Instalar de um arquivo…</strong>. Se o ktiler não aparecer na lista, feche e reabra as Configurações do sistema.",
-        "<strong>Bandeja do sistema:</strong> O instalador de terminal adiciona um ícone na bandeja quando Python 3 com PyGObject e Gio está disponível. Clique nele para pausar ou retomar o mosaico. Se o ktiler estiver desativado nas Configurações do sistema, o ícone esmaecido abre <strong>Scripts do KWin</strong>. O arquivo <code>.kwinscript</code> avulso não instala o ícone na bandeja."
-      ]
     },
     "shortcuts": {
       "title": "Atalhos",
@@ -291,7 +276,7 @@
     "compatTitle": "Verificar compatibilidade",
     "compatDesc": "Distribuições suportadas e como verificar sua versão do Plasma e tipo de sessão.",
     "helpTitle": "Ler o guia de ajuda",
-    "helpDesc": "Configuração, atalhos de teclado, layouts, redimensionamento e como pausar ou desativar o mosaico.",
+    "helpDesc": "Atalhos de teclado, layouts, redimensionamento e como pausar ou desativar o mosaico.",
     "simulatorTitle": "Testar o simulador no navegador",
     "simulatorDesc": "Pratique o mosaico e o movimento de janelas sem instalar o ktiler.",
     "sourceHeading": "Código-fonte e suporte",

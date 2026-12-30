@@ -72,15 +72,14 @@
     ]
   },
   "help": {
-    "title": "ktiler ヘルプ：KDE Plasma 互換性・セットアップ・ショートカット",
-    "description": "お使いの KDE Plasma デスクトップで ktiler が動作するか確認し、セットアップを完了して、ウィンドウ移動・レイアウト切替・一時停止のショートカットを学べます。",
+    "title": "ktiler ヘルプ – KDE Plasma の互換性とショートカット",
+    "description": "お使いの KDE Plasma デスクトップで ktiler が動作するか確認し、ウィンドウ移動・レイアウト切替・一時停止のショートカットを学べます。",
     "schemaHeadline": "ktiler ヘルプ",
-    "schemaDescription": "KDE Plasma における ktiler の互換性、セットアップ、キーボードショートカット、レイアウト、リサイズの解説。",
+    "schemaDescription": "KDE Plasma における ktiler の互換性、キーボードショートカット、レイアウト、リサイズの解説。",
     "h1": "ktiler ヘルプ",
     "onThisPageLabel": "ページ内目次",
     "toc": {
       "compatibility": "互換性",
-      "setup": "セットアップ",
       "shortcuts": "ショートカット",
       "layouts": "レイアウト",
       "gaps": "余白（ギャップ）",
@@ -91,40 +90,26 @@
       "title": "KDE Plasma 互換性",
       "leadHtml": "<strong>ktiler には Wayland セッション上の KDE Plasma 6.3 以降が必要です。</strong>Plasma 5 および X11 セッションはサポートされていません。",
       "checks": {
-        "coverage": "開発者は Kubuntu 26.04 LTS のデスクトップで ktiler を使用しています。その他のディストリビューションは Plasma と Wayland の対応状況に基づいて掲載しています。",
-        "summary": "GitHub の最新テスト結果を表示",
+        "heading": "ディストリビューション別のテスト結果",
         "scope": "各ディストリビューションの KDE パッケージをコンテナ内で実行し、Wayland 上の KWin でのウィンドウのタイル配置と 2 通りのインストール方法を検証します。デスクトップセッション全体はテストの対象外です。",
+        "info": "{name} の補足情報",
+        "notes": {
+          "kubuntu": "開発者は Kubuntu 26.04 LTS で ktiler を使用しています。このバージョンは Plasma 6.6 を搭載し、デフォルトで Wayland を使用します。Kubuntu 24.04 LTS は Plasma 5.27 のため ktiler を実行できません。",
+          "ubuntu": "Kubuntu は KDE Plasma を採用した Ubuntu のフレーバーです。",
+          "fedora": "サポート期間内の Fedora KDE Plasma Desktop または Kinoite を使用してください。Fedora Workstation は別のデスクトップ環境を使用します。",
+          "neon": "最新まで更新された User Edition を使用してください。Neon は Ubuntu LTS ベースとは独立して Plasma を更新します。",
+          "selectPlasma": "インストール時に KDE Plasma を選択してください。",
+          "rolling": "最新まで更新された KDE Plasma 環境を使用してください。"
+        },
         "loading": "結果を読み込んでいます…",
         "passed": "成功",
         "failed": "失敗",
         "unavailable": "結果なし"
       },
-      "releasesHeading": "要件を満たすディストリビューション",
-      "releasesHtml": [
-        "<strong>Kubuntu 26.04 LTS 以降：</strong>26.04 LTS は Plasma 6.6 を搭載し、デフォルトで Wayland を使用します。Kubuntu 24.04 LTS は Plasma 5.27 のため非対応です。",
-        "<strong>Fedora KDE Plasma Desktop または Kinoite：</strong>現在サポート中のリリースを使用してください。Fedora Workstation ではなく KDE エディションです。",
-        "<strong>KDE neon：</strong>最新まで更新された User Edition を使用してください。Neon は Ubuntu LTS ベースとは独立して Plasma を更新します。",
-        "<strong>openSUSE Leap 16.0 以降：</strong>インストール時に KDE Plasma を選択してください。Leap 16.0 は Wayland セッション対応の Plasma 6.4 を搭載しています。",
-        "<strong>Debian 13 以降：</strong>インストール時に KDE Plasma を選択してください。Debian 13 は Plasma 6.3 を搭載しています。",
-        "<strong>openSUSE Tumbleweed または Arch Linux：</strong>最新まで更新された KDE Plasma 環境を使用してください。"
-      ],
-      "checkHeading": "システムを確認する",
+      "checkSummary": "どうやって確認できますか？",
       "checkGuiHtml": "システム設定で <strong>このシステムについて</strong> を検索し、<strong>KDE Plasma のバージョン：6.3 以降</strong> および <strong>グラフィックプラットフォーム：Wayland</strong> になっていることを確認してください。",
-      "checkCliIntro": "または、デスクトップセッション内のターミナルで次のコマンドを実行します：",
-      "checkCliOutroHtml": "1 行目にディストリビューションが表示され、残りの 2 行に Plasma 6.3 以降および <code>Session: wayland</code> と表示されれば対応しています。",
+      "checkCliHtml": "ターミナルで次のコマンドを実行し、バージョンが 6.3 以降で、<code>wayland</code> と表示されることを確認してください。",
       "nextLinksHtml": "<a href=\"{installHref}\">インストール手順を見る</a>か、<a href=\"{simulatorHref}\">ブラウザシミュレーターを試す</a>ことができます。シミュレーターは KDE 不要でデスクトップを変更しません。"
-    },
-    "setup": {
-      "title": "セットアップを完了する",
-      "paragraphsHtml": [
-        "ターミナルインストーラーは既知の自動タイラーやグローバルショートカットの競合を確認したうえで ktiler を有効にします。有効化すると開いているウィンドウが再配置される場合があります。ユーザーの許可なく他のタイラーを無効化したりショートカットを削除したりすることはありません。",
-        "インストール中に<a href=\"#window-gap\">ウィンドウ間および画面端の余白</a>を尋ねられます。表示された値をそのまま使う場合は <strong>Enter</strong> を押してください。",
-        "<strong>更新するには：</strong>作業を保存してから<a href=\"{installHref}\">ターミナルインストールコマンド</a>をもう一度実行します。ktiler が動作中の場合は <strong>Enter</strong> で更新を承認するか、<strong>N</strong> で変更せずに終了できます。インストーラーはファイルをバックアップし、ktiler を一時無効化した後に再有効化します。再読み込み時にセッション固有のレイアウトはリセットされ、ウィンドウが移動する場合があります。",
-        "ktiler の停止後にキャンセルした場合や更新が失敗した場合、インストーラーは以前のバージョンの復元と再起動を試みます。復元に失敗した場合は <strong>KWin スクリプト</strong> とターミナルに表示されたバックアップ先を確認してください。",
-        "<strong>セットアップが停止した場合：</strong><strong>KWin スクリプト</strong> または <strong>デスクトップ効果</strong> で他の自動タイラーを無効化してください。ショートカット競合がある場合は <strong>ktiler Settings → Shortcuts</strong> または <strong>システム設定 → ショートカット</strong> で割り当てを変更します。KDE 標準のスナップ機能やタイルエディターは競合する自動タイラーではありません。",
-        "<strong>手動で有効にするには：</strong><strong>システム設定 → KWin スクリプト</strong> を開き、<strong>ktiler</strong> にチェックを入れて <strong>適用</strong> をクリックします。<strong>ファイルからインストール…</strong> の後にもこの手順が必要です。一覧に表示されない場合はシステム設定を一度閉じて開き直してください。",
-        "<strong>システムトレイ：</strong>PyGObject と Gio を含む Python 3 が利用可能な場合、ターミナルインストーラーがトレイアイコンを追加します。クリックでタイリングの一時停止・再開ができます。システム設定で ktiler が無効の場合、グレー表示のアイコンをクリックすると <strong>KWin スクリプト</strong> が開きます。単体の <code>.kwinscript</code> ファイルではトレイアイコンは追加されません。"
-      ]
     },
     "shortcuts": {
       "title": "ショートカット",
@@ -291,7 +276,7 @@
     "compatTitle": "互換性を確認",
     "compatDesc": "対応ディストリビューションと Plasma バージョン・セッション種別の確認方法。",
     "helpTitle": "ヘルプガイドを読む",
-    "helpDesc": "セットアップ、キーボードショートカット、レイアウト、リサイズ、一時停止・無効化の手順。",
+    "helpDesc": "キーボードショートカット、レイアウト、リサイズ、一時停止・無効化の手順。",
     "simulatorTitle": "ブラウザシミュレーターを試す",
     "simulatorDesc": "ktiler をインストールせずにタイリングやウィンドウ移動を体験。",
     "sourceHeading": "ソースコードとサポート",

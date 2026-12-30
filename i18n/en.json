@@ -72,15 +72,14 @@
     ]
   },
   "help": {
-    "title": "ktiler Help: KDE Plasma Compatibility, Setup & Shortcuts",
-    "description": "Check whether your KDE Plasma desktop can run ktiler, finish setup, and learn the shortcuts for moving windows, switching layouts, and pausing tiling.",
+    "title": "ktiler Help – KDE Plasma Compatibility & Shortcuts",
+    "description": "Check whether your KDE Plasma desktop can run ktiler and learn the shortcuts for moving windows, switching layouts, and pausing tiling.",
     "schemaHeadline": "ktiler help",
-    "schemaDescription": "Compatibility, setup, keyboard shortcuts, layouts, and resizing for ktiler on KDE Plasma.",
+    "schemaDescription": "Compatibility, keyboard shortcuts, layouts, and resizing for ktiler on KDE Plasma.",
     "h1": "ktiler help",
     "onThisPageLabel": "On this page",
     "toc": {
       "compatibility": "Compatibility",
-      "setup": "Setup",
       "shortcuts": "Shortcuts",
       "layouts": "Layouts",
       "gaps": "Gaps",
@@ -91,40 +90,26 @@
       "title": "KDE Plasma compatibility",
       "leadHtml": "<strong>ktiler requires KDE Plasma 6.3 or newer in a Wayland session.</strong> Plasma 5 and X11 sessions aren’t supported.",
       "checks": {
-        "coverage": "The maintainer uses ktiler on a Kubuntu 26.04 LTS desktop. The other entries are based on their Plasma and Wayland support.",
-        "summary": "Show the latest test results from GitHub",
+        "heading": "Distribution tests",
         "scope": "These checks run each distribution’s KDE packages in a container. They test window tiling in KWin on Wayland and both installation methods. Full desktop sessions are outside their scope.",
+        "info": "Notes for {name}",
+        "notes": {
+          "kubuntu": "The maintainer uses ktiler on Kubuntu 26.04 LTS, which ships Plasma 6.6 and defaults to Wayland. Kubuntu 24.04 LTS ships Plasma 5.27 and can’t run ktiler.",
+          "ubuntu": "Kubuntu is the Ubuntu edition with KDE Plasma.",
+          "fedora": "Use a supported release of Fedora KDE Plasma Desktop or Kinoite. Fedora Workstation uses a different desktop.",
+          "neon": "Use the fully updated User Edition. Neon updates Plasma independently of its Ubuntu LTS base.",
+          "selectPlasma": "Select KDE Plasma during installation.",
+          "rolling": "Use a fully updated KDE Plasma installation."
+        },
         "loading": "Loading results…",
         "passed": "Passed",
         "failed": "Failed",
         "unavailable": "No result"
       },
-      "releasesHeading": "Which releases meet the requirements?",
-      "releasesHtml": [
-        "<strong>Kubuntu 26.04 LTS or newer:</strong> 26.04 LTS ships Plasma 6.6 and uses Wayland by default. Kubuntu 24.04 LTS ships Plasma 5.27 and doesn’t meet the requirement.",
-        "<strong>Fedora KDE Plasma Desktop or Kinoite:</strong> Use a currently supported release. These are the KDE editions, not Fedora Workstation.",
-        "<strong>KDE neon:</strong> Use the fully updated User Edition. Neon updates Plasma independently of its Ubuntu LTS base.",
-        "<strong>openSUSE Leap 16.0 or newer:</strong> Select KDE Plasma during installation. Leap 16.0 ships Plasma 6.4 with a Wayland session.",
-        "<strong>Debian 13 or newer:</strong> Select KDE Plasma during installation. Debian 13 ships Plasma 6.3.",
-        "<strong>openSUSE Tumbleweed or Arch Linux:</strong> Use a fully updated KDE Plasma installation."
-      ],
-      "checkHeading": "Check your system",
+      "checkSummary": "How do I check?",
       "checkGuiHtml": "Search for <strong>About this System</strong> in System Settings. Look for <strong>KDE Plasma Version: 6.3 or newer</strong> and <strong>Graphics Platform: Wayland</strong>.",
-      "checkCliIntro": "Or run these commands in a terminal in your desktop session:",
-      "checkCliOutroHtml": "The first line identifies your distribution. The other two should show Plasma 6.3 or newer and <code>Session: wayland</code>.",
+      "checkCliHtml": "In a terminal, these commands should show version 6.3 or newer and <code>wayland</code>.",
       "nextLinksHtml": "<a href=\"{installHref}\">See installation steps</a> or <a href=\"{simulatorHref}\">try the browser simulator</a>. The simulator doesn’t require KDE and won’t change your desktop."
-    },
-    "setup": {
-      "title": "Finish setup",
-      "paragraphsHtml": [
-        "The terminal installer enables ktiler after checking for known auto-tilers and conflicting global shortcuts. Enabling ktiler can rearrange open windows. The installer won’t turn off another tiler or remove a shortcut without your approval.",
-        "The installer asks about <a href=\"#window-gap\">window and display edge gaps</a>. Press <strong>Enter</strong> to keep each displayed value.",
-        "<strong>To update:</strong> Save your work and run the <a href=\"{installHref}\">terminal install command</a> again. If ktiler is running, press <strong>Enter</strong> to approve the upgrade or <strong>N</strong> to leave it running unchanged. The installer backs up your files, temporarily disables ktiler, and re-enables it after setup. Reloading resets session-only layouts and may move open windows.",
-        "If you cancel or the upgrade fails after ktiler stops, the installer tries to restore and restart the previous version. If recovery fails, check <strong>KWin Scripts</strong> and the backup location printed in the terminal.",
-        "<strong>If setup stops:</strong> Disable other auto-tilers in <strong>KWin Scripts</strong> or <strong>Desktop Effects</strong>. For a shortcut conflict, change the binding in <strong>ktiler Settings → Shortcuts</strong> or <strong>System Settings → Shortcuts</strong>. KDE’s built-in snapping and tile editor aren’t separate auto-tilers.",
-        "<strong>To enable manually:</strong> Open <strong>System Settings → KWin Scripts</strong>, tick <strong>ktiler</strong>, and click <strong>Apply</strong>. This step is also required after <strong>Install from File</strong>. If ktiler isn’t listed, close and reopen System Settings.",
-        "<strong>System tray:</strong> The terminal installer adds a tray icon when Python 3 with PyGObject and Gio is available. Click it to pause or resume tiling. If ktiler is disabled in System Settings, the greyed-out icon opens <strong>KWin Scripts</strong> instead. The standalone <code>.kwinscript</code> doesn’t install the tray icon."
-      ]
     },
     "shortcuts": {
       "title": "Shortcuts",
@@ -291,7 +276,7 @@
     "compatTitle": "Check compatibility",
     "compatDesc": "Supported setups and how to check your Plasma version and session type.",
     "helpTitle": "Read the help guide",
-    "helpDesc": "Setup, keyboard shortcuts, layouts, resizing, and how to pause or disable tiling.",
+    "helpDesc": "Keyboard shortcuts, layouts, resizing, and how to pause or disable tiling.",
     "simulatorTitle": "Try the browser simulator",
     "simulatorDesc": "Practice tiling and moving windows without installing ktiler.",
     "sourceHeading": "Source and support",

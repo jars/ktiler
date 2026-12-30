@@ -72,15 +72,14 @@
     ]
   },
   "help": {
-    "title": "Pomoc ktiler: Zgodność z KDE Plasma, konfiguracja i skróty",
-    "description": "Sprawdź, czy Twój pulpit KDE Plasma obsługuje ktiler, dokończ konfigurację i poznaj skróty do przenoszenia okien, zmiany układów oraz wstrzymywania kafelkowania.",
+    "title": "Pomoc ktiler – Zgodność z KDE Plasma i skróty",
+    "description": "Sprawdź, czy Twój pulpit KDE Plasma obsługuje ktiler, i poznaj skróty do przenoszenia okien, zmiany układów oraz wstrzymywania kafelkowania.",
     "schemaHeadline": "Pomoc ktiler",
-    "schemaDescription": "Zgodność, konfiguracja, skróty klawiszowe, układy i zmiana rozmiaru okien dla ktiler w KDE Plasma.",
+    "schemaDescription": "Zgodność, skróty klawiszowe, układy i zmiana rozmiaru okien dla ktiler w KDE Plasma.",
     "h1": "Pomoc ktiler",
     "onThisPageLabel": "Na tej stronie",
     "toc": {
       "compatibility": "Zgodność",
-      "setup": "Konfiguracja",
       "shortcuts": "Skróty",
       "layouts": "Układy",
       "gaps": "Odstępy",
@@ -91,40 +90,26 @@
       "title": "Zgodność z KDE Plasma",
       "leadHtml": "<strong>ktiler wymaga KDE Plasma 6.3 lub nowszego w sesji Wayland.</strong> Plasma 5 oraz sesje X11 nie są obsługiwane.",
       "checks": {
-        "coverage": "Autor używa ktiler na komputerze z Kubuntu 26.04 LTS. Pozostałe dystrybucje wymieniono na podstawie ich obsługi Plasmy i Wayland.",
-        "summary": "Pokaż najnowsze wyniki testów z GitHub",
+        "heading": "Testy dystrybucji",
         "scope": "Testy uruchamiają pakiety KDE każdej dystrybucji w kontenerze. Sprawdzają kafelkowanie okien w KWin w sesji Wayland oraz obie metody instalacji. Nie obejmują pełnych sesji środowiska graficznego.",
+        "info": "Uwagi dotyczące {name}",
+        "notes": {
+          "kubuntu": "Autor używa ktiler w Kubuntu 26.04 LTS z Plasmą 6.6 i domyślną sesją Wayland. Kubuntu 24.04 LTS zawiera Plasmę 5.27 i nie obsługuje ktiler.",
+          "ubuntu": "Kubuntu to odmiana Ubuntu z KDE Plasma.",
+          "fedora": "Użyj wspieranego wydania Fedora KDE Plasma Desktop lub Kinoite. Fedora Workstation korzysta z innego środowiska graficznego.",
+          "neon": "Użyj w pełni zaktualizowanej wersji User Edition. Neon aktualizuje Plasma niezależnie od bazy Ubuntu LTS.",
+          "selectPlasma": "Wybierz KDE Plasma podczas instalacji.",
+          "rolling": "Użyj w pełni zaktualizowanej instalacji KDE Plasma."
+        },
         "loading": "Wczytywanie wyników…",
         "passed": "Sukces",
         "failed": "Błąd",
         "unavailable": "Brak wyniku"
       },
-      "releasesHeading": "Które dystrybucje spełniają wymagania?",
-      "releasesHtml": [
-        "<strong>Kubuntu 26.04 LTS lub nowsze:</strong> 26.04 LTS zawiera Plasma 6.6 i domyślnie używa Wayland. Kubuntu 24.04 LTS ma Plasma 5.27 i nie spełnia wymagań.",
-        "<strong>Fedora KDE Plasma Desktop lub Kinoite:</strong> Użyj aktualnie wspieranego wydania. Dotyczy to edycji KDE, nie Fedora Workstation.",
-        "<strong>KDE neon:</strong> Użyj w pełni zaktualizowanej wersji User Edition. Neon aktualizuje Plasma niezależnie od bazy Ubuntu LTS.",
-        "<strong>openSUSE Leap 16.0 lub nowsze:</strong> Wybierz KDE Plasma podczas instalacji. Leap 16.0 zawiera Plasma 6.4 z sesją Wayland.",
-        "<strong>Debian 13 lub nowszy:</strong> Wybierz KDE Plasma podczas instalacji. Debian 13 zawiera Plasma 6.3.",
-        "<strong>openSUSE Tumbleweed lub Arch Linux:</strong> Użyj w pełni zaktualizowanej instalacji KDE Plasma."
-      ],
-      "checkHeading": "Sprawdź swój system",
+      "checkSummary": "Jak to sprawdzić?",
       "checkGuiHtml": "Wyszukaj <strong>O tym systemie</strong> w Ustawieniach systemowych. Sprawdź <strong>Wersja KDE Plasma: 6.3 lub nowsza</strong> oraz <strong>Platforma graficzna: Wayland</strong>.",
-      "checkCliIntro": "Lub uruchom poniższe polecenia w terminalu w swojej sesji pulpitu:",
-      "checkCliOutroHtml": "Pierwszy wiersz wskazuje dystrybucję. Dwa kolejne powinny pokazać Plasma 6.3 lub nowszą oraz <code>Session: wayland</code>.",
+      "checkCliHtml": "W terminalu poniższe polecenia powinny wyświetlić wersję 6.3 lub nowszą oraz <code>wayland</code>.",
       "nextLinksHtml": "<a href=\"{installHref}\">Zobacz kroki instalacji</a> lub <a href=\"{simulatorHref}\">wypróbuj symulator w przeglądarce</a>. Symulator nie wymaga KDE i nie zmienia Twojego pulpitu."
-    },
-    "setup": {
-      "title": "Dokończ konfigurację",
-      "paragraphsHtml": [
-        "Instalator terminalowy włącza ktiler po sprawdzeniu znanych skryptów auto-kafelkujących oraz konfliktów globalnych skrótów. Włączenie ktiler może przestawić otwarte okna. Instalator nie wyłączy innego narzędzia ani nie usunie skrótu bez Twojej zgody.",
-        "Instalator pyta o <a href=\"#window-gap\">odstępy między oknami i przy krawędziach ekranu</a>. Naciśnij <strong>Enter</strong>, aby zachować wyświetloną wartość.",
-        "<strong>Aby zaktualizować:</strong> Zapisz swoją pracę i uruchom ponownie <a href=\"{installHref}\">polecenie instalacji w terminalu</a>. Jeśli ktiler działa, naciśnij <strong>Enter</strong>, aby zatwierdzić aktualizację, lub <strong>N</strong>, aby zostawić go bez zmian. Instalator tworzy kopię zapasową plików, tymczasowo wyłącza ktiler i włącza go ponownie po konfiguracji. Przeładowanie resetuje układy bieżącej sesji i może przesunąć otwarte okna.",
-        "Jeśli anulujesz lub aktualizacja nie powiedzie się po zatrzymaniu ktiler, instalator spróbuje przywrócić i uruchomić poprzednią wersję. W razie niepowodzenia sprawdź <strong>Skrypty KWin</strong> oraz ścieżkę kopii zapasowej wypisaną w terminalu.",
-        "<strong>Jeśli konfiguracja się zatrzyma:</strong> Wyłącz inne skrypty kafelkujące w <strong>Skryptach KWin</strong> lub <strong>Efektach pulpitu</strong>. W przypadku konfliktu skrótu zmień przypisanie w <strong>ktiler Settings → Shortcuts</strong> lub <strong>Ustawienia systemowe → Skróty</strong>. Wbudowane przyciąganie i edytor kafelków KDE nie są osobnymi auto-tilerami.",
-        "<strong>Aby włączyć ręcznie:</strong> Otwórz <strong>Ustawienia systemowe → Skrypty KWin</strong>, zaznacz <strong>ktiler</strong> i kliknij <strong>Zastosuj</strong>. Ten krok jest wymagany także po <strong>Zainstaluj z pliku…</strong>. Jeśli ktiler nie jest widoczny, zamknij i ponownie otwórz Ustawienia systemowe.",
-        "<strong>Zasobnik systemowy:</strong> Instalator terminalowy dodaje ikonę w zasobniku, gdy dostępny jest Python 3 z PyGObject i Gio. Kliknij ją, aby wstrzymać lub wznowić kafelkowanie. Jeśli ktiler jest wyłączony w Ustawieniach systemowych, wyszarzona ikona otwiera <strong>Skrypty KWin</strong>. Sam plik <code>.kwinscript</code> nie instaluje ikony w zasobniku."
-      ]
     },
     "shortcuts": {
       "title": "Skróty",
@@ -291,7 +276,7 @@
     "compatTitle": "Sprawdź zgodność",
     "compatDesc": "Obsługiwane dystrybucje oraz sprawdzanie wersji Plasma i typu sesji.",
     "helpTitle": "Przeczytaj przewodnik pomocy",
-    "helpDesc": "Konfiguracja, skróty klawiszowe, układy, zmiana rozmiaru oraz wstrzymywanie lub wyłączanie kafelkowania.",
+    "helpDesc": "Skróty klawiszowe, układy, zmiana rozmiaru oraz wstrzymywanie lub wyłączanie kafelkowania.",
     "simulatorTitle": "Wypróbuj symulator w przeglądarce",
     "simulatorDesc": "Przetestuj kafelkowanie i przenoszenie okien bez instalowania ktiler.",
     "sourceHeading": "Kod źródłowy i wsparcie",

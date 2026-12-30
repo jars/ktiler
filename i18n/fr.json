@@ -72,15 +72,14 @@
     ]
   },
   "help": {
-    "title": "Aide ktiler : Compatibilité KDE Plasma, configuration et raccourcis",
-    "description": "Vérifiez si votre bureau KDE Plasma peut exécuter ktiler, terminez la configuration et découvrez les raccourcis pour déplacer les fenêtres, changer de disposition et mettre en pause.",
+    "title": "Aide de ktiler – Compatibilité avec KDE Plasma et raccourcis",
+    "description": "Vérifiez si votre bureau KDE Plasma peut exécuter ktiler et découvrez les raccourcis pour déplacer les fenêtres, changer de disposition et mettre en pause.",
     "schemaHeadline": "Aide de ktiler",
-    "schemaDescription": "Compatibilité, configuration, raccourcis clavier, dispositions et redimensionnement pour ktiler sous KDE Plasma.",
+    "schemaDescription": "Compatibilité, raccourcis clavier, dispositions et redimensionnement pour ktiler sous KDE Plasma.",
     "h1": "Aide de ktiler",
     "onThisPageLabel": "Sur cette page",
     "toc": {
       "compatibility": "Compatibilité",
-      "setup": "Configuration",
       "shortcuts": "Raccourcis",
       "layouts": "Dispositions",
       "gaps": "Espacements",
@@ -91,40 +90,26 @@
       "title": "Compatibilité KDE Plasma",
       "leadHtml": "<strong>ktiler nécessite KDE Plasma 6.3 ou supérieur dans une session Wayland.</strong> Plasma 5 et les sessions X11 ne sont pas pris en charge.",
       "checks": {
-        "coverage": "Le développeur utilise ktiler sur un poste sous Kubuntu 26.04 LTS. Les autres distributions sont citées en fonction de leur prise en charge de Plasma et de Wayland.",
-        "summary": "Afficher les derniers résultats des tests sur GitHub",
+        "heading": "Tests par distribution",
         "scope": "Les tests utilisent les paquets KDE de chaque distribution dans un conteneur. Ils vérifient la disposition des fenêtres en mosaïque dans KWin sous Wayland et les deux modes d’installation. Ils ne couvrent pas les sessions de bureau complètes.",
+        "info": "Notes sur {name}",
+        "notes": {
+          "kubuntu": "Le développeur utilise ktiler sous Kubuntu 26.04 LTS, qui inclut Plasma 6.6 et utilise Wayland par défaut. Kubuntu 24.04 LTS, livré avec Plasma 5.27, est incompatible avec ktiler.",
+          "ubuntu": "Kubuntu est la variante d’Ubuntu avec KDE Plasma.",
+          "fedora": "Utilisez une version encore maintenue de Fedora KDE Plasma Desktop ou de Kinoite. Fedora Workstation utilise un autre environnement de bureau.",
+          "neon": "Utilisez la User Edition entièrement à jour. Neon met à jour Plasma indépendamment de sa base Ubuntu LTS.",
+          "selectPlasma": "Sélectionnez KDE Plasma lors de l’installation.",
+          "rolling": "Utilisez une installation KDE Plasma entièrement à jour."
+        },
         "loading": "Chargement des résultats…",
         "passed": "Réussi",
         "failed": "Échec",
         "unavailable": "Aucun résultat"
       },
-      "releasesHeading": "Quelles distributions répondent aux prérequis ?",
-      "releasesHtml": [
-        "<strong>Kubuntu 26.04 LTS ou supérieur :</strong> 26.04 LTS embarque Plasma 6.6 et utilise Wayland par défaut. Kubuntu 24.04 LTS utilise Plasma 5.27 et ne répond pas au prérequis.",
-        "<strong>Fedora KDE Plasma Desktop ou Kinoite :</strong> Utilisez une version actuellement maintenue. Il s’agit des éditions KDE, pas de Fedora Workstation.",
-        "<strong>KDE neon :</strong> Utilisez la User Edition entièrement à jour. Neon met à jour Plasma indépendamment de sa base Ubuntu LTS.",
-        "<strong>openSUSE Leap 16.0 ou supérieur :</strong> Sélectionnez KDE Plasma lors de l’installation. Leap 16.0 fournit Plasma 6.4 avec une session Wayland.",
-        "<strong>Debian 13 ou supérieur :</strong> Sélectionnez KDE Plasma lors de l’installation. Debian 13 fournit Plasma 6.3.",
-        "<strong>openSUSE Tumbleweed ou Arch Linux :</strong> Utilisez une installation KDE Plasma entièrement à jour."
-      ],
-      "checkHeading": "Vérifier votre système",
+      "checkSummary": "Comment vérifier ?",
       "checkGuiHtml": "Recherchez <strong>À propos de ce système</strong> dans la Configuration du système. Vérifiez <strong>Version de KDE Plasma : 6.3 ou supérieure</strong> et <strong>Plate-forme graphique : Wayland</strong>.",
-      "checkCliIntro": "Ou exécutez ces commandes dans un terminal depuis votre session de bureau :",
-      "checkCliOutroHtml": "La première ligne identifie votre distribution. Les deux autres doivent indiquer Plasma 6.3 ou supérieur et <code>Session: wayland</code>.",
+      "checkCliHtml": "Dans un terminal, ces commandes devraient afficher la version 6.3 ou une version ultérieure et <code>wayland</code>.",
       "nextLinksHtml": "<a href=\"{installHref}\">Voir les étapes d’installation</a> ou <a href=\"{simulatorHref}\">essayer le simulateur dans le navigateur</a>. Le simulateur ne nécessite pas KDE et ne modifie pas votre bureau."
-    },
-    "setup": {
-      "title": "Terminer la configuration",
-      "paragraphsHtml": [
-        "L’installeur en terminal active ktiler après avoir recherché d’autres outils de pavage automatique connus et des conflits de raccourcis globaux. L’activation peut réorganiser les fenêtres ouvertes. L’installeur ne désactive aucun autre outil et ne supprime aucun raccourci sans votre accord.",
-        "L’installeur demande vos préférences pour les <a href=\"#window-gap\">espacements entre fenêtres et bords d’écran</a>. Appuyez sur <strong>Entrée</strong> pour conserver chaque valeur proposée.",
-        "<strong>Pour mettre à jour :</strong> Enregistrez votre travail et relancez la <a href=\"{installHref}\">commande d’installation en terminal</a>. Si ktiler tourne déjà, appuyez sur <strong>Entrée</strong> pour confirmer la mise à jour ou <strong>N</strong> pour le laisser inchangé. L’installeur sauvegarde vos fichiers, désactive temporairement ktiler puis le réactive. Le rechargement réinitialise les dispositions de session et peut déplacer les fenêtres ouvertes.",
-        "Si vous annulez ou si la mise à jour échoue après l’arrêt de ktiler, l’installeur tente de restaurer et relancer la version précédente. En cas d’échec, vérifiez <strong>Scripts KWin</strong> et le dossier de sauvegarde affiché dans le terminal.",
-        "<strong>Si la configuration s’arrête :</strong> Désactivez les autres outils de pavage automatique dans <strong>Scripts KWin</strong> ou <strong>Effets de bureau</strong>. En cas de conflit de raccourci, modifiez-le dans <strong>ktiler Settings → Shortcuts</strong> ou <strong>Configuration du système → Raccourcis</strong>. L’aimantation et l’éditeur de tuiles natifs de KDE ne sont pas des outils de pavage automatique séparés.",
-        "<strong>Pour activer manuellement :</strong> Ouvrez <strong>Configuration du système → Scripts KWin</strong>, cochez <strong>ktiler</strong> puis cliquez sur <strong>Appliquer</strong>. Cette étape est également nécessaire après <strong>Installer depuis un fichier…</strong>. Si ktiler n’apparaît pas, fermez puis rouvrez la Configuration du système.",
-        "<strong>Boîte à miniatures :</strong> L’installeur en terminal ajoute une icône lorsque Python 3 avec PyGObject et Gio est disponible. Cliquez dessus pour mettre en pause ou reprendre le pavage. Si ktiler est désactivé dans la Configuration du système, l’icône grisée ouvre <strong>Scripts KWin</strong>. Le fichier <code>.kwinscript</code> autonome n’installe pas cette icône."
-      ]
     },
     "shortcuts": {
       "title": "Raccourcis",
@@ -291,7 +276,7 @@
     "compatTitle": "Vérifier la compatibilité",
     "compatDesc": "Distributions prises en charge et vérification de la version de Plasma et de la session.",
     "helpTitle": "Lire le guide d’aide",
-    "helpDesc": "Configuration, raccourcis clavier, dispositions, redimensionnement et mise en pause ou désactivation.",
+    "helpDesc": "Raccourcis clavier, dispositions, redimensionnement et mise en pause ou désactivation.",
     "simulatorTitle": "Essayer le simulateur dans le navigateur",
     "simulatorDesc": "Testez le pavage et le déplacement de fenêtres sans installer ktiler.",
     "sourceHeading": "Code source et assistance",

@@ -1,4 +1,4 @@
-import { distributions } from "../ci/distributions.mjs";
+import { target, targets } from "../ci/distributions.mjs";
 import {
   SITE_ORIGIN,
   defaultLocale,
@@ -389,25 +389,51 @@ ${renderFooter(locale, "home", catalog)}
 
 function renderChecks(labels) {
   const workflow = "https://github.com/jars/ktiler/actions/workflows/compatibility.yml";
-  const cards = distributions.map(({ name }) => `          <div data-distribution="${esc(name)}">
-            <h4><a href="${workflow}">${esc(name)}</a> <span data-check="overall">—</span></h4>
-            <p data-versions></p>
+  const { notes } = labels;
+  const byFamily = {
+    debian: notes.selectPlasma, opensuse: notes.selectPlasma,
+    fedora: notes.fedora, kinoite: notes.fedora,
+    arch: notes.rolling, tumbleweed: notes.rolling,
+    neon: notes.neon, ubuntu: notes.ubuntu,
+  };
+  const cards = targets.map((row) => {
+    const { name } = target(row);
+    const note = name === "Ubuntu 26.04" ? notes.kubuntu : byFamily[row.family];
+    const id = `note-${row.family}-${row.version.replace(".", "-")}`;
+    const info = note ? `
+                <button type="button" popovertarget="${id}" aria-label="${esc(formatTokens(labels.info, { name }))}">
+                  <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="9" cy="9" r="7.5"/><path d="M9 8v5M9 5v1.5"/>
+                  </svg>
+                </button>
+                <div id="${id}" popover>${esc(note)}</div>` : "";
+    return `          <div data-distribution="${esc(name)}">
+            <div class="check-heading">
+              <div class="distribution-name">
+                <h4><a href="${workflow}">${esc(name)}</a></h4>${info}
+              </div>
+              <span data-check="overall">—</span>
+            </div>
+            <p data-versions>${esc(labels.loading)}</p>
             <dl>
               <dt>KWin</dt><dd data-check="kwin">—</dd>
               <dt>install.sh</dt><dd data-check="terminal">—</dd>
               <dt>.kwinscript</dt><dd data-check="direct">—</dd>
             </dl>
-          </div>`).join("\n");
+          </div>`;
+  }).join("\n");
 
-  return `      <details id="compatibility-checks" data-loading="${esc(labels.loading)}"
+  return `      <div id="compatibility-checks" data-loading="${esc(labels.loading)}"
         data-passed="${esc(labels.passed)}" data-failed="${esc(labels.failed)}" data-unavailable="${esc(labels.unavailable)}">
-        <summary>${esc(labels.summary)}</summary>
+        <div class="check-heading">
+          <h3>${esc(labels.heading)}</h3>
+          <p><a data-run href="${workflow}">GitHub Actions</a> · <span role="status">${esc(labels.unavailable)}</span></p>
+        </div>
         <p>${esc(labels.scope)}</p>
-        <p><a data-run href="${workflow}">GitHub Actions</a> · <span role="status">${esc(labels.unavailable)}</span></p>
         <div class="compatibility-jobs">
 ${cards}
         </div>
-      </details>`;
+      </div>`;
 }
 
 export function renderHelpHtml(locale) {
@@ -433,10 +459,6 @@ export function renderHelpHtml(locale) {
 
   const altF3 = keyChord("Alt", "F3");
   const altShiftK = keyChord("Alt", "Shift", "K");
-  const releases = help.compatibility.releasesHtml.map((item) => `        <li>${item}</li>`).join("\n");
-  const setupParagraphs = help.setup.paragraphsHtml
-    .map((p) => `      <p>${formatTokens(p, { installHref })}</p>`)
-    .join("\n");
   const shortcutNotes = help.shortcuts.notesHtml
     .map((p) => `      <p>${formatTokens(p, { altF3 })}</p>`)
     .join("\n");
@@ -477,7 +499,6 @@ ${renderHeader(locale, "help", catalog)}
     <h1>${esc(help.h1)}</h1>
     <nav aria-label="${esc(help.onThisPageLabel)}">
       <a href="#compatibility">${esc(help.toc.compatibility)}</a>
-      <a href="#setup">${esc(help.toc.setup)}</a>
       <a href="#shortcuts">${esc(help.toc.shortcuts)}</a>
       <a href="#layouts">${esc(help.toc.layouts)}</a>
       <a href="#window-gap">${esc(help.toc.gaps)}</a>
@@ -488,25 +509,15 @@ ${renderHeader(locale, "help", catalog)}
     <section id="compatibility" aria-labelledby="compatibility-title">
       <h2 id="compatibility-title">${esc(help.compatibility.title)}</h2>
       <p>${help.compatibility.leadHtml}</p>
-      <h3>${esc(help.compatibility.releasesHeading)}</h3>
-      <p>${esc(help.compatibility.checks.coverage)}</p>
-      <ul>
-${releases}
-      </ul>
+      <details class="system-check">
+        <summary>${esc(help.compatibility.checkSummary)}</summary>
+        <p>${help.compatibility.checkGuiHtml}</p>
+        <p>${help.compatibility.checkCliHtml}</p>
+        <pre class="install-command"><code>plasmashell --version
+echo "$XDG_SESSION_TYPE"</code></pre>
+      </details>
 ${renderChecks(help.compatibility.checks)}
-      <h3>${esc(help.compatibility.checkHeading)}</h3>
-      <p>${help.compatibility.checkGuiHtml}</p>
-      <p>${esc(help.compatibility.checkCliIntro)}</p>
-      <pre class="install-command"><code>grep '^PRETTY_NAME=' /etc/os-release
-plasmashell --version
-printf 'Session: %s\\n' "\${XDG_SESSION_TYPE:-unknown}"</code></pre>
-      <p>${help.compatibility.checkCliOutroHtml}</p>
       <p>${formatTokens(help.compatibility.nextLinksHtml, { installHref, simulatorHref })}</p>
-    </section>
-
-    <section id="setup" aria-labelledby="setup-title">
-      <h2 id="setup-title">${esc(help.setup.title)}</h2>
-${setupParagraphs}
     </section>
 
     <section id="shortcuts" aria-labelledby="shortcuts-title">

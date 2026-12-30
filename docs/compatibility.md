@@ -8,7 +8,7 @@ The [README badges](../README.md#kde-packages-tested-on-wayland) use
 filtered by job name on `master`.
 
 [Help](https://ktiler.org/help/#compatibility) uses the same distribution names.
-Expanding the results requests the latest completed check on `master` from GitHub’s public [runs](https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow)
+When the page loads, it requests the latest completed check on `master` from GitHub’s public [runs](https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow)
 and [jobs](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run)
 APIs. The heading of each result shows the whole job, including unit and
 configuration tests. The three rows show KWin and the two install paths.
@@ -136,6 +136,7 @@ to preview release discovery without Docker or issue creation.
 After checking the job logs, add the family and version to `targets`.
 Add its badge to the README using the exact
 URL-encoded job name for both `nameFilter` and `label`. Run `npm test` to verify
-the names and localized Help pages. Review the release guidance in each website
-catalog separately. Adding a new package manager also requires a matching
+the names and localized Help pages. New releases inherit their family's Help
+notes. Review any exceptions in `renderChecks` and the localized notes in
+`help.compatibility.checks.notes`. Adding a new package manager also requires a matching
 image recipe, version probes and a target mapping.

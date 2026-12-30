@@ -72,15 +72,14 @@
     ]
   },
   "help": {
-    "title": "ktiler 帮助：KDE Plasma 兼容性、配置与快捷键",
-    "description": "检查你的 KDE Plasma 桌面是否满足 ktiler 运行条件，完成配置，并了解移动窗口、切换布局和暂停平铺的快捷键。",
+    "title": "ktiler 帮助 – KDE Plasma 兼容性与快捷键",
+    "description": "检查你的 KDE Plasma 桌面是否满足 ktiler 运行条件，并了解移动窗口、切换布局和暂停平铺的快捷键。",
     "schemaHeadline": "ktiler 帮助指南",
-    "schemaDescription": "KDE Plasma 上 ktiler 的兼容性、配置、键盘快捷键、布局与窗口大小调整说明。",
+    "schemaDescription": "KDE Plasma 上 ktiler 的兼容性、键盘快捷键、布局与窗口大小调整说明。",
     "h1": "ktiler 帮助",
     "onThisPageLabel": "本页目录",
     "toc": {
       "compatibility": "兼容性",
-      "setup": "配置说明",
       "shortcuts": "快捷键",
       "layouts": "布局",
       "gaps": "间距",
@@ -91,40 +90,26 @@
       "title": "KDE Plasma 兼容性",
       "leadHtml": "<strong>ktiler 需要 Wayland 会话中的 KDE Plasma 6.3 或更高版本。</strong>不支持 Plasma 5 和 X11 会话。",
       "checks": {
-        "coverage": "维护者在 Kubuntu 26.04 LTS 桌面上使用 ktiler。其他发行版是根据其对 Plasma 和 Wayland 的支持情况列出的。",
-        "summary": "查看 GitHub 上的最新测试结果",
+        "heading": "各发行版的测试结果",
         "scope": "测试在容器中使用各发行版的 KDE 软件包，验证 Wayland 下 KWin 的窗口平铺功能和两种安装方式。测试不涵盖完整的桌面会话。",
+        "info": "{name} 使用说明",
+        "notes": {
+          "kubuntu": "维护者在 Kubuntu 26.04 LTS 上使用 ktiler。该版本搭载 Plasma 6.6，默认使用 Wayland。Kubuntu 24.04 LTS 搭载 Plasma 5.27，无法运行 ktiler。",
+          "ubuntu": "Kubuntu 是采用 KDE Plasma 桌面的 Ubuntu 版本。",
+          "fedora": "请使用仍受支持的 Fedora KDE Plasma Desktop 或 Kinoite 版本。Fedora Workstation 使用其他桌面环境。",
+          "neon": "请使用完全更新的 User Edition。Neon 独立于其 Ubuntu LTS 基础更新 Plasma。",
+          "selectPlasma": "安装时选择 KDE Plasma。",
+          "rolling": "使用已完全更新的 KDE Plasma 安装即可。"
+        },
         "loading": "正在加载结果…",
         "passed": "通过",
         "failed": "失败",
         "unavailable": "暂无结果"
       },
-      "releasesHeading": "哪些发行版满足要求？",
-      "releasesHtml": [
-        "<strong>Kubuntu 26.04 LTS 或更高版本：</strong>26.04 LTS 搭载 Plasma 6.6 并默认使用 Wayland。Kubuntu 24.04 LTS 搭载 Plasma 5.27，不满足要求。",
-        "<strong>Fedora KDE Plasma Desktop 或 Kinoite：</strong>请使用当前受支持的版本。注意是 KDE 版本，而非 Fedora Workstation。",
-        "<strong>KDE neon：</strong>请使用完全更新的 User Edition。Neon 独立于其 Ubuntu LTS 基础更新 Plasma。",
-        "<strong>openSUSE Leap 16.0 或更高版本：</strong>安装时选择 KDE Plasma。Leap 16.0 搭载 Plasma 6.4 并提供 Wayland 会话。",
-        "<strong>Debian 13 或更高版本：</strong>安装时选择 KDE Plasma。Debian 13 搭载 Plasma 6.3。",
-        "<strong>openSUSE Tumbleweed 或 Arch Linux：</strong>使用已完全更新的 KDE Plasma 安装即可。"
-      ],
-      "checkHeading": "检查你的系统",
+      "checkSummary": "如何检查？",
       "checkGuiHtml": "在系统设置中搜索<strong>关于此系统</strong>，确认<strong>KDE Plasma 版本：6.3 或更高</strong>以及<strong>图形平台：Wayland</strong>。",
-      "checkCliIntro": "或者在桌面会话的终端中运行以下命令：",
-      "checkCliOutroHtml": "第一行显示发行版名称，后两行应显示 Plasma 6.3 或更高版本以及 <code>Session: wayland</code>。",
+      "checkCliHtml": "在终端中运行以下命令，结果应显示版本 6.3 或更高版本以及 <code>wayland</code>。",
       "nextLinksHtml": "<a href=\"{installHref}\">查看安装步骤</a>或<a href=\"{simulatorHref}\">体验浏览器模拟器</a>。模拟器无需 KDE，也不会修改你的桌面。"
-    },
-    "setup": {
-      "title": "完成配置",
-      "paragraphsHtml": [
-        "终端安装程序会在检查已知的自动平铺脚本和全局快捷键冲突后启用 ktiler。启用 ktiler 可能会重新排列打开的窗口。未经你的同意，安装程序不会关闭其他平铺工具或移除快捷键。",
-        "安装程序会询问<a href=\"#window-gap\">窗口间距与屏幕边缘间距</a>。按 <strong>Enter</strong> 可保留显示的默认值。",
-        "<strong>如何更新：</strong>保存工作后，再次运行<a href=\"{installHref}\">终端安装命令</a>。如果 ktiler 正在运行，按 <strong>Enter</strong> 确认更新，或按 <strong>N</strong> 保持原样继续运行。安装程序会备份你的文件，暂时禁用 ktiler，并在配置完成后重新启用。重新加载会重置仅限当前会话的布局，并可能移动已打开的窗口。",
-        "如果你在停止 ktiler 后取消或更新失败，安装程序会尝试恢复并重启先前版本。若恢复失败，请检查 <strong>KWin 脚本</strong>以及终端中打印的备份路径。",
-        "<strong>如果配置中断：</strong>请在 <strong>KWin 脚本</strong>或<strong>桌面特效</strong>中禁用其他自动平铺工具。若存在快捷键冲突，请在 <strong>ktiler Settings → Shortcuts</strong> 或<strong>系统设置 → 快捷键</strong>中修改绑定。KDE 内置的贴靠和瓷砖编辑器不属于独立的自动平铺器。",
-        "<strong>手动启用：</strong>打开<strong>系统设置 → KWin 脚本</strong>，勾选 <strong>ktiler</strong> 并点击<strong>应用</strong>。通过<strong>从文件安装…</strong>安装后也需要执行此步骤。如果列表中没有 ktiler，请关闭并重新打开系统设置。",
-        "<strong>系统托盘：</strong>当系统具备 Python 3 以及 PyGObject 和 Gio 时，终端安装程序会添加一个托盘图标。点击它可暂停或恢复平铺。若在系统设置中禁用了 ktiler，变灰的图标会改为打开 <strong>KWin 脚本</strong>。单独的 <code>.kwinscript</code> 文件不会安装托盘图标。"
-      ]
     },
     "shortcuts": {
       "title": "快捷键",
@@ -291,7 +276,7 @@
     "compatTitle": "查看兼容性",
     "compatDesc": "支持的发行版以及如何检查 Plasma 版本和会话类型。",
     "helpTitle": "阅读帮助指南",
-    "helpDesc": "配置、键盘快捷键、布局、窗口缩放以及暂停或禁用平铺的方法。",
+    "helpDesc": "键盘快捷键、布局、窗口缩放以及暂停或禁用平铺的方法。",
     "simulatorTitle": "体验浏览器模拟器",
     "simulatorDesc": "无需安装 ktiler，在线练习平铺和跨屏移动窗口。",
     "sourceHeading": "源代码与支持",

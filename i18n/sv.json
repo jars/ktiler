@@ -72,15 +72,14 @@
     ]
   },
   "help": {
-    "title": "ktiler Hjälp: KDE Plasma-kompatibilitet, installation och genvägar",
-    "description": "Kontrollera om ditt KDE Plasma-skrivbord kan köra ktiler, slutför konfigurationen och lär dig genvägarna för att flytta fönster, byta layout och pausa tiling.",
+    "title": "ktiler-hjälp – KDE Plasma-kompatibilitet och genvägar",
+    "description": "Kontrollera om ditt KDE Plasma-skrivbord kan köra ktiler och lär dig genvägarna för att flytta fönster, byta layout och pausa tiling.",
     "schemaHeadline": "ktiler hjälp",
-    "schemaDescription": "Kompatibilitet, konfiguration, tangentbordsgenvägar, layouter och storleksändring för ktiler på KDE Plasma.",
+    "schemaDescription": "Kompatibilitet, tangentbordsgenvägar, layouter och storleksändring för ktiler på KDE Plasma.",
     "h1": "ktiler hjälp",
     "onThisPageLabel": "På den här sidan",
     "toc": {
       "compatibility": "Kompatibilitet",
-      "setup": "Installation",
       "shortcuts": "Genvägar",
       "layouts": "Layouter",
       "gaps": "Mellanrum",
@@ -91,40 +90,26 @@
       "title": "KDE Plasma-kompatibilitet",
       "leadHtml": "<strong>ktiler kräver KDE Plasma 6.3 eller nyare i en Wayland-session.</strong> Plasma 5 och X11-sessioner stöds inte.",
       "checks": {
-        "coverage": "Utvecklaren använder ktiler på en dator med Kubuntu 26.04 LTS. Övriga distributioner finns med i listan utifrån sitt stöd för Plasma och Wayland.",
-        "summary": "Visa de senaste testresultaten från GitHub",
+        "heading": "Tester per distribution",
         "scope": "Testerna kör varje distributions KDE-paket i en behållare. De kontrollerar fönsterplacering i KWin på Wayland och båda installationsmetoderna. Kompletta skrivbordssessioner ingår inte i testerna.",
+        "info": "Information om {name}",
+        "notes": {
+          "kubuntu": "Utvecklaren använder ktiler på Kubuntu 26.04 LTS, som levereras med Plasma 6.6 och använder Wayland som standard. Kubuntu 24.04 LTS har Plasma 5.27 och kan inte köra ktiler.",
+          "ubuntu": "Kubuntu är Ubuntu-varianten med KDE Plasma.",
+          "fedora": "Använd en version av Fedora KDE Plasma Desktop eller Kinoite som fortfarande stöds. Fedora Workstation använder en annan skrivbordsmiljö.",
+          "neon": "Använd en fullt uppdaterad User Edition. Neon uppdaterar Plasma oberoende av sin Ubuntu LTS-bas.",
+          "selectPlasma": "Välj KDE Plasma vid installationen.",
+          "rolling": "Använd en fullt uppdaterad KDE Plasma-installation."
+        },
         "loading": "Läser in resultat…",
         "passed": "Godkänt",
         "failed": "Misslyckades",
         "unavailable": "Inget resultat"
       },
-      "releasesHeading": "Vilka distributioner uppfyller kraven?",
-      "releasesHtml": [
-        "<strong>Kubuntu 26.04 LTS eller nyare:</strong> 26.04 LTS levereras med Plasma 6.6 och använder Wayland som standard. Kubuntu 24.04 LTS använder Plasma 5.27 och uppfyller inte kravet.",
-        "<strong>Fedora KDE Plasma Desktop eller Kinoite:</strong> Använd en version som stöds aktivt. Det gäller KDE-utgåvorna, inte Fedora Workstation.",
-        "<strong>KDE neon:</strong> Använd en fullt uppdaterad User Edition. Neon uppdaterar Plasma oberoende av sin Ubuntu LTS-bas.",
-        "<strong>openSUSE Leap 16.0 eller nyare:</strong> Välj KDE Plasma vid installationen. Leap 16.0 har Plasma 6.4 med Wayland-session.",
-        "<strong>Debian 13 eller nyare:</strong> Välj KDE Plasma vid installationen. Debian 13 har Plasma 6.3.",
-        "<strong>openSUSE Tumbleweed eller Arch Linux:</strong> Använd en fullt uppdaterad KDE Plasma-installation."
-      ],
-      "checkHeading": "Kontrollera ditt system",
+      "checkSummary": "Hur kontrollerar jag det?",
       "checkGuiHtml": "Sök efter <strong>Om det här systemet</strong> i Systeminställningar. Kontrollera <strong>KDE Plasma-version: 6.3 eller nyare</strong> och <strong>Grafikplattform: Wayland</strong>.",
-      "checkCliIntro": "Eller kör dessa kommandon i en terminal i din skrivbordssession:",
-      "checkCliOutroHtml": "Första raden visar din distribution. De andra två ska visa Plasma 6.3 eller nyare och <code>Session: wayland</code>.",
+      "checkCliHtml": "I en terminal bör dessa kommandon visa version 6.3 eller senare och <code>wayland</code>.",
       "nextLinksHtml": "<a href=\"{installHref}\">Se installationssteg</a> eller <a href=\"{simulatorHref}\">testa webbläsarsimulatorn</a>. Simulatorn kräver inte KDE och ändrar inte ditt skrivbord."
-    },
-    "setup": {
-      "title": "Slutför konfigurationen",
-      "paragraphsHtml": [
-        "Terminalinstallationsprogrammet aktiverar ktiler efter att ha kontrollerat kända automatiska tiling-skript och konflikter med globala genvägar. Aktivering kan ordna om öppna fönster. Installationsprogrammet stänger inte av andra tiler-skript och tar inte bort genvägar utan ditt godkännande.",
-        "Installationsprogrammet frågar om <a href=\"#window-gap\">mellanrum mellan fönster och skärmkanter</a>. Tryck på <strong>Retur</strong> för att behålla det visade värdet.",
-        "<strong>För att uppdatera:</strong> Spara ditt arbete och kör <a href=\"{installHref}\">terminalkommandot</a> igen. Om ktiler redan körs, tryck <strong>Retur</strong> för att godkänna uppdateringen eller <strong>N</strong> för att lämna det oförändrat. Programmet säkerhetskopierar dina filer, inaktiverar ktiler tillfälligt och aktiverar det igen efteråt. Omladdning återställer sessionslayouter och kan flytta öppna fönster.",
-        "Om du avbryter eller om uppdateringen misslyckas efter att ktiler stoppats försöker installationsprogrammet återställa och starta om föregående version. Om återställningen misslyckas, kontrollera <strong>KWin-skript</strong> och sökvägen till säkerhetskopian som skrevs ut i terminalen.",
-        "<strong>Om installationen stannar:</strong> Inaktivera andra auto-tilers under <strong>KWin-skript</strong> eller <strong>Skrivbordseffekter</strong>. Vid en genvägskonflikt ändrar du bindningen i <strong>ktiler-inställningar → Genvägar</strong> eller <strong>Systeminställningar → Genvägar</strong>. KDE:s inbyggda fönsterfästning och ruteditor är inte separata auto-tilers.",
-        "<strong>Aktivera manuellt:</strong> Öppna <strong>Systeminställningar → KWin-skript</strong>, kryssa i <strong>ktiler</strong> och klicka på <strong>Verkställ</strong>. Detta steg krävs också efter <strong>Installera från fil…</strong>. Om ktiler inte syns i listan, stäng och öppna Systeminställningar igen.",
-        "<strong>Systembricka:</strong> Terminalinstallationsprogrammet lägger till en ikon i systembrickan när Python 3 med PyGObject och Gio finns tillgängligt. Klicka på den för att pausa eller återuppta tiling. Om ktiler är inaktiverat i Systeminställningar öppnar den grå ikonen <strong>KWin-skript</strong> istället. Den fristående <code>.kwinscript</code>-filen installerar ingen systembricksikon."
-      ]
     },
     "shortcuts": {
       "title": "Genvägar",
@@ -291,7 +276,7 @@
     "compatTitle": "Kontrollera kompatibilitet",
     "compatDesc": "Distributioner som stöds och hur du kontrollerar Plasma-version och sessionstyp.",
     "helpTitle": "Läs hjälpguiden",
-    "helpDesc": "Installation, tangentbordsgenvägar, layouter, storleksändring samt hur man pausar eller inaktiverar tiling.",
+    "helpDesc": "Tangentbordsgenvägar, layouter, storleksändring samt hur man pausar eller inaktiverar tiling.",
     "simulatorTitle": "Testa webbläsarsimulatorn",
     "simulatorDesc": "Öva på tiling och fönsterflytt utan att installera ktiler.",
     "sourceHeading": "Källkod och support",

@@ -127,15 +127,16 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
     assert.match(footer, /© 2026 <a href="https:\/\/jordanarseno\.com">Jordan Arsenault<\/a> · <a href="mailto:jordan@ktiler\.org">jordan@ktiler\.org<\/a>/);
     assert.match(footer, /href="\/LICENSE\.md">MIT License<\/a>/);
   }
-  for (const id of ["compatibility", "setup", "shortcuts", "layouts", "window-gap", "spread-resize"]) {
+  for (const id of ["compatibility", "shortcuts", "layouts", "window-gap", "spread-resize", "pause"]) {
     assert.ok(help.includes(`id="${id}"`), `Missing help section: ${id}`);
   }
-  assert.match(help, /To enable manually:[\s\S]*tick <strong>ktiler<\/strong>[\s\S]*close and reopen System Settings/);
+  assert.doesNotMatch(help, /Finish setup|id="setup"|href="#setup"/);
   const compatibility = help.match(/<section id="compatibility"[\s\S]*?<\/section>/)?.[0];
   assert.ok(compatibility);
-  assert.match(compatibility, /Kubuntu 26\.04 LTS[\s\S]*Fedora KDE Plasma Desktop[\s\S]*KDE neon[\s\S]*openSUSE Leap 16\.0[\s\S]*Debian 13/);
+  assert.match(compatibility, /id="note-ubuntu-26-04" popover>[^<]*Kubuntu 26\.04 LTS[^<]*Kubuntu 24\.04 LTS/);
+  assert.match(compatibility, /Fedora KDE Plasma Desktop or Kinoite/);
+  assert.match(compatibility, /<summary>How do I check\?<\/summary>/);
   assert.match(compatibility, /About this System[\s\S]*Graphics Platform: Wayland/);
-  assert.match(compatibility, /plasmashell --version[\s\S]*XDG_SESSION_TYPE/);
   for (const name of ["showcase", "display-view", "window-previews", "keycaps", "install-terminal", "i18n-runtime", "lang-ui", "compatibility"]) {
     const module = await get(`/${name}.js`, { method: "HEAD" });
     assert.equal(module.status, 200);

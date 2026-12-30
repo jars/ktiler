@@ -72,15 +72,14 @@
     ]
   },
   "help": {
-    "title": "ktiler Hilfe: KDE-Plasma-Kompatibilität, Einrichtung & Tastenkürzel",
-    "description": "Prüfen Sie, ob Ihr KDE-Plasma-Desktop ktiler unterstützt, schließen Sie die Einrichtung ab und lernen Sie die Tastenkürzel für Fenster, Layouts und das Pausieren.",
+    "title": "ktiler-Hilfe – KDE-Plasma-Kompatibilität und Tastenkürzel",
+    "description": "Prüfen Sie, ob Ihr KDE-Plasma-Desktop ktiler unterstützt, und lernen Sie die Tastenkürzel für Fenster, Layouts und das Pausieren.",
     "schemaHeadline": "ktiler Hilfe",
-    "schemaDescription": "Kompatibilität, Einrichtung, Tastenkürzel, Layouts und Größenänderung für ktiler unter KDE Plasma.",
+    "schemaDescription": "Kompatibilität, Tastenkürzel, Layouts und Größenänderung für ktiler unter KDE Plasma.",
     "h1": "ktiler Hilfe",
     "onThisPageLabel": "Auf dieser Seite",
     "toc": {
       "compatibility": "Kompatibilität",
-      "setup": "Einrichtung",
       "shortcuts": "Tastenkürzel",
       "layouts": "Layouts",
       "gaps": "Abstände",
@@ -91,40 +90,26 @@
       "title": "KDE-Plasma-Kompatibilität",
       "leadHtml": "<strong>ktiler erfordert KDE Plasma 6.3 oder neuer in einer Wayland-Sitzung.</strong> Plasma 5 und X11-Sitzungen werden nicht unterstützt.",
       "checks": {
-        "coverage": "Der Entwickler nutzt ktiler auf einem Desktop mit Kubuntu 26.04 LTS. Die weiteren Einträge beruhen auf der jeweiligen Unterstützung für Plasma und Wayland.",
-        "summary": "Neueste Testergebnisse von GitHub anzeigen",
+        "heading": "Tests nach Distribution",
         "scope": "Die Tests laufen mit den KDE-Paketen der jeweiligen Distribution in einem Container. Sie prüfen die Fensteraufteilung in KWin unter Wayland und beide Installationswege. Vollständige Desktop-Sitzungen sind davon ausgenommen.",
+        "info": "Hinweise zu {name}",
+        "notes": {
+          "kubuntu": "Der Entwickler nutzt ktiler unter Kubuntu 26.04 LTS mit Plasma 6.6 und standardmäßig Wayland. Kubuntu 24.04 LTS mit Plasma 5.27 unterstützt ktiler nicht.",
+          "ubuntu": "Kubuntu ist die Ubuntu-Variante mit KDE Plasma.",
+          "fedora": "Nutzen Sie eine unterstützte Version von Fedora KDE Plasma Desktop oder Kinoite. Fedora Workstation verwendet eine andere Desktop-Umgebung.",
+          "neon": "Nutzen Sie die vollständig aktualisierte User Edition. Neon aktualisiert Plasma unabhängig von der Ubuntu-LTS-Basis.",
+          "selectPlasma": "Wählen Sie bei der Installation KDE Plasma.",
+          "rolling": "Nutzen Sie eine vollständig aktualisierte KDE-Plasma-Installation."
+        },
         "loading": "Ergebnisse werden geladen…",
         "passed": "Bestanden",
         "failed": "Fehlgeschlagen",
         "unavailable": "Kein Ergebnis"
       },
-      "releasesHeading": "Welche Distributionen erfüllen die Anforderungen?",
-      "releasesHtml": [
-        "<strong>Kubuntu 26.04 LTS oder neuer:</strong> 26.04 LTS enthält Plasma 6.6 und nutzt standardmäßig Wayland. Kubuntu 24.04 LTS liefert Plasma 5.27 aus und reicht nicht aus.",
-        "<strong>Fedora KDE Plasma Desktop oder Kinoite:</strong> Nutzen Sie eine aktuell unterstützte Version. Dies sind die KDE-Editionen, nicht Fedora Workstation.",
-        "<strong>KDE neon:</strong> Nutzen Sie die vollständig aktualisierte User Edition. Neon aktualisiert Plasma unabhängig von der Ubuntu-LTS-Basis.",
-        "<strong>openSUSE Leap 16.0 oder neuer:</strong> Wählen Sie bei der Installation KDE Plasma. Leap 16.0 enthält Plasma 6.4 mit Wayland-Sitzung.",
-        "<strong>Debian 13 oder neuer:</strong> Wählen Sie bei der Installation KDE Plasma. Debian 13 enthält Plasma 6.3.",
-        "<strong>openSUSE Tumbleweed oder Arch Linux:</strong> Nutzen Sie eine vollständig aktualisierte KDE-Plasma-Installation."
-      ],
-      "checkHeading": "System prüfen",
+      "checkSummary": "Wie prüfe ich das?",
       "checkGuiHtml": "Suchen Sie in den Systemeinstellungen nach <strong>Über dieses System</strong>. Prüfen Sie <strong>KDE-Plasma-Version: 6.3 oder neuer</strong> und <strong>Grafik-Plattform: Wayland</strong>.",
-      "checkCliIntro": "Oder führen Sie diese Befehle in einem Terminal Ihrer Desktop-Sitzung aus:",
-      "checkCliOutroHtml": "Die erste Zeile nennt Ihre Distribution. Die beiden anderen sollten Plasma 6.3 oder neuer sowie <code>Session: wayland</code> anzeigen.",
+      "checkCliHtml": "Im Terminal sollten diese Befehle Version 6.3 oder neuer und <code>wayland</code> anzeigen.",
       "nextLinksHtml": "<a href=\"{installHref}\">Installationsschritte ansehen</a> oder <a href=\"{simulatorHref}\">Browser-Simulator testen</a>. Der Simulator benötigt kein KDE und verändert Ihren Desktop nicht."
-    },
-    "setup": {
-      "title": "Einrichtung abschließen",
-      "paragraphsHtml": [
-        "Das Terminal-Installationsskript aktiviert ktiler, nachdem es auf bekannte Auto-Tiler und Konflikte bei globalen Kurzbefehlen geprüft hat. Beim Aktivieren können offene Fenster neu angeordnet werden. Das Skript deaktiviert weder andere Tiler noch entfernt es Kurzbefehle ohne Ihre Zustimmung.",
-        "Das Installationsskript fragt nach <a href=\"#window-gap\">Fenster- und Bildschirmrand-Abständen</a>. Drücken Sie <strong>Eingabe</strong>, um den jeweils angezeigten Wert zu übernehmen.",
-        "<strong>Zum Aktualisieren:</strong> Speichern Sie Ihre Arbeit und führen Sie den <a href=\"{installHref}\">Terminal-Installationsbefehl</a> erneut aus. Läuft ktiler bereits, drücken Sie <strong>Eingabe</strong> zum Aktualisieren oder <strong>N</strong>, um es unverändert laufen zu lassen. Das Skript sichert Ihre Dateien, deaktiviert ktiler kurzzeitig und aktiviert es anschließend wieder. Das Neuladen setzt sitzungsbezogene Layouts zurück und kann offene Fenster verschieben.",
-        "Wenn Sie abbrechen oder das Update nach dem Stoppen fehlschlägt, versucht das Skript, die vorherige Version wiederherzustellen und neu zu starten. Schlägt dies fehl, prüfen Sie <strong>KWin-Skripte</strong> und den im Terminal angezeigten Sicherungspfad.",
-        "<strong>Falls die Einrichtung stoppt:</strong> Deaktivieren Sie andere Auto-Tiler unter <strong>KWin-Skripte</strong> oder <strong>Arbeitsflächen-Effekte</strong>. Bei einem Tastenkürzel-Konflikt ändern Sie die Belegung unter <strong>ktiler Settings → Shortcuts</strong> oder <strong>Systemeinstellungen → Tastatur → Kurzbefehle</strong>. Das integrierte Fenstereinrasten und der Kachel-Editor von KDE sind keine separaten Auto-Tiler.",
-        "<strong>Manuell aktivieren:</strong> Öffnen Sie <strong>Systemeinstellungen → KWin-Skripte</strong>, haken Sie <strong>ktiler</strong> an und klicken Sie auf <strong>Anwenden</strong>. Dieser Schritt ist auch nach <strong>Aus Datei installieren…</strong> erforderlich. Fehlt ktiler in der Liste, schließen und öffnen Sie die Systemeinstellungen neu.",
-        "<strong>Systemabschnitt:</strong> Das Terminal-Installationsskript fügt ein Symbol im Systemabschnitt hinzu, wenn Python 3 mit PyGObject und Gio verfügbar ist. Ein Klick pausiert das Tiling oder setzt es fort. Ist ktiler in den Systemeinstellungen deaktiviert, öffnet das ausgegraute Symbol stattdessen <strong>KWin-Skripte</strong>. Die eigenständige <code>.kwinscript</code>-Datei installiert kein Systemabschnitt-Symbol."
-      ]
     },
     "shortcuts": {
       "title": "Tastenkürzel",
@@ -291,7 +276,7 @@
     "compatTitle": "Kompatibilität prüfen",
     "compatDesc": "Unterstützte Distributionen und Prüfung von Plasma-Version und Sitzungstyp.",
     "helpTitle": "Hilfe-Anleitung lesen",
-    "helpDesc": "Einrichtung, Tastenkürzel, Layouts, Größenänderung sowie Pausieren oder Deaktivieren.",
+    "helpDesc": "Tastenkürzel, Layouts, Größenänderung sowie Pausieren oder Deaktivieren.",
     "simulatorTitle": "Browser-Simulator testen",
     "simulatorDesc": "Tiling und Fensterverschieben ohne Installation von ktiler ausprobieren.",
     "sourceHeading": "Quellcode und Support",

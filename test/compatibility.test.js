@@ -6,7 +6,7 @@ import { plan } from "../ci/matrix.mjs";
 import { notify } from "../ci/notify.mjs";
 import { linuxDigest, selectTargets } from "../ci/weekly.mjs";
 import { jobChecks, latestChecks, recentChecks } from "../compatibility.js";
-import { locales } from "../i18n/locales.mjs";
+import { loadCatalog, locales } from "../i18n/locales.mjs";
 import { renderHelpHtml } from "../i18n/render.mjs";
 
 test("only the Halifax Sunday schedule and manual dispatch trigger the matrix", () => {
@@ -110,7 +110,36 @@ test("Help and README badges use the same job names as the regular matrix", () =
   for (const locale of locales) {
     const html = renderHelpHtml(locale);
     assert.match(html, /src="\/compatibility.js"/);
-    for (const { name } of distributions) assert.ok(html.includes(`data-distribution="${name}"`));
+    const names = [...html.matchAll(/data-distribution="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(names, distributions.map((row) => row.name));
+  }
+});
+
+test("Help renders the matrix directly with localized loading text and distribution notes", () => {
+  for (const locale of locales) {
+    const { checks, checkSummary, checkGuiHtml } = loadCatalog(locale).help.compatibility;
+    const html = renderHelpHtml(locale);
+    assert.doesNotMatch(html, /id="setup"|href="#setup"/);
+    const section = html.match(/<section id="compatibility"[\s\S]*?<\/section>/)[0];
+    const disclosure = section.match(/<details class="system-check">[\s\S]*?<\/details>/)?.[0];
+    assert.ok(disclosure?.includes(`<summary>${checkSummary}</summary>`));
+    assert.ok(disclosure.includes(checkGuiHtml));
+    assert.match(disclosure, /<code>plasmashell --version\necho "\$XDG_SESSION_TYPE"<\/code>/);
+    assert.doesNotMatch(section, /<ul>|\/etc\/os-release/);
+    assert.match(section, /<\/details>\s*<div id="compatibility-checks"/);
+    assert.ok(section.includes(checks.scope));
+    const ids = new Set();
+    for (const [, name, card] of section.matchAll(/data-distribution="([^"]+)">([\s\S]*?)<\/dl>/g)) {
+      assert.ok(card.includes(`<p data-versions>${checks.loading}</p>`));
+      const info = card.match(/popovertarget="([^"]+)" aria-label="([^"]+)"/);
+      if (!info) continue;
+      const [, id, label] = info;
+      assert.equal(label, checks.info.replace("{name}", name));
+      assert.ok(!ids.has(id));
+      ids.add(id);
+      assert.ok(card.includes(`id="${id}" popover>`));
+    }
+    assert.ok(ids.size > 0);
   }
 });
 
