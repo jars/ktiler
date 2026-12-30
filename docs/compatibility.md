@@ -47,6 +47,9 @@ The [workflow](../.github/workflows/compatibility.yml) builds the installer
 and both archives once. Every distribution verifies the checksums and runs each
 suite as a regular user in a new offline container with a read-only checkout.
 KWin runs with virtual outputs, its own home directory and a private D-Bus session.
+The three KWin suites use the host's `/dev/udmabuf` when available. This lets
+[KWin 6.8](https://invent.kde.org/plasma/kwin/-/blob/v6.8.4/src/core/gpumanager.cpp)
+create a software rendering device without access to a physical GPU or desktop.
 
 - **Node tests**, **Qt configuration** and **Installer suite** exercise the engine,
   site, native settings, translations, upgrades, cancellation and rollback. The
@@ -73,7 +76,10 @@ so the test does not need to upgrade or install KDE packages in neon.
 
 ## Run one distribution locally
 
-Use Linux x86-64 with Docker, Node 24, npm and zip. From the checkout root, run
+Use Linux x86-64 with Docker, Node 24, npm and zip. For KWin 6.8, check that
+`test -c /dev/udmabuf` succeeds on the Docker host. A missing device can prevent
+the compositor from starting and leave the installer's effects check unavailable.
+From the checkout root, run
 
 ```sh
 npm ci

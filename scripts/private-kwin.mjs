@@ -24,7 +24,12 @@ export async function waitFor(callback, message, timeout = 12000) {
 }
 
 export function startKWin({ outputs = 1, input = false } = {}) {
-  const env = { ...process.env, QT_LOGGING_RULES: "kwin_scripting.debug=true" };
+  // Both suites read KWin's script output from its pipes. Qt builds with
+  // journald support can otherwise send the diagnostics outside the test.
+  const env = {
+    ...process.env, QT_FORCE_STDERR_LOGGING: "1",
+    QT_LOGGING_RULES: "kwin_scripting.debug=true;js.debug=true",
+  };
   // Only the native input suite needs the private testing protocol.
   if (input) env.KWIN_WAYLAND_NO_PERMISSION_CHECKS = "1";
   return spawn("kwin_wayland", [
