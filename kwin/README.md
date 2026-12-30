@@ -107,6 +107,13 @@ compositor is started with `KWIN_WAYLAND_NO_PERMISSION_CHECKS=1` to expose the
 testing input protocol. **Never apply that environment setting to your desktop.**
 The shipped package contains neither the test bridge nor the input harness.
 
+To test the actual release artifacts, run `npm run build:kwin` followed by
+`npm run test:release` with the same dependencies and `plasmashell`. This
+starts two more private sessions, one for `install.sh --local` and one for
+the standalone archive. A separate observer verifies the resulting window
+geometry. See [distribution checks](../docs/compatibility.md) for the
+container equivalent and the limits of this coverage.
+
 Logs and the generated test script are kept in the printed temporary directory.
 
 The suite also tests live settings updates. To exercise **Apply**, **OK**, and

@@ -90,6 +90,15 @@
     "compatibility": {
       "title": "Compatibilidad con KDE Plasma",
       "leadHtml": "<strong>ktiler requiere KDE Plasma 6.3 o superior en una sesión de Wayland.</strong> Plasma 5 y las sesiones X11 no son compatibles.",
+      "checks": {
+        "coverage": "El desarrollador usa ktiler en un escritorio con Kubuntu 26.04 LTS. Las demás entradas se basan en la compatibilidad de cada distribución con Plasma y Wayland.",
+        "summary": "Mostrar los últimos resultados de las pruebas de GitHub",
+        "scope": "Las pruebas usan los paquetes de KDE de cada distribución en un contenedor. Comprueban el mosaico de ventanas en KWin sobre Wayland y ambos métodos de instalación. No cubren sesiones de escritorio completas.",
+        "loading": "Cargando resultados…",
+        "passed": "Correcto",
+        "failed": "Falló",
+        "unavailable": "Sin resultado"
+      },
       "releasesHeading": "¿Qué distribuciones cumplen los requisitos?",
       "releasesHtml": [
         "<strong>Kubuntu 26.04 LTS o superior:</strong> 26.04 LTS incluye Plasma 6.6 y usa Wayland por defecto. Kubuntu 24.04 LTS incluye Plasma 5.27 y no cumple el requisito.",

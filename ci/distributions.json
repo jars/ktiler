@@ -1,0 +1,8 @@
+{
+  "targets": [
+    { "family": "debian", "version": "13", "pullRequest": true },
+    { "family": "ubuntu", "version": "26.04", "pullRequest": true },
+    { "family": "ubuntu", "version": "26.10", "pullRequest": false }
+  ],
+  "watchOnly": { "fedora": "45", "opensuse": "16.1" }
+}
