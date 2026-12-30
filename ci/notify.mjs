@@ -32,9 +32,7 @@ export async function notify(alerts, runId, request) {
     const run = `https://github.com/${repository}/actions/runs/${runId}`;
     const action = trial
       ? `Check the experimental **${name}** job in [this run](${run}). Verify the KDE versions and both install paths before adding the release to the regular matrix.`
-      : stage === "end of life"
-        ? "Check the vendor’s support dates and decide whether to retire this target."
-        : "This distribution is watch-only. Review the KDE packages and desktop requirements before adding coverage.";
+      : "Check the vendor’s support dates and decide whether to retire this target.";
     const body = `[Release information](${url})\n\n${action}\n\n[How to update the matrix](https://github.com/${repository}/blob/master/docs/compatibility.md)`;
     await request("", { title, body });
     titles.add(title);

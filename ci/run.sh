@@ -3,20 +3,7 @@
 set -eu
 image=$1
 case "$2" in
-    versions)
-        set -- sh -ec '
-            . /etc/os-release
-            version() {
-                pkg=$(dpkg-query -W -f="\${Version}" "$1")
-                pkg=${pkg#*:}
-                printf "%s" "${pkg%%-*}"
-            }
-            printf "os=%s %s\n" "$ID" "$VERSION_ID"
-            printf "plasma=%s\n" "$(version plasma-workspace)"
-            printf "kwin=%s\n" "$(version kwin-wayland)"
-            printf "qt=%s\n" "$(pkg-config --modversion Qt6Core)"
-            printf "kpackage=%s\n" "$(version kpackagetool6)"
-        ' ;;
+    versions) set -- sh ci/versions.sh ;;
     unit) set -- node --test test/*.test.js ;;
     branding) set -- node scripts/test-branding.mjs ;;
     installer) set -- node scripts/test-web-install.mjs ;;

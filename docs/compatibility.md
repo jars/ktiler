@@ -8,13 +8,38 @@ The [README badges](../README.md#kde-packages-tested-on-wayland) use
 filtered by job name on `master`.
 
 [Help](https://ktiler.org/help/#compatibility) uses the same distribution names.
-Expanding the results requests the latest completed push, scheduled or manual run
-on `master` from GitHub's public [runs](https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow)
+Expanding the results requests the latest completed check on `master` from GitHub’s public [runs](https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow)
 and [jobs](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run)
 APIs. The heading of each result shows the whole job, including unit and
 configuration tests. The three rows show KWin and the two install paths.
-Missing or skipped checks have no passing result. If GitHub rate-limits the
-requests, follow the GitHub Actions link.
+Each card shows the date of the actual test and links to the original job, even
+when the latest Sunday check reused its result. A missing or failed check never
+counts as a pass. If GitHub rate-limits the requests, follow the GitHub Actions link.
+
+## When the tests run
+
+GitHub [schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+the workflow every Sunday at **8:17 p.m. Atlantic time** (`America/Halifax`),
+including daylight saving time. The schedule takes effect on the default branch.
+Pushes and pull requests do not start runs. **Run workflow** in GitHub Actions
+forces a full test, including when the hashes match.
+
+The planner checks for releases and resolves the Linux amd64 SHA-256 digest of
+each container image without pulling its layers. A previous pass can be reused
+only for the same branch, commit SHA, distribution and image digest.
+
+- A change on `master` retests every target. A change to one image retests that
+  target. A new target or a missing, failed or cancelled result also gets a run.
+- The planner follows explicit reuse records through up to 14 completed runs.
+  If history expires or GitHub cannot supply it, the tests run again. When the
+  registry cannot provide a digest, a test by tag is attempted and never cached.
+- If everything matches, the workflow skips packaging, artifact uploads and
+  distro jobs. The small planning job still runs. Release alerts stay active.
+
+An image hash covers the base filesystem. Packages installed from external
+repositories can change independently. Use a manual run to pick up a KDE update
+when the base image hasn't changed. The [standard GitHub-hosted runners used here](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+are free for public repositories.
 
 ## What a pass means
 
@@ -40,7 +65,11 @@ observer to verify that the unmodified script tiles two Qt Wayland windows.
 The containers use the distribution's KDE packages. They do not boot a Kubuntu
 image, log in through SDDM, click through System Settings, exercise the public
 download URL or test a physical GPU. A full desktop claim needs a separate
-desktop test. In particular, Fedora KDE and Kinoite need distinct coverage.
+desktop test. The Kinoite check starts with the Fedora Kinoite filesystem and
+adds build tools to a disposable image. It does not exercise boot, upgrades
+or rollback on an Atomic Desktop. KDE neon runs both test helpers against its own
+Qt and KF6 libraries. A separate Debian build stage compiles those two clients
+so the test does not need to upgrade or install KDE packages in neon.
 
 ## Run one distribution locally
 
@@ -49,7 +78,7 @@ Use Linux x86-64 with Docker, Node 24, npm and zip. From the checkout root, run
 ```sh
 npm ci
 npm run build:kwin
-docker build --pull --build-arg IMAGE=debian:13-slim -t ktiler-test ci
+ci/build.sh debian:13-slim apt
 (
     set -e
     for suite in versions unit branding installer kwin terminal direct
@@ -59,40 +88,48 @@ docker build --pull --build-arg IMAGE=debian:13-slim -t ktiler-test ci
 )
 ```
 
-Use `ubuntu:26.04` or `ubuntu:26.10` for Ubuntu. Run just one step with
-`ci/run.sh ktiler-test terminal`. Rebuild the release after changing the installer
-or script. Rebuild the image to pick up current packages.
+Use `ubuntu:26.04` or `ubuntu:26.10` for Ubuntu. Other families require their
+own package recipe. For example, build Fedora with
+
+```sh
+ci/build.sh registry.fedoraproject.org/fedora:45 fedora
+```
+
+Run `GITHUB_EVENT_NAME=workflow_dispatch node ci/weekly.mjs` to see the exact
+`image`, `recipe` and `digest` for each target. To pin a specific image, append
+`@sha256:…` to the tag. Run one step with `ci/run.sh ktiler-test terminal`.
+Rebuild the release after changing the installer or script. Rebuild the image
+to pick up current packages.
 
 ## Release monitoring and promotion
 
-[distributions.json](../ci/distributions.json) defines regular targets and
-the latest reviewed versions of watch-only families. Pull requests run the
-`pullRequest` subset. Pushes to `master` run all regular targets. Manual runs and
-the daily 05:17 UTC schedule also check for releases. Preview discovery locally
-with `GITHUB_EVENT_NAME=workflow_dispatch node ci/matrix.mjs`.
+[distributions.json](../ci/distributions.json) defines regular targets.
+[distributions.mjs](../ci/distributions.mjs) maps families to approved registries
+and package recipes. KDE neon User Edition, openSUSE Tumbleweed and Arch Linux
+track rolling tags. Run `GITHUB_EVENT_NAME=workflow_dispatch node ci/matrix.mjs`
+to preview release discovery without Docker or issue creation.
 
 - The [Kubuntu image index](https://cdimage.ubuntu.com/kubuntu/releases/) must
   list an amd64 desktop beta or final ISO. Snapshot folders alone are ignored.
   New releases get an experimental Ubuntu package job. A missing Docker tag
   or broken package set can fail this job without blocking the regular matrix.
-- [endoflife.date](https://endoflife.date/docs/api/v1/) supplies Debian releases,
-  Fedora and openSUSE Leap notices, and end-of-life reminders for regular
-  targets. New Debian releases get experimental jobs. Fedora and openSUSE are
-  watch-only. Check vendor dates before retiring a target, especially for
+- [endoflife.date](https://endoflife.date/docs/api/v1/) supplies new releases
+  and end-of-life reminders. New Debian, Fedora, Kinoite and openSUSE Leap
+  releases get experimental jobs. Fedora and Kinoite share a release calendar
+  and have separate container images. Check vendor dates before retiring a target, especially for
   Kubuntu, whose support period may differ from Ubuntu's. A failed feed
   produces a warning while regular tests continue.
 - Only a scheduled run in `jars/ktiler` can open an issue. Enable Issues and
   subscribe to issue notifications in the repository's **Watch** menu.
   The notification job alone requests write access to issues. It checks both
   open and closed bot issues by title so a beta and final release each get a
-  single notice. Experimental jobs are retried on the next discovery run.
+  single notice. Failed experimental jobs retry on the next discovery run.
   GitHub can [pause scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
   after 60 days without activity in a public repository.
 
-After checking the job logs, add the family and version to `targets` and choose
-whether to run it on pull requests. Add its badge to the README using the exact
+After checking the job logs, add the family and version to `targets`.
+Add its badge to the README using the exact
 URL-encoded job name for both `nameFilter` and `label`. Run `npm test` to verify
 the names and localized Help pages. Review the release guidance in each website
-catalog separately. For a watch-only release, advance the reviewed version in
-`watchOnly` after triage. Adding a new package manager also requires a matching
+catalog separately. Adding a new package manager also requires a matching
 image recipe, version probes and a target mapping.

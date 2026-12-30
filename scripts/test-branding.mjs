@@ -46,10 +46,13 @@ const identical = await planInstallation(directory, paths);
 assert.equal(identical.packageUnchanged, true);
 await installKWin(identical, { run() { assert.fail("Identical packages should not invoke KPackage"); } });
 assert.equal(await readFile(path.join(environment.XDG_CONFIG_HOME, "kwinrc"), "utf8"), config);
-execFileSync("cmake", ["-S", path.join(root, "test/native"), "-B", path.join(temporary, "build")], { stdio: "inherit" });
-execFileSync("cmake", ["--build", path.join(temporary, "build"), "--parallel", "2"], { stdio: "inherit" });
+const build = process.env.KTILER_TEST_BIN || path.join(temporary, "build");
+if (!process.env.KTILER_TEST_BIN) {
+  execFileSync("cmake", ["-S", path.join(root, "test/native"), "-B", build], { stdio: "inherit" });
+  execFileSync("cmake", ["--build", build, "--parallel", "2"], { stdio: "inherit" });
+}
 const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
-execFileSync("dbus-run-session", ["--", path.join(temporary, "build/branding"), upgrade.installed, temporary, version], {
+execFileSync("dbus-run-session", ["--", path.join(build, "branding"), upgrade.installed, temporary, version], {
   env: environment, stdio: "inherit",
 });
 console.log(`Light/dark Configure previews: ${temporary}/{configure,shortcuts}-{light,dark}.png`);

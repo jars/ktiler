@@ -1,5 +1,5 @@
 import { pathToFileURL } from "node:url";
-import { families, target, targets, watchOnly } from "./distributions.mjs";
+import { distributions, target, targets } from "./distributions.mjs";
 
 const kubuntu = "https://cdimage.ubuntu.com/kubuntu/releases/";
 const compare = (a, b) => a.localeCompare(b, "en", { numeric: true });
@@ -42,37 +42,43 @@ async function lifecycle(family, fetchUrl) {
   const releases = result.releases.filter(({ name, releaseDate, isEol }) =>
     typeof name === "string" && pattern.test(name) && typeof isEol === "boolean" && Date.parse(releaseDate) <= Date.now());
   if (!releases.length || result.name !== family) throw new Error(`Invalid lifecycle data for ${family}`);
-  const tracked = targets.filter((row) => row.family === family).map((row) => row.version);
-  const latest = watchOnly[family] ?? tracked.sort(compare).at(-1);
   const changes = [];
   const newest = releases.map(({ name }) => name).sort(compare).at(-1);
-  for (const { name: version, isEol } of releases) {
-    if (tracked.includes(version) && isEol === true) {
-      changes.push({ family, version, stage: "end of life", url });
-    } else if (family !== "ubuntu" && !isEol && version === newest && compare(version, latest) > 0) {
-      changes.push({ family, version, stage: "release", url });
+  // Both Fedora products follow the same release calendar but have their
+  // own images, results and promotion decisions.
+  for (const product of family === "fedora" ? ["fedora", "kinoite"] : [family]) {
+    const tracked = targets.filter((row) => row.family === product).map((row) => row.version);
+    const latest = tracked.sort(compare).at(-1);
+    if (!latest) continue;
+    for (const { name: version, isEol } of releases) {
+      if (tracked.includes(version) && isEol) {
+        changes.push({ family: product, version, stage: "end of life", url });
+      } else if (family !== "ubuntu" && !isEol && version === newest && compare(version, latest) > 0) {
+        changes.push({ family: product, version, stage: "release", url });
+      }
     }
   }
   return changes;
 }
 
 export async function plan(event, fetchUrl = get) {
-  const include = targets.filter((row) => event !== "pull_request" || row.pullRequest).map((row) => target(row));
+  const include = [...distributions];
   const alerts = [];
   const warnings = [];
   if (event === "schedule" || event === "workflow_dispatch") {
-    const feeds = [kubuntuReleases(fetchUrl), ...Object.keys(families).map((family) => lifecycle(family, fetchUrl))];
+    const feeds = [kubuntuReleases(fetchUrl), ...["debian", "ubuntu", "fedora", "opensuse"].map((family) => lifecycle(family, fetchUrl))];
     for (const result of await Promise.allSettled(feeds)) {
       if (result.status === "rejected") {
         warnings.push(result.reason.message);
         continue;
       }
       for (const release of result.value) {
-        const { family, version, stage, url } = release;
-        const name = `${families[family]} ${version}`;
-        const trial = !watchOnly[family] && stage !== "end of life";
+        const { stage, url } = release;
+        const candidate = target(release, true);
+        const { name } = candidate;
+        const trial = stage !== "end of life";
         if (alerts.some((alert) => alert.name === name && alert.stage === stage)) continue;
-        if (trial) include.push(target(release, true));
+        if (trial) include.push(candidate);
         alerts.push({ name, stage, url, trial });
       }
     }

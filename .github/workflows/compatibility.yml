@@ -1,10 +1,8 @@
 name: Plasma compatibility
 on:
-  pull_request:
-  push:
-    branches: [master, feature/distro-compatibility]
   schedule:
-    - cron: '17 5 * * *'
+    - cron: '17 20 * * 0'
+      timezone: America/Halifax
   workflow_dispatch:
 
 permissions:
@@ -20,11 +18,15 @@ concurrency:
 
 jobs:
   build:
-    name: Build release
+    name: Plan and build
+    permissions:
+      actions: read
+      contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      build: ${{ steps.plan.outputs.build }}
       alerts: ${{ steps.plan.outputs.alerts }}
       version: ${{ steps.package.outputs.version }}
     steps:
@@ -36,8 +38,14 @@ jobs:
           node-version: 24
       - name: Select distributions
         id: plan
-        run: node ci/matrix.mjs | tee -a "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ci/weekly.mjs | tee -a "$GITHUB_OUTPUT"
+      - name: Reuse unchanged results
+        if: steps.plan.outputs.reused != '0'
+        run: echo "See the run summary for the original passing jobs."
       - name: Build both archives and the installer
+        if: steps.plan.outputs.build == 'true'
         id: package
         run: |
           npm ci
@@ -46,8 +54,10 @@ jobs:
           cd dist
           sha256sum install.sh ktiler.kwinscript releases/*/ktiler.kwinscript | tee SHA256SUMS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.plan.outputs.build == 'true'
         with:
           name: ktiler-release
+          retention-days: 7
           if-no-files-found: error
           path: |
             dist/install.sh
@@ -57,6 +67,7 @@ jobs:
 
   test:
     needs: build
+    if: needs.build.outputs.build == 'true'
     name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -75,22 +86,25 @@ jobs:
         with:
           name: ktiler-release
           path: dist
-      - name: Prepare KDE packages and verify release
+      - name: Prepare KDE packages ${{ matrix.digest }}
         id: prepare
         env:
           BASE_IMAGE: ${{ matrix.image }}
+          DIGEST: ${{ matrix.digest }}
+          RECIPE: ${{ matrix.recipe }}
           EXPERIMENTAL: ${{ matrix.experimental }}
           KTILER_VERSION: ${{ needs.build.outputs.version }}
         run: |
           npm ci
           (cd dist && sha256sum -c SHA256SUMS)
-          docker build --pull --build-arg "IMAGE=$BASE_IMAGE" -t ktiler-test ci
+          ci/build.sh "$BASE_IMAGE" "$RECIPE" "$DIGEST"
           ci/run.sh ktiler-test versions | tee "$RUNNER_TEMP/versions.txt"
           cat "$RUNNER_TEMP/versions.txt" >> "$GITHUB_OUTPUT"
           {
             echo "### $BASE_IMAGE · ktiler $KTILER_VERSION"
             if [ "$EXPERIMENTAL" = true ]; then echo "Experimental target"; fi
             echo '~~~'
+            echo "image=${BASE_IMAGE}${DIGEST:+@$DIGEST}"
             cat "$RUNNER_TEMP/versions.txt" dist/SHA256SUMS
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"

@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, writeFile, chmod } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, chmod, symlink } from "node:fs/promises";
 import { execFileSync, spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -14,10 +14,14 @@ for (const name of ["runtime", "config", "data", "cache", "state", "home"]) {
   await mkdir(path.join(temporary, name));
 }
 await chmod(path.join(temporary, "runtime"), 0o700);
-const libexec = execFileSync("pkg-config", ["--variable=libexecdir", "Qt6Core"], { encoding: "utf8" }).trim();
-const flags = execFileSync("pkg-config", ["--cflags", "--libs", "Qt6Widgets", "Qt6DBus", "wayland-client"], { encoding: "utf8" }).trim().split(/\s+/);
-execFileSync(path.join(libexec, "moc"), [path.join(root, "test/native/harness.cpp"), "-o", path.join(temporary, "harness.moc")]);
-execFileSync("g++", ["-std=c++17", "-fPIC", `-I${temporary}`, path.join(root, "test/native/harness.cpp"), "-o", path.join(temporary, "harness"), ...flags]);
+if (process.env.KTILER_TEST_BIN) {
+  await symlink(path.join(process.env.KTILER_TEST_BIN, "harness"), path.join(temporary, "harness"));
+} else {
+  const libexec = execFileSync("pkg-config", ["--variable=libexecdir", "Qt6Core"], { encoding: "utf8" }).trim();
+  const flags = execFileSync("pkg-config", ["--cflags", "--libs", "Qt6Widgets", "Qt6DBus", "wayland-client"], { encoding: "utf8" }).trim().split(/\s+/);
+  execFileSync(path.join(libexec, "moc"), [path.join(root, "test/native/harness.cpp"), "-o", path.join(temporary, "harness.moc")]);
+  execFileSync("g++", ["-std=c++17", "-fPIC", `-I${temporary}`, path.join(root, "test/native/harness.cpp"), "-o", path.join(temporary, "harness"), ...flags]);
+}
 if (!release && process.env.KTILER_TEST_STOCK_DIALOG === "1") {
   const build = path.join(temporary, "build");
   execFileSync("cmake", ["-S", path.join(root, "test/native"), "-B", build, "-DKTILER_TEST_KCM=ON"], { stdio: "inherit" });

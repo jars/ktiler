@@ -1,8 +1,14 @@
 {
   "targets": [
-    { "family": "debian", "version": "13", "pullRequest": true },
-    { "family": "ubuntu", "version": "26.04", "pullRequest": true },
-    { "family": "ubuntu", "version": "26.10", "pullRequest": false }
-  ],
-  "watchOnly": { "fedora": "45", "opensuse": "16.1" }
+    { "family": "debian", "version": "13" },
+    { "family": "ubuntu", "version": "26.04" },
+    { "family": "ubuntu", "version": "26.10" },
+    { "family": "fedora", "version": "45" },
+    { "family": "kinoite", "version": "45" },
+    { "family": "neon", "version": "user" },
+    { "family": "opensuse", "version": "16.0" },
+    { "family": "opensuse", "version": "16.1" },
+    { "family": "tumbleweed", "version": "latest" },
+    { "family": "arch", "version": "base" }
+  ]
 }
