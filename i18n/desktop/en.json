@@ -113,6 +113,7 @@
     "errStateDiff": "KWin's configured and running states differ. Check KWin Scripts before enabling.",
     "beforeEnabling": "Before enabling",
     "checkingNote": "Checking for known auto-tilers and conflicting global shortcuts.",
+    "waitingForKWin": "Waiting for KWin to detect the new script…",
     "otherTilers": "Other tilers",
     "tilersList": "Known auto-tilers enabled or running: {tilers}.",
     "tilersDisable": "Disable them in System Settings → KWin Scripts or Desktop Effects, then click Apply.",

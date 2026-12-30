@@ -26,6 +26,25 @@ meets both requirements out of the box. [Check other distributions and your
 current session](https://ktiler.org/help#compatibility). The packaged KWin
 script runs without Node.js or a compiler.
 
+### KDE packages tested on Wayland
+
+[![Debian 13](https://img.shields.io/github/check-runs/jars/ktiler/master?nameFilter=Debian%2013&label=Debian%2013)](https://github.com/jars/ktiler/actions/workflows/compatibility.yml?query=branch%3Amaster)
+[![Ubuntu 26.04](https://img.shields.io/github/check-runs/jars/ktiler/master?nameFilter=Ubuntu%2026.04&label=Ubuntu%2026.04)](https://github.com/jars/ktiler/actions/workflows/compatibility.yml?query=branch%3Amaster)
+[![Ubuntu 26.10](https://img.shields.io/github/check-runs/jars/ktiler/master?nameFilter=Ubuntu%2026.10&label=Ubuntu%2026.10)](https://github.com/jars/ktiler/actions/workflows/compatibility.yml?query=branch%3Amaster)
+[![Fedora 45](https://img.shields.io/github/check-runs/jars/ktiler/master?nameFilter=Fedora%2045&label=Fedora%2045)](https://github.com/jars/ktiler/actions/workflows/compatibility.yml?query=branch%3Amaster)
+[![Fedora Kinoite 45](https://img.shields.io/github/check-runs/jars/ktiler/master?nameFilter=Fedora%20Kinoite%2045&label=Fedora%20Kinoite%2045)](https://github.com/jars/ktiler/actions/workflows/compatibility.yml?query=branch%3Amaster)
+[![KDE neon User](https://img.shields.io/github/check-runs/jars/ktiler/master?nameFilter=KDE%20neon%20User&label=KDE%20neon%20User)](https://github.com/jars/ktiler/actions/workflows/compatibility.yml?query=branch%3Amaster)
+[![openSUSE Leap 16.0](https://img.shields.io/github/check-runs/jars/ktiler/master?nameFilter=openSUSE%20Leap%2016.0&label=openSUSE%20Leap%2016.0)](https://github.com/jars/ktiler/actions/workflows/compatibility.yml?query=branch%3Amaster)
+[![openSUSE Leap 16.1](https://img.shields.io/github/check-runs/jars/ktiler/master?nameFilter=openSUSE%20Leap%2016.1&label=openSUSE%20Leap%2016.1)](https://github.com/jars/ktiler/actions/workflows/compatibility.yml?query=branch%3Amaster)
+[![openSUSE Tumbleweed](https://img.shields.io/github/check-runs/jars/ktiler/master?nameFilter=openSUSE%20Tumbleweed&label=openSUSE%20Tumbleweed)](https://github.com/jars/ktiler/actions/workflows/compatibility.yml?query=branch%3Amaster)
+[![Arch Linux](https://img.shields.io/github/check-runs/jars/ktiler/master?nameFilter=Arch%20Linux&label=Arch%20Linux)](https://github.com/jars/ktiler/actions/workflows/compatibility.yml?query=branch%3Amaster)
+
+Each check runs the terminal installer and the standalone `.kwinscript` in
+separate containers, then verifies that KWin tiles real Wayland windows.
+Full desktop images are outside this coverage.
+[See results by install method](https://ktiler.org/help/#compatibility) ·
+[Reproduce a run or add a distribution](docs/compatibility.md)
+
 [KWin documentation](kwin/README.md) ·
 [Help improve translations](i18n/) ·
 [Report an issue](https://github.com/jars/ktiler/issues) ·

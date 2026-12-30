@@ -163,7 +163,11 @@ setup_desktop() {
             return
         fi
     done
-    run_setup "$1"
+    if [ "$action" = --install ]; then
+        run_setup --fresh "$1"
+    else
+        run_setup "$1"
+    fi
 }
 
 install_tray() {

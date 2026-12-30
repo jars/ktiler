@@ -1,0 +1,147 @@
+name: Plasma compatibility
+on:
+  schedule:
+    - cron: '17 20 * * 0'
+      timezone: America/Halifax
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: compatibility-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Plan and build
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      build: ${{ steps.plan.outputs.build }}
+      alerts: ${{ steps.plan.outputs.alerts }}
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Select distributions
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ci/weekly.mjs | tee -a "$GITHUB_OUTPUT"
+      - name: Reuse unchanged results
+        if: steps.plan.outputs.reused != '0'
+        run: echo "See the run summary for the original passing jobs."
+      - name: Build both archives and the installer
+        if: steps.plan.outputs.build == 'true'
+        id: package
+        run: |
+          npm ci
+          npm run build:kwin
+          echo "version=$(node -p 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
+          cd dist
+          sha256sum install.sh ktiler.kwinscript releases/*/ktiler.kwinscript | tee SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.plan.outputs.build == 'true'
+        with:
+          name: ktiler-release
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            dist/install.sh
+            dist/ktiler.kwinscript
+            dist/releases/
+            dist/SHA256SUMS
+
+  test:
+    needs: build
+    if: needs.build.outputs.build == 'true'
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
+    continue-on-error: ${{ matrix.experimental }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ktiler-release
+          path: dist
+      - name: Prepare KDE packages ${{ matrix.digest }}
+        id: prepare
+        env:
+          BASE_IMAGE: ${{ matrix.image }}
+          DIGEST: ${{ matrix.digest }}
+          RECIPE: ${{ matrix.recipe }}
+          EXPERIMENTAL: ${{ matrix.experimental }}
+          KTILER_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          npm ci
+          (cd dist && sha256sum -c SHA256SUMS)
+          ci/build.sh "$BASE_IMAGE" "$RECIPE" "$DIGEST"
+          ci/run.sh ktiler-test versions | tee "$RUNNER_TEMP/versions.txt"
+          cat "$RUNNER_TEMP/versions.txt" >> "$GITHUB_OUTPUT"
+          {
+            echo "### $BASE_IMAGE · ktiler $KTILER_VERSION"
+            if [ "$EXPERIMENTAL" = true ]; then echo "Experimental target"; fi
+            echo '~~~'
+            echo "image=${BASE_IMAGE}${DIGEST:+@$DIGEST}"
+            cat "$RUNNER_TEMP/versions.txt" dist/SHA256SUMS
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Node tests
+        run: ci/run.sh ktiler-test unit
+      - name: Qt configuration
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ci/run.sh ktiler-test branding
+      - name: Installer suite
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ci/run.sh ktiler-test installer
+      - name: Native KWin ${{ steps.prepare.outputs.kwin }} / Plasma ${{ steps.prepare.outputs.plasma }} / ktiler ${{ needs.build.outputs.version }}
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ci/run.sh ktiler-test kwin
+      - name: Terminal release
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ci/run.sh ktiler-test terminal
+      - name: Direct archive
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: ci/run.sh ktiler-test direct
+
+  notify:
+    needs: [build, test]
+    if: >-
+      ${{ !cancelled() && github.event_name == 'schedule' && github.repository == 'jars/ktiler' &&
+          needs.build.result == 'success' && needs.build.outputs.alerts != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Report new distributions and retired versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALERTS: ${{ needs.build.outputs.alerts }}
+        run: node ci/notify.mjs

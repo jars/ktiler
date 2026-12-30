@@ -113,6 +113,7 @@
     "errStateDiff": "KWins konfigurerade och körande tillstånd skiljer sig åt. Kontrollera KWin-skript innan du aktiverar.",
     "beforeEnabling": "Före aktivering",
     "checkingNote": "Kontrollerar kända auto-tilers och konflikter med globala genvägar.",
+    "waitingForKWin": "Väntar på att KWin ska hitta det nya skriptet…",
     "otherTilers": "Andra tiling-skript",
     "tilersList": "Kända auto-tilers som är aktiverade eller körs: {tilers}.",
     "tilersDisable": "Inaktivera dem i Systeminställningar → KWin-skript eller Skrivbordseffekter och klicka på Verkställ.",

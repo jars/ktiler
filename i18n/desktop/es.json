@@ -113,6 +113,7 @@
     "errStateDiff": "El estado configurado y el estado en ejecución en KWin difieren. Revisa Scripts de KWin antes de activar.",
     "beforeEnabling": "Antes de activar",
     "checkingNote": "Comprobando otros gestores de mosaico conocidos y conflictos de atajos globales.",
+    "waitingForKWin": "Esperando a que KWin detecte el nuevo script…",
     "otherTilers": "Otros gestores de mosaico",
     "tilersList": "Otros gestores automáticos activados o en ejecución: {tilers}.",
     "tilersDisable": "Desactívalos en Preferencias del sistema → Scripts de KWin o Efectos del escritorio y pulsa Aplicar.",

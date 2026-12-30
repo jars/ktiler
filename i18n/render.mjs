@@ -1,3 +1,4 @@
+import { distributions } from "../ci/distributions.mjs";
 import {
   SITE_ORIGIN,
   defaultLocale,
@@ -386,6 +387,29 @@ ${renderFooter(locale, "home", catalog)}
 `;
 }
 
+function renderChecks(labels) {
+  const workflow = "https://github.com/jars/ktiler/actions/workflows/compatibility.yml";
+  const cards = distributions.map(({ name }) => `          <div data-distribution="${esc(name)}">
+            <h4><a href="${workflow}">${esc(name)}</a> <span data-check="overall">—</span></h4>
+            <p data-versions></p>
+            <dl>
+              <dt>KWin</dt><dd data-check="kwin">—</dd>
+              <dt>install.sh</dt><dd data-check="terminal">—</dd>
+              <dt>.kwinscript</dt><dd data-check="direct">—</dd>
+            </dl>
+          </div>`).join("\n");
+
+  return `      <details id="compatibility-checks" data-loading="${esc(labels.loading)}"
+        data-passed="${esc(labels.passed)}" data-failed="${esc(labels.failed)}" data-unavailable="${esc(labels.unavailable)}">
+        <summary>${esc(labels.summary)}</summary>
+        <p>${esc(labels.scope)}</p>
+        <p><a data-run href="${workflow}">GitHub Actions</a> · <span role="status">${esc(labels.unavailable)}</span></p>
+        <div class="compatibility-jobs">
+${cards}
+        </div>
+      </details>`;
+}
+
 export function renderHelpHtml(locale) {
   const catalog = loadCatalog(locale);
   const help = catalog.help;
@@ -448,6 +472,7 @@ ${banner ? `${banner}\n` : ""}</head>
   <a class="skip-link" href="#main">${esc(catalog.nav.skipToContent)}</a>
 ${renderHeader(locale, "help", catalog)}
 
+  <script type="module" src="/compatibility.js"></script>
   <main class="help page-width" id="main">
     <h1>${esc(help.h1)}</h1>
     <nav aria-label="${esc(help.onThisPageLabel)}">
@@ -464,9 +489,11 @@ ${renderHeader(locale, "help", catalog)}
       <h2 id="compatibility-title">${esc(help.compatibility.title)}</h2>
       <p>${help.compatibility.leadHtml}</p>
       <h3>${esc(help.compatibility.releasesHeading)}</h3>
+      <p>${esc(help.compatibility.checks.coverage)}</p>
       <ul>
 ${releases}
       </ul>
+${renderChecks(help.compatibility.checks)}
       <h3>${esc(help.compatibility.checkHeading)}</h3>
       <p>${help.compatibility.checkGuiHtml}</p>
       <p>${esc(help.compatibility.checkCliIntro)}</p>

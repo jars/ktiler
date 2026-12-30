@@ -64,6 +64,7 @@ export const siteFiles = new Map([
     "install-terminal.js",
     "i18n-runtime.js",
     "lang-ui.js",
+    "compatibility.js",
     "window-apps.css",
     "app.js",
     "simulator.js",

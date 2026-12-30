@@ -136,7 +136,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   assert.match(compatibility, /Kubuntu 26\.04 LTS[\s\S]*Fedora KDE Plasma Desktop[\s\S]*KDE neon[\s\S]*openSUSE Leap 16\.0[\s\S]*Debian 13/);
   assert.match(compatibility, /About this System[\s\S]*Graphics Platform: Wayland/);
   assert.match(compatibility, /plasmashell --version[\s\S]*XDG_SESSION_TYPE/);
-  for (const name of ["showcase", "display-view", "window-previews", "keycaps", "install-terminal", "i18n-runtime", "lang-ui"]) {
+  for (const name of ["showcase", "display-view", "window-previews", "keycaps", "install-terminal", "i18n-runtime", "lang-ui", "compatibility"]) {
     const module = await get(`/${name}.js`, { method: "HEAD" });
     assert.equal(module.status, 200);
     assert.match(module.headers.get("content-type"), /^text\/javascript/);

@@ -15,7 +15,8 @@ if child == 0:
     os.execvp(sys.argv[2], sys.argv[2:])
 step = next(steps, None)
 buffer = b""
-deadline = time.monotonic() + 25
+# A fresh install immediately after login can outlast KPackage's 20s cache.
+deadline = time.monotonic() + 45
 try:
     while time.monotonic() < deadline:
         if not select.select([terminal], [], [], 0.2)[0]:

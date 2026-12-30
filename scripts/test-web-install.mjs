@@ -112,7 +112,8 @@ elif method == "start":
     metadata = Path(os.environ["XDG_DATA_HOME"]) / "kwin/scripts/ktiler/metadata.json"
     version = json.loads(metadata.read_text())["KPlugin"]["Version"]
     state.setdefault("transitions", []).append([version, enabled])
-    state["loaded"] = state.get("stayLoaded", False) or (enabled and version != state.get("refuseVersion")
+    state["loaded"] = state.get("stayLoaded", False) or (enabled and state["starts"] > state.get("cachedStarts", 0)
+                                                       and version != state.get("refuseVersion")
                                                        and os.environ.get("KTILER_TEST_ACTIVATION_FAIL") != "1")
     state["gap"] = setting("WindowGap", "0", "Script-ktiler")
     state["edgeGap"] = setting("DisplayEdgeGap", "0", "Script-ktiler")
@@ -382,12 +383,15 @@ install({ XDG_DATA_HOME: "invalid-relative" }, /system-wide ktiler/);
 await assert.rejects(metadata(path.join(freshData, "kwin/scripts/ktiler")), { code: "ENOENT" });
 await rm(path.join(systemPackage, "metadata.json"));
 await writeFile(kwinrc, disabled);
-await writeBus();
+// At login the first Apply can return successfully with a stale package list.
+await writeBus({ cachedStarts: 1 });
 const noGio = path.join(temporary, "no-gi");
 await mkdir(noGio);
 await writeFile(path.join(noGio, "gi.py"), "raise ImportError('test missing PyGObject')\n");
 const withoutTray = install({ XDG_DATA_HOME: "invalid-relative", PYTHONPATH: noGio });
 assert.match(withoutTray, /Skipped the optional system tray toggle/);
+assert.match(withoutTray, /Waiting for KWin to detect the new script/);
+assert.deepEqual((await busState()).transitions, [[version, true], [version, true]]);
 assert.match(withoutTray, /✓ ktiler is installed and enabled/);
 await assert.rejects(readFile(path.join(freshData, "ktiler/tray.py")), { code: "ENOENT" });
 assert.deepEqual(await metadata(path.join(freshData, "kwin/scripts/ktiler")), branded);

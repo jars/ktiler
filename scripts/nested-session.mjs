@@ -1,23 +1,14 @@
 import assert from "node:assert/strict";
-import { spawn, execFile, execFileSync } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 import path from "node:path";
 import { buildKWin, buildKWinRelease } from "./build-kwin.mjs";
 import { installKWin, planInstallation } from "./install-kwin.mjs";
 import { reloadKWin } from "./dev-reload-kwin.mjs";
 import { getTiles } from "../engine.js";
+import { dbus, delay, directory, exec, startKWin, waitFor } from "./private-kwin.mjs";
 
-if (process.env.KTILER_ISOLATED !== "1" || !process.env.KTILER_TEST_ROOT
-  || !process.env.XDG_RUNTIME_DIR.startsWith(`${process.env.KTILER_TEST_ROOT}/`)) {
-  throw new Error("Refusing to test on the desktop session");
-}
-const directory = process.env.KTILER_TEST_ROOT;
-const exec = promisify(execFile);
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const dbus = async (service, object, ...args) =>
-  (await exec("qdbus6", [service, object, ...args], { timeout: 4000 })).stdout.trim();
 const run = (command, args) => execFileSync(command, args, { encoding: "utf8", timeout: 10000 }).trim();
 const built = await buildKWin(path.join(directory, "package"));
 // Seed an older installation before KWin discovers its installed scripts.
@@ -39,14 +30,9 @@ await writeFile(path.join(previous, "contents/code/main.js"), built.bundle
   .replace('["Restore", "SpreadResize"', '["Pause", "Restore", "SpreadResize"')
   .replace(/code\/settings-[a-f0-9]{16}\/SettingsWorker\.qml/g, "code/SettingsWorker.qml"));
 await installKWin(await planInstallation(previous), { run });
-const kwin = spawn("kwin_wayland", [
-  "--virtual", "--no-lockscreen", "--no-kactivities",
-  "--socket", "ktiler-test", "--width", "1280", "--height", "800", "--output-count", "2",
-], {
-  stdio: ["ignore", "pipe", "pipe"],
-  // Only this private virtual compositor exposes the test input protocol.
-  env: { ...process.env, QT_LOGGING_RULES: "kwin_scripting.debug=true", KWIN_WAYLAND_NO_PERMISSION_CHECKS: "1" },
-});
+// Four rows must leave room for a 60px resize even with 196px minimum
+// decorated frames. Half the output must still be shorter than the 520px client.
+const kwin = startKWin({ outputs: 2, height: 960, input: true });
 let kwinLog = "";
 kwin.stdout.on("data", (chunk) => { kwinLog += chunk; });
 kwin.stderr.on("data", (chunk) => { kwinLog += chunk; });
@@ -57,15 +43,7 @@ const reports = new Map();
 const layoutKeys = { binary: [56, 42, 2], columns: [56, 42, 3], horizontal: [56, 42, 4] }; // Alt+Shift+1/2/3
 const pauseKeys = [56, 42, 37]; // Alt+Shift+K
 const moveKeys = (right) => [56, 42, right ? 32 : 30]; // Alt+Shift+D/A
-async function waitFor(callback, message, timeout = 12000) {
-  const until = Date.now() + timeout;
-  let last;
-  while (Date.now() < until) {
-    try { const value = await callback(); if (value) return value; } catch (error) { last = error; }
-    await delay(50);
-  }
-  throw new Error(`${message}${last ? `: ${last.message}` : ""}`);
-}
+
 async function request(action = { type: "snapshot" }) {
   const id = ++sequence;
   await dbus("org.ktiler.Test", "/Test", "enqueue", JSON.stringify({ id, action }));
@@ -173,8 +151,11 @@ testTimer.timeout.connect(() => callDBus("org.ktiler.Test", "/Test", "org.ktiler
       if (action.vertical) workspace.slotWindowMaximizeVertical();
       else workspace.slotWindowMaximize();
     } else if (action.type === "native-probe") {
-      const root = workspace.rootTile(workspace.screens[0], workspace.currentDesktop);
-      console.log("[ktiler probe] split=" + typeof root.split + ", resizeByPixels=" + typeof root.resizeByPixels);
+      // Older releases such as KWin 6.3 don't expose this diagnostic API.
+      if (typeof workspace.rootTile === "function") {
+        const root = workspace.rootTile(workspace.screens[0], workspace.currentDesktop);
+        console.log("[ktiler probe] split=" + typeof root.split + ", resizeByPixels=" + typeof root.resizeByPixels);
+      }
       for (const w of workspace.windowList()) {
         console.log("[ktiler probe] caption=" + w.caption + " minSize=" + JSON.stringify(w.minSize)
           + " width=" + (w.minSize && w.minSize.width) + " maxSize=" + JSON.stringify(w.maxSize));
@@ -185,7 +166,7 @@ testTimer.timeout.connect(() => callDBus("org.ktiler.Test", "/Test", "org.ktiler
       diagnostics: ktiler.diagnostics(), cursor: { x: workspace.cursorPos.x, y: workspace.cursorPos.y }
     }));
   } catch (error) {
-    callDBus("org.ktiler.Test", "/Test", "org.ktiler.Test", "report", JSON.stringify({ id: message.id, error: String(error.stack || error) }));
+    callDBus("org.ktiler.Test", "/Test", "org.ktiler.Test", "report", JSON.stringify({ id: message.id, error: String(error) + " " + (error.stack || "") }));
   }
 }));
 testTimer.start();
@@ -281,7 +262,7 @@ testTimer.start();
   const tall = report.windows.find((window) => window.caption === "ktiler Test 5");
   let crowded = report.state.displays.find((item) => item.windows.length === 5);
   assert.equal(crowded.mode, "binary");
-  assert.ok(tall.geometry.height >= 520 && tall.geometry.height < 800);
+  assert.ok(tall.geometry.height >= 520 && tall.geometry.height < crowded.height);
   await request({ type: "select-window", id: tall.id });
   await keys(moveKeys(true)); // Move the tall window right, then back into the split.
   await settled((report) => report.state.displays.some((item) => item.id !== crowded.id && item.windows.includes(tall.id)));
@@ -371,6 +352,7 @@ testTimer.start();
   report = await settled();
   ordered = report.state.displays.find((item) => item.id === display.id).windows;
   const row = report.windows.find((window) => window.id === ordered[1]).geometry;
+  assert.equal(row.height, display.height / ordered.length);
   report = await request({ type: "begin-native-resize", id: ordered[1] });
   await dbus("org.ktiler.Test", "/Test", "motion", String(report.cursor.x), String(report.cursor.y + 60));
   await delay(150);
@@ -380,9 +362,9 @@ testTimer.start();
   // validate the compensation against the actual native resize request.
   const growth = heights[1] - row.height;
   assert.ok(growth > 20);
-  assert.equal(heights[0], 200);
-  assert.ok(Math.abs(heights[2] - (200 - growth / 2)) <= 1);
-  assert.ok(Math.abs(heights[3] - (200 - growth / 2)) <= 1);
+  assert.equal(heights[0], row.height);
+  assert.ok(Math.abs(heights[2] - (row.height - growth / 2)) <= 1);
+  assert.ok(Math.abs(heights[3] - (row.height - growth / 2)) <= 1);
   await keys([28]);
   console.log("PASS: horizontal Spread resize works through real pointer motion");
 

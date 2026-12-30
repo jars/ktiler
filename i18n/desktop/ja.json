@@ -113,6 +113,7 @@
     "errStateDiff": "KWin の設定状態と実行状態が異なります。有効化前に KWin スクリプトを確認してください。",
     "beforeEnabling": "有効化前の確認",
     "checkingNote": "既知の自動タイラーとグローバルショートカットの競合を確認しています。",
+    "waitingForKWin": "KWin が新しいスクリプトを検出するのを待っています…",
     "otherTilers": "他のタイラー",
     "tilersList": "有効または実行中の自動タイラー：{tilers}。",
     "tilersDisable": "「システム設定 → KWin スクリプト」または「デスクトップ効果」で無効にし、「適用」をクリックしてください。",
