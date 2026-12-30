@@ -23,7 +23,7 @@ export async function waitFor(callback, message, timeout = 12000) {
   throw new Error(`${message}${last ? `: ${last.message}` : ""}`);
 }
 
-export function startKWin({ outputs = 1, input = false } = {}) {
+export function startKWin({ outputs = 1, height = 800, input = false } = {}) {
   // Both suites read KWin's script output from its pipes. Qt builds with
   // journald support can otherwise send the diagnostics outside the test.
   const env = {
@@ -34,7 +34,7 @@ export function startKWin({ outputs = 1, input = false } = {}) {
   if (input) env.KWIN_WAYLAND_NO_PERMISSION_CHECKS = "1";
   return spawn("kwin_wayland", [
     "--virtual", "--no-lockscreen", "--no-kactivities",
-    "--socket", "ktiler-test", "--width", "1280", "--height", "800", "--output-count", String(outputs),
+    "--socket", "ktiler-test", "--width", "1280", "--height", String(height), "--output-count", String(outputs),
   ], {
     stdio: ["ignore", "pipe", "pipe"], env,
   });

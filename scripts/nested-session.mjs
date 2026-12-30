@@ -30,7 +30,9 @@ await writeFile(path.join(previous, "contents/code/main.js"), built.bundle
   .replace('["Restore", "SpreadResize"', '["Pause", "Restore", "SpreadResize"')
   .replace(/code\/settings-[a-f0-9]{16}\/SettingsWorker\.qml/g, "code/SettingsWorker.qml"));
 await installKWin(await planInstallation(previous), { run });
-const kwin = startKWin({ outputs: 2, input: true });
+// Four rows must leave room for a 60px resize even with 196px minimum
+// decorated frames. Half the output must still be shorter than the 520px client.
+const kwin = startKWin({ outputs: 2, height: 960, input: true });
 let kwinLog = "";
 kwin.stdout.on("data", (chunk) => { kwinLog += chunk; });
 kwin.stderr.on("data", (chunk) => { kwinLog += chunk; });
@@ -260,7 +262,7 @@ testTimer.start();
   const tall = report.windows.find((window) => window.caption === "ktiler Test 5");
   let crowded = report.state.displays.find((item) => item.windows.length === 5);
   assert.equal(crowded.mode, "binary");
-  assert.ok(tall.geometry.height >= 520 && tall.geometry.height < 800);
+  assert.ok(tall.geometry.height >= 520 && tall.geometry.height < crowded.height);
   await request({ type: "select-window", id: tall.id });
   await keys(moveKeys(true)); // Move the tall window right, then back into the split.
   await settled((report) => report.state.displays.some((item) => item.id !== crowded.id && item.windows.includes(tall.id)));
@@ -350,6 +352,7 @@ testTimer.start();
   report = await settled();
   ordered = report.state.displays.find((item) => item.id === display.id).windows;
   const row = report.windows.find((window) => window.id === ordered[1]).geometry;
+  assert.equal(row.height, display.height / ordered.length);
   report = await request({ type: "begin-native-resize", id: ordered[1] });
   await dbus("org.ktiler.Test", "/Test", "motion", String(report.cursor.x), String(report.cursor.y + 60));
   await delay(150);
@@ -359,9 +362,9 @@ testTimer.start();
   // validate the compensation against the actual native resize request.
   const growth = heights[1] - row.height;
   assert.ok(growth > 20);
-  assert.equal(heights[0], 200);
-  assert.ok(Math.abs(heights[2] - (200 - growth / 2)) <= 1);
-  assert.ok(Math.abs(heights[3] - (200 - growth / 2)) <= 1);
+  assert.equal(heights[0], row.height);
+  assert.ok(Math.abs(heights[2] - (row.height - growth / 2)) <= 1);
+  assert.ok(Math.abs(heights[3] - (row.height - growth / 2)) <= 1);
   await keys([28]);
   console.log("PASS: horizontal Spread resize works through real pointer motion");
 
