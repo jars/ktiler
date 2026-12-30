@@ -113,6 +113,7 @@
     "errStateDiff": "Os estados configurado e em execução no KWin diferem. Verifique Scripts do KWin antes de ativar.",
     "beforeEnabling": "Antes de ativar",
     "checkingNote": "Verificando outros organizadores automáticos conhecidos e conflitos de atalhos globais.",
+    "waitingForKWin": "Aguardando o KWin detectar o novo script…",
     "otherTilers": "Outros organizadores",
     "tilersList": "Organizadores automáticos ativados ou em execução: {tilers}.",
     "tilersDisable": "Desative-os em Configurações do sistema → Scripts do KWin ou Efeitos da área de trabalho e clique em Aplicar.",

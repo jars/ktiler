@@ -15,7 +15,7 @@
     "Description[ru]": "Тайлинг окон с клавиатуры для KDE с гибкими раскладками и плавным изменением размеров.",
     "Description[sv]": "Tangentbordsdriven fönstertiling för KDE med flexibla layouter och följsam storleksändring.",
     "Icon": "ktiler",
-    "Version": "0.1.61",
+    "Version": "0.1.62",
     "Authors": [
       {
         "Name": "Jordan Arsenault",

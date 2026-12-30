@@ -113,6 +113,7 @@
     "errStateDiff": "Lo stato configurato e quello in esecuzione di KWin differiscono. Controlla Script di KWin prima di attivare.",
     "beforeEnabling": "Prima dell’attivazione",
     "checkingNote": "Controllo di altri tiler automatici noti e conflitti di scorciatoie globali.",
+    "waitingForKWin": "In attesa che KWin rilevi il nuovo script…",
     "otherTilers": "Altri tiler",
     "tilersList": "Tiler automatici noti attivi o in esecuzione: {tilers}.",
     "tilersDisable": "Disattivali in Impostazioni di sistema → Script di KWin o Effetti del desktop, poi clicca Applica.",

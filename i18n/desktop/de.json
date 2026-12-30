@@ -113,6 +113,7 @@
     "errStateDiff": "Konfigurierter und laufender Zustand in KWin unterscheiden sich. Prüfen Sie KWin-Skripte.",
     "beforeEnabling": "Vor der Aktivierung",
     "checkingNote": "Prüfe auf bekannte Auto-Tiler und Konflikte bei globalen Kurzbefehlen.",
+    "waitingForKWin": "Warten, bis KWin das neue Skript erkennt…",
     "otherTilers": "Andere Tiler",
     "tilersList": "Bekannte Auto-Tiler aktiviert oder aktiv: {tilers}.",
     "tilersDisable": "Deaktivieren Sie diese unter Systemeinstellungen → KWin-Skripte oder Arbeitsflächen-Effekte und klicken Sie auf Anwenden.",

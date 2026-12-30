@@ -113,6 +113,7 @@
     "errStateDiff": "Les états configuré et actif de KWin diffèrent. Vérifiez Scripts KWin avant d’activer.",
     "beforeEnabling": "Avant l’activation",
     "checkingNote": "Recherche d’autres outils de pavage automatique connus et de conflits de raccourcis globaux.",
+    "waitingForKWin": "En attente de la détection du nouveau script par KWin…",
     "otherTilers": "Autres outils de pavage",
     "tilersList": "Outils de pavage automatique activés ou actifs : {tilers}.",
     "tilersDisable": "Désactivez-les dans Configuration du système → Scripts KWin ou Effets de bureau, puis cliquez sur Appliquer.",

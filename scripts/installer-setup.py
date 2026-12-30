@@ -111,6 +111,7 @@ EN_WIZARD = {
     "errStateDiff": "KWin's configured and running states differ. Check KWin Scripts before enabling.",
     "beforeEnabling": "Before enabling",
     "checkingNote": "Checking for known auto-tilers and conflicting global shortcuts.",
+    "waitingForKWin": "Waiting for KWin to detect the new script…",
     "otherTilers": "Other tilers",
     "tilersList": "Known auto-tilers enabled or running: {tilers}.",
     "tilersDisable": "Disable them in System Settings → KWin Scripts or Desktop Effects, then click Apply.",
@@ -270,6 +271,26 @@ def configure(value):
         raise SetupError(t("errSaveEnable"))
     # Same KWin scripting call used by Apply in KWin Scripts.
     call(KWIN, "start", reply=False)
+
+
+def discover_new_script(screen):
+    # KPackage caches its list of scripts for the first 20 seconds of a
+    # session. Polling isScriptLoaded alone cannot refresh that list. Retry
+    # Apply only for a missing, newly installed script, never for upgrades
+    # or a running script that is still registering shortcuts.
+    if loaded():
+        return
+    screen.note(t("waitingForKWin"))
+    for delay in (1, 2, 3, 4, 4, 4, 4):
+        time.sleep(delay)
+        if not enabled("Plugins", "ktilerEnabled"):
+            raise SetupError(t("errSaveEnable"))
+        if loaded():
+            return
+        call(KWIN, "start", reply=False)
+        if loaded():
+            return
+    raise SetupError(t("errLoadShortcuts"))
 
 
 def wait_until_stopped():
@@ -764,7 +785,7 @@ def finish(screen, tty, desired, *, already_running=False):
         open_settings(screen)
 
 
-def setup(backup, tty, restart_marker=None):
+def setup(backup, tty, restart_marker=None, *, fresh_install=False):
     screen = Screen(tty is not None)
     screen.welcome()
     undo = []
@@ -838,6 +859,8 @@ def setup(backup, tty, restart_marker=None):
         changed_enablement = True
         disabled = False
         configure(True)
+        if fresh_install:
+            discover_new_script(screen)
         deadline = time.monotonic() + 6
         while time.monotonic() < deadline:
             if loaded() and all(not binding[2] or verified(binding) for binding in desired):
@@ -879,7 +902,9 @@ if __name__ == "__main__":
     for signum in (signal.SIGTERM, signal.SIGHUP):
         signal.signal(signum, signal.default_int_handler)
     try:
-        if sys.argv[1] == "--confirm-upgrade":
+        if sys.argv[1] == "--fresh":
+            setup(Path(sys.argv[2]), terminal(), fresh_install=True)
+        elif sys.argv[1] == "--confirm-upgrade":
             confirm_upgrade(Path(sys.argv[2]), sys.argv[3], terminal())
         elif sys.argv[1] == "--stop-for-upgrade":
             stop_for_upgrade(Path(sys.argv[2]))

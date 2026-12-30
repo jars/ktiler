@@ -113,6 +113,7 @@
     "errStateDiff": "KWin 설정 상태와 실행 상태가 다릅니다. 활성화 전에 KWin 스크립트를 확인하세요.",
     "beforeEnabling": "활성화 전 확인",
     "checkingNote": "알려진 자동 타일러와 전역 단축키 충돌을 확인하고 있습니다.",
+    "waitingForKWin": "KWin이 새 스크립트를 감지할 때까지 기다리는 중…",
     "otherTilers": "다른 타일러",
     "tilersList": "활성화되었거나 실행 중인 자동 타일러: {tilers}.",
     "tilersDisable": "「시스템 설정 → KWin 스크립트」 또는 「데스크톱 효과」에서 비활성화한 뒤 「적용」을 클릭하세요.",

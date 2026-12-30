@@ -113,6 +113,7 @@
     "errStateDiff": "KWin 的配置状态与运行状态不一致。启用前请先检查 KWin 脚本。",
     "beforeEnabling": "启用前检查",
     "checkingNote": "正在检查已知的自动平铺脚本和全局快捷键冲突。",
+    "waitingForKWin": "正在等待 KWin 检测新脚本…",
     "otherTilers": "其他平铺工具",
     "tilersList": "检测到已启用或正在运行的自动平铺工具：{tilers}。",
     "tilersDisable": "请在「系统设置 → KWin 脚本」或「桌面特效」中禁用它们，然后点击「应用」。",

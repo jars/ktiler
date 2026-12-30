@@ -113,6 +113,7 @@
     "errStateDiff": "Stan skonfigurowany i działający w KWin różnią się. Sprawdź Skrypty KWin przed włączeniem.",
     "beforeEnabling": "Przed włączeniem",
     "checkingNote": "Sprawdzanie znanych auto-tilerów oraz konfliktów globalnych skrótów.",
+    "waitingForKWin": "Oczekiwanie na wykrycie nowego skryptu przez KWin…",
     "otherTilers": "Inne narzędzia kafelkujące",
     "tilersList": "Wykryte włączone lub działające auto-tilery: {tilers}.",
     "tilersDisable": "Wyłącz je w Ustawienia systemowe → Skrypty KWin lub Efekty pulpitu i kliknij Zastosuj.",
