@@ -1,5 +1,7 @@
 name: Plasma compatibility
 on:
+  push:
+    branches: [feature/distro-compatibility]
   schedule:
     - cron: '17 20 * * 0'
       timezone: America/Halifax

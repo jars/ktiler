@@ -9,9 +9,9 @@ import { jobChecks, latestChecks, recentChecks } from "../compatibility.js";
 import { locales } from "../i18n/locales.mjs";
 import { renderHelpHtml } from "../i18n/render.mjs";
 
-test("only the Halifax Sunday schedule and manual dispatch trigger the matrix", () => {
+test("the one-off pre-merge run is confined to the compatibility branch", () => {
   const workflow = readFileSync(new URL("../.github/workflows/compatibility.yml", import.meta.url), "utf8");
-  assert.doesNotMatch(workflow, /^  (push|pull_request):/m);
+  assert.match(workflow, /^  push:\n    branches: \[feature\/distro-compatibility\]$/m);
   assert.match(workflow, /cron: '17 20 \* \* 0'\s+timezone: America\/Halifax/);
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /name: Prepare KDE packages \$\{\{ matrix.digest \}\}/);
