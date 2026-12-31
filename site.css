@@ -196,9 +196,10 @@ a:hover { text-decoration-thickness: .14em; }
   gap: clamp(24px, 5vw, 72px);
 }
 .hero {
+  --hero-padding: clamp(28px, 4.5vw, 56px);
   align-items: center;
   align-content: center;
-  padding-block: clamp(28px, 4.5vw, 56px);
+  padding-block: var(--hero-padding);
 }
 h1, h2 {
   font-weight: 750;
@@ -282,9 +283,18 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 /* Pull the hero showcase out by fitLayout's 6px padding + display gap so monitor bezels sit flush with the page grid. */
 .hero .hero-displays {
   --showcase-bleed: calc(var(--display-gap) + 6px);
+  --dot-limit: calc(var(--showcase-bleed) - var(--hero-padding));
   width: calc(100% + 2 * var(--showcase-bleed));
   margin: calc(-1 * var(--showcase-bleed));
   overflow: visible;
+}
+/* Fade into the gutters on all four sides, keeping a full row of dots at each edge. */
+.hero .hero-displays.tiling-dots::before {
+  --dot-inset: calc(var(--showcase-bleed) - var(--page-gutter));
+  --fade-block: var(--hero-padding);
+  inset-block: max(var(--dot-inset), var(--dot-limit));
+  inset-inline: var(--dot-inset);
+  background-repeat: space;
 }
 /* Konqi's paws grip the first monitor at 70 of the SVG's 80 units. */
 .hero-mascot {
@@ -320,14 +330,17 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
    and both hero monitors fit intact on shorter laptop screens. */
 @media (min-width: 821px) and (min-aspect-ratio: 1/1) {
   .hero {
-    min-height: calc(100svh - var(--header-height, 76px));
-    padding-block: clamp(20px, 4svh, 56px);
+    --hero-height: calc(100svh - var(--header-height, 76px));
+    --hero-padding: clamp(20px, 4svh, 56px);
+    min-height: var(--hero-height);
   }
   .hero-copy { padding-bottom: clamp(0px, 1.5svh, 16px); }
   .hero .hero-displays {
+    /* The displays are vertically centered in the hero. */
+    --dot-limit: calc((100% - var(--hero-height)) / 2);
     width: min(
       calc(100% + 2 * var(--showcase-bleed)),
-      calc(100svh - var(--header-height, 76px) - clamp(40px, 8svh, 112px) + 2 * var(--showcase-bleed))
+      calc(var(--hero-height) - 2 * var(--hero-padding) + 2 * var(--showcase-bleed))
     );
     justify-self: end;
   }

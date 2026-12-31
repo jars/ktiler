@@ -14,6 +14,7 @@
 }
 .tiling-dots::before {
   --fade: clamp(26px, 6vw, 76px);
+  --fade-block: var(--fade);
   content: "";
   position: absolute;
   z-index: -1;
@@ -22,7 +23,7 @@
   background: radial-gradient(circle, #6a8fbdcc 1px, transparent 1px) center / 20px 20px, #e5edf5;
   mask-image:
     linear-gradient(to right, transparent, #000 var(--fade) calc(100% - var(--fade)), transparent),
-    linear-gradient(to bottom, transparent, #000 var(--fade) calc(100% - var(--fade)), transparent);
+    linear-gradient(to bottom, transparent, #000 var(--fade-block) calc(100% - var(--fade-block)), transparent);
   mask-composite: intersect;
 }
 .tiling-displays, .window-motion { position: absolute; inset: 0; }
