@@ -49,6 +49,7 @@
     "tryMovingSimulator": "在模拟器中尝试移动窗口",
     "display1": "显示器 1",
     "display2": "显示器 2",
+    "installBody": "在终端中运行一条命令即可安装或更新 ktiler。",
     "terminalBarTitle": "终端",
     "copyCommand": "复制命令",
     "downloadInstaller": "下载安装脚本",

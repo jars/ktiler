@@ -49,6 +49,7 @@
     "tryMovingSimulator": "시뮬레이터에서 창 이동해 보기",
     "display1": "디스플레이 1",
     "display2": "디스플레이 2",
+    "installBody": "터미널에서 명령 하나로 ktiler를 설치하거나 업그레이드할 수 있습니다.",
     "terminalBarTitle": "터미널",
     "copyCommand": "명령 복사",
     "downloadInstaller": "설치 스크립트 다운로드",

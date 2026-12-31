@@ -49,6 +49,7 @@
     "tryMovingSimulator": "Experimente mover uma janela no simulador",
     "display1": "Tela 1",
     "display2": "Tela 2",
+    "installBody": "Instale ou atualize o ktiler com um único comando no terminal.",
     "terminalBarTitle": "Terminal",
     "copyCommand": "Copiar comando",
     "downloadInstaller": "Baixar instalador",

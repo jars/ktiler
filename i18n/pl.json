@@ -49,6 +49,7 @@
     "tryMovingSimulator": "Wypróbuj przenoszenie okien w symulatorze",
     "display1": "Ekran 1",
     "display2": "Ekran 2",
+    "installBody": "Wystarczy jedno polecenie w terminalu, aby zainstalować lub zaktualizować ktiler.",
     "terminalBarTitle": "Terminal",
     "copyCommand": "Kopiuj polecenie",
     "downloadInstaller": "Pobierz instalator",

@@ -49,6 +49,7 @@
     "tryMovingSimulator": "Fenster im Simulator verschieben",
     "display1": "Bildschirm 1",
     "display2": "Bildschirm 2",
+    "installBody": "Mit einem einzigen Shell-Befehl installieren oder aktualisieren Sie ktiler.",
     "terminalBarTitle": "Terminal",
     "copyCommand": "Befehl kopieren",
     "downloadInstaller": "Installationsskript herunterladen",

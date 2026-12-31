@@ -49,6 +49,7 @@
     "tryMovingSimulator": "シミュレーターでウィンドウ移動を試す",
     "display1": "ディスプレイ 1",
     "display2": "ディスプレイ 2",
+    "installBody": "ターミナルでコマンドを 1 つ実行するだけで、ktiler をインストールまたは更新できます。",
     "terminalBarTitle": "ターミナル",
     "copyCommand": "コマンドをコピー",
     "downloadInstaller": "インストーラーをダウンロード",

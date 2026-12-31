@@ -49,6 +49,7 @@
     "tryMovingSimulator": "Essayer de déplacer une fenêtre dans le simulateur",
     "display1": "Écran 1",
     "display2": "Écran 2",
+    "installBody": "Une seule commande dans le terminal suffit pour installer ou mettre à jour ktiler.",
     "terminalBarTitle": "Terminal",
     "copyCommand": "Copier la commande",
     "downloadInstaller": "Télécharger le programme d’installation",

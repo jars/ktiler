@@ -49,6 +49,7 @@
     "tryMovingSimulator": "Try moving a window in the simulator",
     "display1": "Display 1",
     "display2": "Display 2",
+    "installBody": "A single shell command installs or upgrades ktiler.",
     "terminalBarTitle": "Terminal",
     "copyCommand": "Copy command",
     "downloadInstaller": "Download installer",

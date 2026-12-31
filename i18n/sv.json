@@ -49,6 +49,7 @@
     "tryMovingSimulator": "Testa att flytta ett fönster i simulatorn",
     "display1": "Skärm 1",
     "display2": "Skärm 2",
+    "installBody": "Installera eller uppdatera ktiler med ett enda kommando i terminalen.",
     "terminalBarTitle": "Terminal",
     "copyCommand": "Kopiera kommando",
     "downloadInstaller": "Hämta installationsskriptet",

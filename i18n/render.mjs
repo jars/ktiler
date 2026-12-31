@@ -308,8 +308,10 @@ ${renderHeader(locale, "home", catalog)}
       </div>
     </section>
 
-    <section class="install-section" id="install" aria-label="${esc(catalog.nav.install)}">
+    <section class="install-section" id="install" aria-labelledby="install-title">
       <div class="install-primary page-width">
+        <h2 id="install-title">${esc(catalog.nav.install).replace("/", "/<wbr>")}</h2>
+        <p>${esc(h.installBody)}</p>
         <div class="install-terminal">
           <div class="install-terminal-bar">
             <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

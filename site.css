@@ -340,9 +340,9 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 }
 .feature + .feature { border-top: 1px solid var(--rule); }
 .feature > div { max-inline-size: 32rem; }
-.feature p { color: var(--body); }
+.feature p, .install-primary > p { color: var(--body); }
 .feature h2 { max-width: 21ch; }
-.feature h2 + p, .help h2 + p { margin-top: 14px; }
+.feature h2 + p, .install-primary h2 + p, .help h2 + p { margin-top: 14px; }
 .layouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 3vw, 32px); }
 .layouts svg { width: 100%; }
 .layouts figcaption, .monitor-move figcaption { margin-top: 10px; font-size: .9375rem; font-weight: 600; }
@@ -494,6 +494,7 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 }
 .install-terminal {
   container: install-terminal / inline-size;
+  margin-top: 24px;
   border: 1px solid var(--terminal-edge);
   border-radius: 8px;
   background: var(--terminal-chrome);

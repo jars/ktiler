@@ -49,6 +49,7 @@
     "tryMovingSimulator": "Попробовать перемещение окон в симуляторе",
     "display1": "Экран 1",
     "display2": "Экран 2",
+    "installBody": "Чтобы установить или обновить ktiler, выполните одну команду в терминале.",
     "terminalBarTitle": "Терминал",
     "copyCommand": "Копировать команду",
     "downloadInstaller": "Скачать установщик",

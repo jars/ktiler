@@ -53,7 +53,11 @@ test("dev uses the latest verified release for all languages and both downloads"
     assert.ok(home.includes(`<code>${release.digest}</code>`), locale.code);
     assert.ok(home.includes(release.report) && home.includes(release.url), locale.code);
     assert.ok(home.includes(`href="https://www.virustotal.com/gui/file/${release.digest}/detection"`), locale.code);
-    const { fileHeading, fileP1Html, fileNoteHtml, fileStepsHtml, scanReport } = loadCatalog(locale).home;
+    const { nav, home: strings } = loadCatalog(locale);
+    const installTitle = home.match(/<h2 id="install-title">(.*?)<\/h2>/)?.[1];
+    assert.equal(installTitle?.replace("<wbr>", ""), nav.install, locale.code);
+    assert.ok(home.includes("<p>" + strings.installBody + "</p>"), locale.code);
+    const { fileHeading, fileP1Html, fileNoteHtml, fileStepsHtml, scanReport } = strings;
     const file = home.match(/<details class="system-check install-file">([\s\S]*?)<\/details>/)?.[1];
     assert.ok(file, locale.code);
     assert.ok(file.includes("<summary>" + fileHeading + "</summary>"), locale.code);
@@ -102,9 +106,10 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   assert.deepEqual(sections.map((match) => match[1]), ["hero-title", "install", "layouts-title", "monitors-title"]);
   const install = home.match(/<section class="install-section" id="install"[\s\S]*?<\/section>/)?.[0];
   assert.ok(install);
-  assert.match(install, /aria-label="Install\/Upgrade"/);
-  assert.doesNotMatch(install, /<h[1-6]\b|install-recommended/);
-  assert.match(install, /<div class="install-primary page-width">\s*<div class="install-terminal">/);
+  assert.match(install, /aria-labelledby="install-title"/);
+  assert.doesNotMatch(install, /install-recommended/);
+  assert.match(install, /<div class="install-primary page-width">\s*<h2 id="install-title">Install\/<wbr>Upgrade<\/h2>/);
+  assert.match(install, /<p>A single shell command installs or upgrades ktiler\.<\/p>\s*<div class="install-terminal">/);
   assert.match(install, /href="\/install\.sh">Download installer<\/a>\s*<a href="[^"]+">GitHub/);
   assert.match(install, /<summary>Verify checksum<\/summary>[\s\S]*?<summary>Install from File<\/summary>/);
   assert.match(install, /<code>curl -fsSL https:\/\/ktiler\.org\/install\.sh <span[^>]*>\| sh<\/span><\/code>[\s\S]*href="\/install\.sh"/);
