@@ -29,7 +29,7 @@
     "schemaRequirements": "KDE Plasma 6.3 или новее в сеансе Wayland",
     "schemaSourceName": "Исходный код ktiler",
     "heroTitle": "Освободите место для нового окна.",
-    "tagline": "Автоматический тайлинг окон для KDE Plasma",
+    "tagline": "Тайлинг окон для KDE Plasma",
     "ledeHtml": "Откройте окно — и <strong>ktiler</strong> аккуратно выстроит остальные. Бесплатный сценарий KWin с открытым исходным кодом для рабочего стола Plasma, которым вы уже пользуетесь.",
     "installCtaHtml": "Установить <strong>ktiler</strong>",
     "tryBrowser": "Попробовать в браузере",

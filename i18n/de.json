@@ -29,7 +29,7 @@
     "schemaRequirements": "KDE Plasma 6.3 oder neuer in einer Wayland-Sitzung",
     "schemaSourceName": "ktiler-Quellcode",
     "heroTitle": "Platz für alles, was kommt.",
-    "tagline": "Automatisches Window-Tiling für KDE Plasma",
+    "tagline": "Window-Tiling für KDE Plasma",
     "ledeHtml": "Öffnen Sie ein Fenster und <strong>ktiler</strong> ordnet die übrigen passend an. Ein kostenloses Open-Source-KWin-Skript für die Plasma-Arbeitsfläche, die Sie bereits nutzen.",
     "installCtaHtml": "<strong>ktiler</strong> installieren",
     "tryBrowser": "Im Browser testen",

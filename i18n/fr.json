@@ -29,7 +29,7 @@
     "schemaRequirements": "KDE Plasma 6.3 ou supérieur dans une session Wayland",
     "schemaSourceName": "Code source de ktiler",
     "heroTitle": "Faites place à la suite.",
-    "tagline": "Pavage automatique de fenêtres pour KDE Plasma",
+    "tagline": "Pavage de fenêtres pour KDE Plasma",
     "ledeHtml": "Ouvrez une fenêtre et <strong>ktiler</strong> agence les autres autour. C’est un script KWin gratuit et open source pour le bureau Plasma que vous utilisez déjà.",
     "installCtaHtml": "Installer <strong>ktiler</strong>",
     "tryBrowser": "Essayer dans le navigateur",

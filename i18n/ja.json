@@ -29,7 +29,7 @@
     "schemaRequirements": "Wayland セッション上の KDE Plasma 6.3 以降",
     "schemaSourceName": "ktiler ソースコード",
     "heroTitle": "次のウィンドウのための余白を。",
-    "tagline": "KDE Plasma の自動ウィンドウタイリング",
+    "tagline": "KDE Plasma のウィンドウタイリング",
     "ledeHtml": "ウィンドウを開くと、<strong>ktiler</strong> が他のウィンドウをすっきり並べ替えます。お使いの Plasma デスクトップでそのまま使える無料・オープンソースの KWin スクリプトです。",
     "installCtaHtml": "<strong>ktiler</strong> をインストール",
     "tryBrowser": "ブラウザで試す",

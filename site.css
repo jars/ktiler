@@ -347,7 +347,8 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 .layouts svg { width: 100%; }
 .layouts figcaption, .monitor-move figcaption { margin-top: 10px; font-size: .9375rem; font-weight: 600; }
 .layouts svg, .monitor-move svg { fill: none; stroke: var(--ink); stroke-width: 2; }
-.layouts rect, .monitor-move rect { fill: var(--surface); }
+.layouts rect:first-child, .monitor-move rect { fill: var(--surface); }
+.inner-splits { display: none; }
 .tile-active { fill: var(--ink); stroke: none; }
 .tile-ghost { stroke-dasharray: 4 4; }
 .move-arrow { stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
@@ -358,6 +359,107 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
   text-align: center;
 }
 .monitor-move figcaption span:last-child { grid-column: 3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .layouts.in-view .inner-splits { display: inline; }
+  .layout-splits path, .layout-splits .tile-active {
+    animation: split-window 5.4s ease-in-out infinite alternate;
+  }
+  .layout-splits .split-1 { animation-name: split-1; }
+  .layout-splits .split-2 { animation-name: split-2; }
+  .layout-splits .split-3 { animation-name: split-3; }
+  .layout-splits .split-4 { animation-name: split-4; }
+  .layout-splits .split-5 { animation-name: split-5; }
+  .layout-splits .split-6 { animation-name: split-6; }
+
+  /* Offset the two sequences so they take turns expanding to a single window. */
+  .layout-columns { --layout-delay: -4.8s; }
+  .layout-rows { --layout-delay: -2.4s; }
+  .layouts .first-divider, .layouts .second-divider, .layout-columns .tile-active, .layout-rows .tile-active {
+    animation: layout-divider 3.6s ease-in-out var(--layout-delay) infinite alternate;
+  }
+  /* Divider offsets from the three-pane SVG to its one- and two-pane positions. */
+  .layout-columns .first-divider { --single: -47px 0; --pair: 24px 0; }
+  .layout-columns .second-divider { --single: 47px 0; }
+  .layout-rows .first-divider { --single: 0 -65px; --pair: 0 -16px; }
+  .layout-rows .second-divider { --single: 0 -33px; }
+  .layouts .second-divider { --pair-opacity: 0; }
+  .layout-columns .tile-active { animation-name: column-window; }
+  .layout-rows .tile-active { animation-name: row-window; }
+
+  .monitor-move .tile-active { animation: move-window 3s ease-in-out infinite alternate; }
+  .move-arrow { animation: clear-arrow 3s ease-in-out infinite; }
+  .move-trail {
+    transform-origin: center;
+    animation: move-trail 6s ease-in-out infinite;
+  }
+  :is(.layouts, .monitor-move):not(.in-view) svg * { animation: none; }
+}
+
+/* Split the active pane inward, alternating the axis and tightening the inset as it shrinks. */
+@keyframes split-window {
+  0%, 8% { x: 6px; y: 6px; width: 132px; height: 88px; }
+  18%, 22% { x: 6px; y: 6px; width: 61px; height: 88px; }
+  32%, 36% { x: 6px; y: 55px; width: 61px; height: 39px; }
+  46%, 50% { x: 40px; y: 55px; width: 28px; height: 39px; }
+  60%, 64% { x: 40px; y: 54px; width: 28px; height: 16px; }
+  74%, 78% { x: 39px; y: 54px; width: 12px; height: 16px; }
+  88%, 100% { x: 39px; y: 65px; width: 12px; height: 6px; }
+}
+@keyframes split-1 {
+  0%, 8% { translate: 71px 0; opacity: 0; }
+  18% { translate: 0 0; opacity: 1; }
+}
+@keyframes split-2 {
+  0%, 22% { translate: 0 -49px; opacity: 0; }
+  32% { translate: 0 0; opacity: 1; }
+}
+@keyframes split-3 {
+  0%, 36% { translate: -35px 0; opacity: 0; }
+  46% { translate: 0 0; opacity: 1; }
+}
+@keyframes split-4 {
+  0%, 50% { translate: 0 25px; opacity: 0; }
+  60% { translate: 0 0; opacity: 1; }
+}
+@keyframes split-5 {
+  0%, 64% { translate: 18px 0; opacity: 0; }
+  74% { translate: 0 0; opacity: 1; }
+}
+@keyframes split-6 {
+  0%, 78% { translate: 0 -12px; opacity: 0; }
+  88% { translate: 0 0; opacity: 1; }
+}
+@keyframes layout-divider {
+  0%, 8% { translate: var(--single); opacity: 0; }
+  24%, 38% { translate: var(--pair, var(--single)); opacity: var(--pair-opacity, 1); }
+  54%, 100% { translate: 0 0; opacity: 1; }
+}
+@keyframes column-window {
+  0%, 8% { x: 6px; width: 132px; }
+  24%, 38% { x: 77px; width: 61px; }
+  54%, 100% { x: 53px; width: 38px; }
+}
+@keyframes row-window {
+  0%, 8% { y: 6px; height: 88px; }
+  24%, 38% { y: 55px; height: 39px; }
+  54%, 100% { y: 71px; height: 23px; }
+}
+@keyframes move-window {
+  0%, 34% { translate: -198px 0; }
+  66%, 100% { translate: 0 0; }
+}
+@keyframes clear-arrow {
+  34%, 66% { opacity: 1; }
+  43%, 57% { opacity: 0; }
+}
+/* Mirror the arrow and the vacated tile together while they are faded out. */
+@keyframes move-trail {
+  0%, 46% { opacity: 0; transform: scaleX(1); }
+  8%, 38% { opacity: 1; transform: scaleX(1); }
+  54%, 100% { opacity: 0; transform: scaleX(-1); }
+  62%, 92% { opacity: 1; transform: scaleX(-1); }
+}
 
 .direction-keys {
   display: flex;

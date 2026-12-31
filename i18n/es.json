@@ -29,7 +29,7 @@
     "schemaRequirements": "KDE Plasma 6.3 o superior en una sesión de Wayland",
     "schemaSourceName": "Código fuente de ktiler",
     "heroTitle": "Haz espacio para lo que sigue.",
-    "tagline": "Mosaico automático de ventanas para KDE Plasma",
+    "tagline": "Mosaico de ventanas para KDE Plasma",
     "ledeHtml": "Abre una ventana y <strong>ktiler</strong> ajusta las demás en mosaico. Es un script de KWin gratuito y de código abierto para el escritorio Plasma que ya utilizas.",
     "installCtaHtml": "Instalar <strong>ktiler</strong>",
     "tryBrowser": "Probar en el navegador",

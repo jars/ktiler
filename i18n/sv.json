@@ -29,7 +29,7 @@
     "schemaRequirements": "KDE Plasma 6.3 eller nyare i en Wayland-session",
     "schemaSourceName": "ktilers källkod",
     "heroTitle": "Gör plats för nästa fönster.",
-    "tagline": "Automatisk fönstertiling för KDE Plasma",
+    "tagline": "Fönstertiling för KDE Plasma",
     "ledeHtml": "Öppna ett fönster så passar <strong>ktiler</strong> in de andra runt det. Det är ett gratis KWin-skript med öppen källkod för det Plasma-skrivbord du redan använder.",
     "installCtaHtml": "Installera <strong>ktiler</strong>",
     "tryBrowser": "Testa i webbläsaren",

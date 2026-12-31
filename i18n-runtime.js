@@ -78,7 +78,7 @@ const defaultRuntime = {
     browserTabVim: "How to Exit Vim",
     browserNav: ["Home", "Install", "Simulator", "Help", "GitHub"],
     browserTitle: "Make room for what’s next.",
-    browserTagline: "Automatic window tiling for KDE Plasma",
+    browserTagline: "Window tiling for KDE Plasma",
     browserInstall: "Install ktiler",
     sheetRows: ["Plan", "Draft", "Review"],
     filesHome: "Home",

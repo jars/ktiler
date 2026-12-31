@@ -102,3 +102,9 @@ new IntersectionObserver(([entry]) => {
 }, { threshold: 0.2 }).observe(workspace);
 motion.addEventListener("change", updatePlayback);
 document.addEventListener("visibilitychange", updatePlayback);
+
+// Start each diagram at its first frame when it comes into view.
+const diagrams = new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.classList.toggle("in-view", entry.isIntersecting);
+});
+for (const diagram of document.querySelectorAll(".layouts, .monitor-move")) diagrams.observe(diagram);

@@ -29,7 +29,7 @@
     "schemaRequirements": "KDE Plasma 6.3 lub nowsze w sesji Wayland",
     "schemaSourceName": "Kod źródłowy ktiler",
     "heroTitle": "Zrób miejsce na kolejne okno.",
-    "tagline": "Automatyczne kafelkowanie okien dla KDE Plasma",
+    "tagline": "Kafelkowanie okien dla KDE Plasma",
     "ledeHtml": "Otwórz okno, a <strong>ktiler</strong> dopasuje pozostałe do ekranu. To darmowy, otwarty skrypt KWin dla pulpitu Plasma, którego już używasz.",
     "installCtaHtml": "Zainstaluj <strong>ktiler</strong>",
     "tryBrowser": "Wypróbuj w przeglądarce",

@@ -360,26 +360,35 @@ ${fileSteps}
       </div>
       <div class="layouts">
         <figure>
-          <svg viewBox="0 0 144 100" width="144" height="100" aria-hidden="true">
+          <svg class="layout-splits" viewBox="0 0 144 100" width="144" height="100" aria-hidden="true">
             <rect x="1" y="1" width="142" height="98" rx="3"/>
-            <path d="M72 1v98M1 50h71"/>
-            <path class="tile-active" d="M6 55h61v39H6z"/>
+            <path class="split-1" d="M72 1v98"/>
+            <path class="split-2" d="M1 50h71"/>
+            <g class="inner-splits">
+              <path class="split-3" d="M36 50v49"/>
+              <path class="split-4" d="M36 74h36"/>
+              <path class="split-5" d="M54 50v24"/>
+              <path class="split-6" d="M36 62h18"/>
+            </g>
+            <rect class="tile-active" x="6" y="55" width="61" height="39"/>
           </svg>
           <figcaption>${esc(h.layoutSplits)}</figcaption>
         </figure>
         <figure>
-          <svg viewBox="0 0 144 100" width="144" height="100" aria-hidden="true">
+          <svg class="layout-columns" viewBox="0 0 144 100" width="144" height="100" aria-hidden="true">
             <rect x="1" y="1" width="142" height="98" rx="3"/>
-            <path d="M48 1v98M96 1v98"/>
-            <path class="tile-active" d="M53 6h38v88H53z"/>
+            <path class="first-divider" d="M48 1v98"/>
+            <path class="second-divider" d="M96 1v98"/>
+            <rect class="tile-active" x="53" y="6" width="38" height="88"/>
           </svg>
           <figcaption>${esc(h.layoutColumns)}</figcaption>
         </figure>
         <figure>
-          <svg viewBox="0 0 144 100" width="144" height="100" aria-hidden="true">
+          <svg class="layout-rows" viewBox="0 0 144 100" width="144" height="100" aria-hidden="true">
             <rect x="1" y="1" width="142" height="98" rx="3"/>
-            <path d="M1 34h142M1 66h142"/>
-            <path class="tile-active" d="M6 71h132v23H6z"/>
+            <path class="first-divider" d="M1 66h142"/>
+            <path class="second-divider" d="M1 34h142"/>
+            <rect class="tile-active" x="6" y="71" width="132" height="23"/>
           </svg>
           <figcaption>${esc(h.layoutRows)}</figcaption>
         </figure>
@@ -403,9 +412,11 @@ ${fileSteps}
           <rect x="1" y="1" width="187" height="118" rx="3"/>
           <rect x="292" y="1" width="187" height="118" rx="3"/>
           <path d="M94 119v21m-24 0h48m268-21v21m-24 0h48M94 1v118M386 1v118"/>
-          <path class="tile-ghost" d="M104 11h74v98h-74z"/>
+          <g class="move-trail">
+            <path class="tile-ghost" d="M105 12h72v96h-72z"/>
+            <path class="move-arrow" d="M204 60h72m-12-10 12 10-12 10"/>
+          </g>
           <path class="tile-active" d="M302 11h74v98h-74z"/>
-          <path class="move-arrow" d="M178 60h124m-12-10 12 10-12 10"/>
         </svg>
         <figcaption><span>${esc(h.display1)}</span><span>${esc(h.display2)}</span></figcaption>
       </figure>

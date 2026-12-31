@@ -96,7 +96,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   assert.match(keycaps.headers.get("content-type"), /^text\/css/);
   assert.match(await keycaps.text(), /Copyright \(c\) 2013 Peiwen Lu[\s\S]*Permission is hereby granted/);
   const home = await (await get("/")).text();
-  assert.match(home, /<h1 id="hero-title">Make room for what’s next\.<\/h1>\s*<p class="tagline">Automatic window tiling for KDE Plasma<\/p>/);
+  assert.match(home, /<h1 id="hero-title">Make room for what’s next\.<\/h1>\s*<p class="tagline">Window tiling for KDE Plasma<\/p>/);
   assert.match(home, /href="\/simulator\/"/);
   const sections = [...home.matchAll(/<section [^>]*?(?:aria-labelledby|id)="([^"]+)"/g)];
   assert.deepEqual(sections.map((match) => match[1]), ["hero-title", "install", "layouts-title", "monitors-title"]);

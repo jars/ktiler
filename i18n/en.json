@@ -29,7 +29,7 @@
     "schemaRequirements": "KDE Plasma 6.3 or newer in a Wayland session",
     "schemaSourceName": "ktiler source code",
     "heroTitle": "Make room for what’s next.",
-    "tagline": "Automatic window tiling for KDE Plasma",
+    "tagline": "Window tiling for KDE Plasma",
     "ledeHtml": "Open a window and <strong>ktiler</strong> tiles the rest to fit. It’s a free, open-source KWin script for the Plasma desktop you already use.",
     "installCtaHtml": "Install <strong>ktiler</strong>",
     "tryBrowser": "Try in your browser",

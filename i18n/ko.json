@@ -29,7 +29,7 @@
     "schemaRequirements": "Wayland 세션의 KDE Plasma 6.3 이상",
     "schemaSourceName": "ktiler 소스 코드",
     "heroTitle": "다음 작업을 위한 여백을 자동으로.",
-    "tagline": "KDE Plasma를 위한 자동 창 타일링",
+    "tagline": "KDE Plasma를 위한 창 타일링",
     "ledeHtml": "창을 열면 <strong>ktiler</strong>가 나머지 창을 알맞게 배치합니다. 사용 중인 Plasma 데스크톱에 그대로 녹아드는 무료 오픈 소스 KWin 스크립트입니다.",
     "installCtaHtml": "<strong>ktiler</strong> 설치",
     "tryBrowser": "브라우저에서 체험하기",

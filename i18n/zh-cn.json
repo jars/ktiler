@@ -29,7 +29,7 @@
     "schemaRequirements": "Wayland 会话中的 KDE Plasma 6.3 或更高版本",
     "schemaSourceName": "ktiler 源代码",
     "heroTitle": "为下一个窗口腾出空间。",
-    "tagline": "KDE Plasma 自动平铺窗口管理",
+    "tagline": "KDE Plasma 窗口平铺",
     "ledeHtml": "打开新窗口时，<strong>ktiler</strong> 会将其余窗口整齐排好。这是一款免费、开源的 KWin 脚本，直接融入你正在使用的 Plasma 桌面。",
     "installCtaHtml": "安装 <strong>ktiler</strong>",
     "tryBrowser": "在浏览器中体验",

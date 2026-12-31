@@ -29,7 +29,7 @@
     "schemaRequirements": "KDE Plasma 6.3 o successivo in una sessione Wayland",
     "schemaSourceName": "Codice sorgente di ktiler",
     "heroTitle": "Fai spazio a ciò che viene dopo.",
-    "tagline": "Affiancamento automatico delle finestre per KDE Plasma",
+    "tagline": "Affiancamento delle finestre per KDE Plasma",
     "ledeHtml": "Apri una finestra e <strong>ktiler</strong> dispone le altre su misura. È uno script KWin gratuito e open source per il desktop Plasma che usi già.",
     "installCtaHtml": "Installa <strong>ktiler</strong>",
     "tryBrowser": "Prova nel browser",
