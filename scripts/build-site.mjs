@@ -1,12 +1,12 @@
 import { copyFile, mkdir, realpath, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { previewFiles, siteFiles, validateCatalogs } from "../site-files.mjs";
+import { previewFiles, releaseDownloads, siteFiles, validateCatalogs } from "../site-files.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
 export function redirects(release) {
-  return `/install.sh ${release.installer} 302\n/ktiler.kwinscript ${release.direct} 302\n`;
+  return Array.from(releaseDownloads(release), ([from, to]) => `${from} ${to} 302\n`).join("");
 }
 
 function manifest(files) {

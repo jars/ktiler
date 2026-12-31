@@ -2,12 +2,9 @@ import { getRuntimeStrings } from "./i18n-runtime.js";
 
 const copyStrings = getRuntimeStrings().copy;
 const terminal = document.querySelector(".install-terminal");
-const command = terminal.querySelector("code");
-const copy = terminal.querySelector(".install-terminal-copy");
-const status = document.querySelector(".install-terminal-status");
 
-copy.addEventListener("click", async () => {
-  status.textContent = "";
+async function copyCommand(command, status) {
+  for (const message of document.querySelectorAll(".install-terminal-status")) message.textContent = "";
   if (navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(command.textContent);
@@ -35,8 +32,14 @@ copy.addEventListener("click", async () => {
     // Leave the command selected for manual copying.
   }
   status.textContent = copyStrings.selectedManual;
-});
-copy.disabled = false;
+}
+
+for (const copy of document.querySelectorAll(".install-terminal-copy")) {
+  const command = copy.parentElement.querySelector("pre code");
+  const status = copy.closest(".install-verification, .install-primary").querySelector(".install-terminal-status");
+  copy.addEventListener("click", () => copyCommand(command, status));
+  copy.disabled = false;
+}
 
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(([entry]) => {

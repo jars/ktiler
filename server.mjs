@@ -1,8 +1,10 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import { loadRelease } from "./scripts/release.mjs";
 import {
   applyThemeOverride,
   parseDevCliArgs,
+  releaseDownloads,
   resolveThemeOverride,
   resolveThemeYearOverride,
   previewFiles as siteFiles,
@@ -27,6 +29,14 @@ try {
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 5173);
 
+// Resolve once so the page and both downloads stay on the same release.
+const signal = AbortSignal.timeout(12000);
+const release = await loadRelease(undefined, (url, options) => fetch(url, { ...options, signal }))
+  .catch((error) => {
+    console.warn(`Could not verify the latest release (${error.message}). Using local downloads without release details.`);
+  });
+const downloads = release ? releaseDownloads(release) : new Map();
+
 const server = createServer(async (request, response) => {
   const { pathname } = new URL(request.url, "http://localhost");
   const directory = pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -37,9 +47,14 @@ const server = createServer(async (request, response) => {
     response.end("Not found");
     return;
   }
+  if (downloads.has(pathname)) {
+    response.writeHead(302, { Location: downloads.get(pathname), "Cache-Control": "no-store" });
+    response.end();
+    return;
+  }
   try {
     let body = file.render
-      ? file.render()
+      ? file.render(release)
       : await readFile(new URL(file.source, import.meta.url));
     if ((theme || year) && resolved.endsWith(".html")) {
       body = applyThemeOverride(resolved, Buffer.isBuffer(body) ? body.toString("utf8") : body, theme, year);
@@ -65,6 +80,7 @@ server.on("error", (error) => {
   process.exitCode = 1;
 });
 const overrideSummary = [
+  release ? `GitHub ${release.tag}` : "local downloads",
   theme ? `theme override: ${theme}` : null,
   year ? `year: ${year}` : null,
 ].filter(Boolean).join(", ");

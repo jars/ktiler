@@ -79,7 +79,15 @@ export const siteFiles = new Map([
   ...themePublicFiles,
 ]);
 
-// Local preview only. Cloudflare serves redirects to the selected GitHub release.
+// The dev server and Cloudflare Pages use the same versioned downloads.
+export function releaseDownloads(release) {
+  return new Map([
+    ["/install.sh", release.installer],
+    ["/ktiler.kwinscript", release.direct],
+  ]);
+}
+
+// Local downloads for offline previews.
 export const previewFiles = new Map([
   ...siteFiles,
   toEntry(["install.sh", "dist/install.sh"]),

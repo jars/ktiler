@@ -16,11 +16,14 @@ import {
 } from "../site-files.mjs";
 import { loadCatalog, llmsPath, pagePath, pageUrl } from "../i18n/locales.mjs";
 import { formatEngineStatus } from "../i18n-runtime.js";
+import { fixture } from "./release-fixture.mjs";
 import { matchSuggestedLocale } from "../lang-ui.js";
 
-test("the website serves a scripted preview, simulator, and Help with shared navigation", async (t) => {
-  const server = spawn(process.execPath, [new URL("../server.mjs", import.meta.url).pathname], {
-    env: { ...process.env, HOST: "127.0.0.1", PORT: "0" },
+async function startPreview(t, { args = [], offline = false } = {}) {
+  const preload = new URL("./preview-release.mjs", import.meta.url).href;
+  const entry = new URL("../server.mjs", import.meta.url).pathname;
+  const server = spawn(process.execPath, ["--import", preload, entry, ...args], {
+    env: { ...process.env, HOST: "127.0.0.1", PORT: "0", TEST_OFFLINE: offline ? "1" : "0" },
     stdio: ["ignore", "pipe", "inherit"],
   });
   t.after(async () => {
@@ -38,6 +41,38 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   const origin = message.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
   assert.ok(origin, message);
 
+  return { origin, message };
+}
+
+test("dev uses the latest verified release for all languages and both downloads", async (t) => {
+  const { origin, message } = await startPreview(t);
+  const { release } = fixture();
+  assert.ok(message.includes(release.tag));
+  for (const locale of locales) {
+    const home = await (await fetch(origin + pagePath(locale, "home"))).text();
+    assert.ok(home.includes(`<code>${release.digest}</code>`), locale.code);
+    assert.ok(home.includes(release.report) && home.includes(release.url), locale.code);
+    assert.ok(home.includes("curl -fsSL https://ktiler.org/install.sh | sha256sum"), locale.code);
+  }
+  for (const [path, target] of [["/install.sh", release.installer], ["/ktiler.kwinscript", release.direct]]) {
+    const response = await fetch(origin + path, { redirect: "manual" });
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get("location"), target);
+  }
+});
+
+test("dev falls back to a local preview when release verification is unavailable", async (t) => {
+  const { origin, message } = await startPreview(t, { offline: true });
+  assert.match(message, /local downloads/);
+  const home = await (await fetch(origin)).text();
+  assert.doesNotMatch(home, /install-verification|install-checksum|mlab\.sh/);
+  const response = await fetch(origin + "/install.sh", { redirect: "manual" });
+  assert.ok([200, 404].includes(response.status)); // Local downloads require a build.
+  assert.equal(response.headers.get("location"), null);
+});
+
+test("the website serves a scripted preview, simulator, and Help with shared navigation", async (t) => {
+  const { origin } = await startPreview(t);
   const get = (path, options) => fetch(`${origin}${path}`, options);
   assert.equal((await get("/keycaps")).status, 404);
   const keycaps = await get("/keycaps.css");
@@ -493,42 +528,25 @@ test("dev server --theme and --year flags parse overrides and inject HTML attrib
     {
       label: "--theme halloween",
       args: ["--theme", "halloween"],
-      banner: /\(theme override: halloween\)$/,
+      banner: /theme override: halloween\)$/,
       attr: 'data-theme-override="halloween"',
     },
     {
       label: "--theme none",
       args: ["--theme", "none"],
-      banner: /\(theme override: none\)$/,
+      banner: /theme override: none\)$/,
       attr: 'data-theme-override="none"',
     },
     {
       label: "--theme chinese-new-year --year 2024",
       args: ["--theme", "chinese-new-year", "--year", "2024"],
-      banner: /\(theme override: chinese-new-year, year: 2024\)$/,
+      banner: /theme override: chinese-new-year, year: 2024\)$/,
       attr: 'data-theme-override="chinese-new-year" data-theme-year="2024"',
     },
   ]) {
     await t.test(label, async (st) => {
-      const server = spawn(process.execPath, [new URL("../server.mjs", import.meta.url).pathname, ...args], {
-        env: { ...process.env, HOST: "127.0.0.1", PORT: "0" },
-        stdio: ["ignore", "pipe", "inherit"],
-      });
-      st.after(async () => {
-        if (server.exitCode !== null || server.signalCode !== null) return;
-        const exited = once(server, "exit");
-        server.kill();
-        await exited;
-      });
-
-      const stdout = createInterface({ input: server.stdout });
-      const [message] = await Promise.race([
-        once(stdout, "line", { signal: AbortSignal.timeout(5000) }),
-        once(server, "exit").then(() => assert.fail(`Dev server (${label}) exited before listening`)),
-      ]);
+      const { origin, message } = await startPreview(st, { args });
       assert.match(message, banner);
-      const origin = message.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
-      assert.ok(origin, message);
 
       for (const [pathname, lang] of [
         ["/", "en"],

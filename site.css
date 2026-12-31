@@ -289,14 +289,16 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
   font-size: .8125rem;
   font-weight: 650;
 }
-.install-terminal {
-  container: install-terminal / inline-size;
+.install-primary {
   --terminal-chrome: #c8d8e9;
   --terminal-edge: #92a8c2;
   --terminal-controls: #516880;
   --terminal-pane: #17283b;
   --terminal-text: #e4edf7;
   --terminal-prompt: #a9c0d9;
+}
+.install-terminal {
+  container: install-terminal / inline-size;
   margin-top: 12px;
   border: 1px solid var(--terminal-edge);
   border-radius: 8px;
@@ -379,6 +381,27 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 @keyframes install-cursor-blink {
   50% { opacity: 0; }
 }
+.install-checksum {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid var(--terminal-controls);
+  color: var(--terminal-prompt);
+  font-size: .875rem;
+}
+.install-checksum span { font-weight: 650; }
+.install-checksum code {
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+@container install-terminal (width < 37rem) {
+  .install-checksum code { max-inline-size: 32ch; }
+}
 .install-terminal-footer {
   display: flex;
   flex-wrap: wrap;
@@ -388,7 +411,23 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 }
 .install-terminal-status { margin-inline-start: auto; font-weight: 650; }
 .install-verification { font-size: .9375rem; }
-.install-verification .install-command { background: var(--paper); font-size: .875rem; }
+.install-verification .install-command {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+  background: var(--paper);
+  font-size: .875rem;
+}
+.install-verification pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.install-verification .install-terminal-copy { margin-inline-start: auto; white-space: normal; }
+.install-verification .install-terminal-copy:focus-visible { outline-color: var(--action); }
 .install-file {
   display: grid;
   gap: 10px;

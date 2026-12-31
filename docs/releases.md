@@ -68,13 +68,28 @@ package URL. It renders the same release links and verification command in
 every language. Cloudflare Pages sends temporary redirects from `/install.sh`
 and `/ktiler.kwinscript` to the corresponding versioned GitHub files. The
 existing `curl -fsSL https://ktiler.org/install.sh | sh` command follows the
-redirect. Visitors can use **Verify before installing** to compare the hash
-with GitHub or mlab and check the download before running it.
+redirect. The site displays the installer’s SHA-256 below that command.
+**Verify checksum** uses the same URL and prints the hash without
+running the script.
+
+```sh
+curl -fsSL https://ktiler.org/install.sh | sha256sum
+```
+
+This checks one download. The install command fetches another copy. To run
+the exact file you checked, save it in an empty folder with **Download installer**
+and run `sha256sum install.sh` there. Once you’ve verified the checksum, run
+`sh install.sh` in the same folder.
 
 After the upload, the command verifies the public installer redirect and the
 downloaded bytes. A failure here leaves the upload in place. Check Pages and
 the live URL, then redeploy the intended version or roll back in Pages.
 
-`bun run dev` and `npm run build:site` are local previews. They use local
-downloads and omit the public report links until there is a verified release
-for a deployment.
+`bun run dev` checks the latest stable GitHub release once at startup using
+the same verification as the website deploy. The terminal shows the selected
+version. Both download links redirect to that release. Restart the dev server
+to pick up a newer release.
+
+If verification fails or takes longer than 12 seconds, the server warns and
+falls back to local downloads without the checksum or report links.
+`npm run build:site` always builds an offline preview with local downloads.

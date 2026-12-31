@@ -41,7 +41,8 @@ export async function verifySite(directory, release) {
   for (const locale of locales) {
     const html = await readFile(path.join(directory, pageFile(locale, "home")), "utf8");
     if (!html.includes(`href="${release.report}"`) || !html.includes(`href="${release.url}"`) ||
-        !html.includes(`${release.digest}  install.sh`)) {
+        !html.includes(`<code>${release.digest}</code>`) ||
+        !html.includes(`<code>curl -fsSL https://${domain}/install.sh | sha256sum</code>`)) {
       throw new Error(`Wrong installer report or checksum for ${locale.code}.`);
     }
   }

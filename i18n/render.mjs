@@ -152,16 +152,28 @@ function renderRuntimeScript(runtimeSubset) {
   return `  <script type="application/json" id="ktiler-i18n">${safeJsonScript(runtimeSubset)}</script>`;
 }
 
-function renderVerification(h, release) {
-  if (!release) return "";
+const installerDownload = `curl -fsSL ${SITE_ORIGIN}/install.sh`;
+
+function renderCopyButton(label) {
+  return `<button class="install-terminal-copy" type="button" disabled>
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1"/>
+                  <path d="M3 10.5a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5"/>
+                </svg>
+                ${esc(label)}
+              </button>`;
+}
+
+function renderVerification(h) {
   return `
           <details class="system-check install-verification">
             <summary>${esc(h.verifyInstaller)}</summary>
-            <p>${esc(h.scanScope)}</p>
+            <div class="install-command">
+              <pre><code>${installerDownload} | sha256sum</code></pre>
+              ${renderCopyButton(h.copyCheck)}
+            </div>
+            <span class="install-terminal-status" role="status"></span>
             <p>${esc(h.verifySteps)}</p>
-            <pre class="install-command"><code>curl -qfsSL --proto '=https' ${esc(release.installer)} -o install.sh &amp;&amp;
-printf '%s\\n' '${esc(release.digest)}  install.sh' | sha256sum -c - &amp;&amp;
-sh install.sh</code></pre>
           </details>`;
 }
 
@@ -365,15 +377,13 @@ ${renderHeader(locale, "home", catalog)}
             <div class="install-terminal-pane">
               <div class="install-terminal-line">
                 <span class="install-terminal-prompt" aria-hidden="true">❯</span>
-                <pre><code>curl -fsSL https://ktiler.org/install.sh <span class="install-terminal-pipe">| sh</span></code><span class="install-terminal-cursor" aria-hidden="true"></span></pre>
+                <pre><code>${installerDownload} <span class="install-terminal-pipe">| sh</span></code><span class="install-terminal-cursor" aria-hidden="true"></span></pre>
               </div>
-              <button class="install-terminal-copy" type="button" disabled>
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="5.5" y="5.5" width="8" height="8" rx="1"/>
-                  <path d="M3 10.5a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5"/>
-                </svg>
-                ${esc(h.copyCommand)}
-              </button>
+              ${renderCopyButton(h.copyCommand)}${release ? `
+              <div class="install-checksum">
+                <span>SHA-256</span>
+                <code>${esc(release.digest)}</code>
+              </div>` : ""}
             </div>
           </div>
           <div class="install-terminal-footer">
@@ -382,7 +392,7 @@ ${renderHeader(locale, "home", catalog)}
             <a href="${esc(release.report)}">${esc(h.mlabReport)}</a>` : ""}
             <span class="install-terminal-status" role="status"></span>
             <noscript>${esc(h.noscriptCopy)}</noscript>
-          </div>${renderVerification(h, release)}
+          </div>${release ? renderVerification(h) : ""}
         </div>
         <div class="install-file">
           <h3>${esc(h.fileHeading)}</h3>

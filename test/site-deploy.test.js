@@ -134,7 +134,10 @@ test("site deploy rejects dev theme overrides and bundles automatic holiday them
   assert.ok(!publicFiles.has("install.sh") && !publicFiles.has("ktiler.kwinscript"));
   const html = await readFile(path.join(siteDir, "index.html"), "utf8");
   assert.ok(html.includes(`href="${release.url}"`) && html.includes(`href="${release.report}"`));
-  assert.ok(html.includes(`printf '%s\\n' '${release.digest}  install.sh'`));
+  const terminal = html.split('<div class="install-terminal-footer">')[0];
+  assert.ok(terminal.includes(`<code>${release.digest}</code>`));
+  assert.match(terminal, /class="install-checksum">\s*<span>SHA-256<\/span>/);
+  assert.ok(!html.includes(release.installer));
 
   assert.ok(publicFiles.has("themes/loader.js"));
   assert.ok(!publicFiles.has("themes/index.mjs"));
@@ -145,22 +148,33 @@ test("site deploy rejects dev theme overrides and bundles automatic holiday them
   await assert.rejects(stat(path.join(siteDir, "themes/index.mjs")), { code: "ENOENT" });
 });
 
-test("the displayed verification command refuses incomplete downloads and changed scripts", async t => {
-  const folder = await mkdtemp(path.join(tmpdir(), "ktiler-verify-command-"));
-  t.after(() => rm(folder, { recursive: true, force: true }));
+test("the checksum command uses the install URL and only prints a hash", () => {
   const { release, bytes } = fixture();
   const html = renderHomeHtml(defaultLocale, release);
-  const command = html.match(/<details class="system-check install-verification">[\s\S]*?<code>([^<]+)<\/code>/)[1]
-    .replaceAll("&amp;", "&");
-  assert.ok(command.startsWith(`curl -qfsSL --proto '=https' ${release.installer} -o install.sh &&`));
-  // Never execute the downloaded script in the test. Observe the final sh call.
-  const shell = 'curl() { printf "%s" "$CONTENT" > install.sh && return "$STATUS"; }\n' +
-    'sh() { echo "executed $1"; }\n' + command;
-  for (const [body, status, execute] of [[bytes[0], "0", true], [bytes[0], "1", false], ["changed", "0", false]]) {
+  const command = html.match(/<details class="system-check install-verification">[\s\S]*?<code>([^<]+)<\/code>/)[1];
+  assert.equal(command, "curl -fsSL https://ktiler.org/install.sh | sha256sum");
+  assert.ok(html.includes(command.replace("| sha256sum", '<span class="install-terminal-pipe">| sh</span>')));
+
+  const shell = 'curl() { printf "%s" "$CONTENT"; }\n' + command;
+  for (const content of [String(bytes[0]), "changed", ""]) {
     const result = spawnSync("sh", ["-c", shell], {
-      cwd: folder, encoding: "utf8", env: { PATH: process.env.PATH, CONTENT: String(body), STATUS: status },
+      encoding: "utf8", env: { PATH: process.env.PATH, CONTENT: content },
     });
-    assert.equal(result.status === 0, execute, result.stderr);
-    assert.equal(result.stdout.includes("executed install.sh"), execute);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /^[a-f0-9]{64}  -\n$/);
+    assert.equal(result.stdout.startsWith(release.digest), content === String(bytes[0]));
   }
+});
+
+test("a stale visible hash fails deployment even if the mlab URL still matches", async () => {
+  await assert.rejects(deploySite({
+    dryRun: true,
+    build: async (options) => {
+      await buildSite(options);
+      const file = path.join(options.destination, "index.html");
+      const html = await readFile(file, "utf8");
+      await writeFile(file, html.replace(`<code>${options.release.digest}</code>`, `<code>${"a".repeat(64)}</code>`));
+    },
+    wrangler: unexpectedCLI,
+  }), /Wrong installer report or checksum for en/);
 });
