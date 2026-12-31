@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import vm from "node:vm";
 import { transform } from "esbuild";
+import { assetNames, downloadUrl, localAssets } from "./release.mjs";
 import {
   KWIN_TRANSLATION_DOMAIN,
   buildBundledTrayI18n,
@@ -140,8 +141,7 @@ export async function buildKWinRelease(destination = path.join(root, "dist")) {
     const metadataPath = path.join(staging, "metadata.json");
     const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
     const version = metadata.KPlugin.Version;
-    if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`Invalid KWin release version: ${version}`);
-    const releasePath = `releases/${version}/ktiler.kwinscript`;
+    const releasePath = localAssets(version)[2];
     const archive = path.join(destination, "ktiler.kwinscript");
     const brandedArchive = path.join(destination, releasePath);
     const launcher = path.join(destination, "org.ktiler.Settings.desktop");
@@ -196,7 +196,7 @@ export async function buildKWinRelease(destination = path.join(root, "dist")) {
     const generated = template
       .replace("# @@HEADER@@", () => header)
       .replace("@@SHELL_I18N@@", () => shellI18n)
-      .replace("@@DOWNLOAD_URL@@", () => `https://ktiler.org/${releasePath}`)
+      .replace("@@DOWNLOAD_URL@@", () => downloadUrl(version, assetNames[2]))
       .replace("@@ARCHIVE_SHA256@@", () => digest)
       .replace("@@VERSION@@", () => version)
       .replace("@@TRAY@@", () => renderedTray)

@@ -205,7 +205,8 @@ main() {
     download_url='@@DOWNLOAD_URL@@'
     archive_sha256='@@ARCHIVE_SHA256@@'
     version='@@VERSION@@'
-    case $download_url in https://ktiler.org/releases/*) ;; *) fail "$M_USE_GENERATED" ;; esac
+    [ "$download_url" = "https://github.com/jars/ktiler/releases/download/v$version/ktiler-branded.kwinscript" ] ||
+        fail "$M_USE_GENERATED"
 
     XDG_DATA_HOME=$(xdg_home "${XDG_DATA_HOME:-}" .local/share)
     XDG_CONFIG_HOME=$(xdg_home "${XDG_CONFIG_HOME:-}" .config)

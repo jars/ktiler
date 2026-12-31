@@ -1,5 +1,4 @@
 import { extname } from "node:path";
-import { readFileSync } from "node:fs";
 import { createGeneratedSiteFiles } from "./i18n/render.mjs";
 import { locales, validateCatalogs } from "./i18n/locales.mjs";
 import {
@@ -15,8 +14,6 @@ import {
   themePublicFiles,
 } from "./themes/index.mjs";
 
-const { KPlugin: { Version: version } } = JSON.parse(readFileSync(new URL("./kwin/metadata.json", import.meta.url)));
-export const brandedArchive = `releases/${version}/ktiler.kwinscript`;
 export {
   applyThemeOverride,
   getChineseNewYearDate,
@@ -78,11 +75,15 @@ export const siteFiles = new Map([
     "THIRD-PARTY.md",
     "licenses/LGPL-2.1.txt",
     "licenses/kde-logo-blue-transparent-source.svg",
-    ["install.sh", "dist/install.sh"],
-    ["ktiler.kwinscript", "dist/ktiler.kwinscript"],
-    [brandedArchive, `dist/${brandedArchive}`],
   ].map(toEntry),
   ...themePublicFiles,
+]);
+
+// Local preview only. Cloudflare serves redirects to the selected GitHub release.
+export const previewFiles = new Map([
+  ...siteFiles,
+  toEntry(["install.sh", "dist/install.sh"]),
+  toEntry(["ktiler.kwinscript", "dist/ktiler.kwinscript"]),
 ]);
 
 export function parseDevCliArgs(args, { usage = "Usage: bun run dev [--theme <name|none>] [--year <YYYY>]" } = {}) {

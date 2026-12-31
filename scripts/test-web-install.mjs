@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildKWinRelease } from "./build-kwin.mjs";
-import { siteFiles } from "../site-files.mjs";
+import { previewFiles } from "../site-files.mjs";
 
 const temporary = await mkdtemp(path.resolve(tmpdir(), "ktiler-web-install-test-"));
 console.log(`Private installer test directory: ${temporary}`);
@@ -67,8 +67,8 @@ const bannerLabels = bannerText.flatMap((row) => row.split("   ").slice(1));
 const archiveData = await readFile(release.brandedArchive);
 const digest = createHash("sha256").update(archiveData).digest("hex");
 const archiveUrl = script.match(/download_url='([^']+)'/)[1];
-assert.ok(siteFiles.has(new URL(archiveUrl).pathname));
-assert.equal(siteFiles.get("/install.sh").source, "dist/install.sh");
+assert.equal(archiveUrl, `https://github.com/jars/ktiler/releases/download/v${version}/ktiler-branded.kwinscript`);
+assert.equal(previewFiles.get("/install.sh").source, "dist/install.sh");
 assert.ok(script.includes(`archive_sha256='${digest}'`));
 run("sh", ["-n", release.installer]);
 

@@ -57,4 +57,5 @@ Run the relevant checks after any change that touches user-facing text, template
 1. `npm test` — validates all website & desktop catalogs, reciprocal `hreflang`, JSON-LD, `sitemap.xml`, `llms.txt`, `.mo` binaries, and deploy checks.
 2. `npm run test:branding` — validates real `kpackagetool6` install/upgrade and native Qt6/KDE `KLocalizedTranslator` `.mo` loading on `config.ui`.
 3. `npm run test:installer` — validates `install.sh` syntax, PTY interactive CLI wizard (including localized runs), localized tray tooltips/autostart, and `.mo` installation.
-4. `bun run deploy --dry-run` (or `node scripts/deploy-site.mjs --dry-run`) — verifies exact public site manifest and installer SHA-256.
+4. `bun run deploy release --dry-run` — checks a local build and the installer’s pinned package SHA-256.
+5. `bun run deploy website --dry-run` — checks the public site manifest, redirects and localized verification instructions with offline example data.

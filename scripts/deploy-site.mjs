@@ -1,28 +1,18 @@
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
+import { setTimeout as delay } from "node:timers/promises";
 import { mkdtemp, readdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildSite, publicFiles } from "./build-site.mjs";
-import { brandedArchive } from "../site-files.mjs";
+import { buildSite, publicFiles, redirects } from "./build-site.mjs";
+import { locales, pageFile } from "../i18n/locales.mjs";
+import { loadRelease, releaseInfo, request, sha256 } from "./release.mjs";
 
 const project = "ktiler";
 const domain = "ktiler.org";
 const wranglerVersion = "4.166.0";
-const deployUsage = "Usage: bun run deploy [--dry-run]";
 
-export function parseDeployArgs(args) {
-  if (args.length > 1 || args.some((arg) => !["--dry-run", "--help"].includes(arg))) {
-    throw new Error(deployUsage);
-  }
-  return {
-    help: args.includes("--help"),
-    dryRun: args.includes("--dry-run"),
-  };
-}
-
-export async function verifySite(directory) {
+export async function verifySite(directory, release) {
   const expected = new Set(publicFiles.keys());
   async function visit(relative = "") {
     for (const entry of await readdir(path.join(directory, relative), { withFileTypes: true })) {
@@ -45,12 +35,37 @@ export async function verifySite(directory) {
     }
   }
 
-  const installer = await readFile(path.join(directory, "install.sh"), "utf8");
-  const download = installer.match(/^ +download_url='([^']+)'$/m)?.[1];
-  const checksum = installer.match(/^ +archive_sha256='([a-f0-9]{64})'$/m)?.[1];
-  const digest = createHash("sha256").update(await readFile(path.join(directory, brandedArchive))).digest("hex");
-  if (download !== `https://${domain}/${brandedArchive}` || checksum !== digest) {
-    throw new Error("The installer URL or checksum does not match the staged archive.");
+  if (await readFile(path.join(directory, "_redirects"), "utf8") !== redirects(release)) {
+    throw new Error("Download redirects do not match the selected release.");
+  }
+  for (const locale of locales) {
+    const html = await readFile(path.join(directory, pageFile(locale, "home")), "utf8");
+    if (!html.includes(`href="${release.report}"`) || !html.includes(`href="${release.url}"`) ||
+        !html.includes(`${release.digest}  install.sh`)) {
+      throw new Error(`Wrong installer report or checksum for ${locale.code}.`);
+    }
+  }
+}
+
+export async function verifyLive(release, fetchUrl = fetch, attempts = 6) {
+  // Allow the new Pages deployment to reach the public hostname.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const redirect = await fetchUrl(`https://${domain}/install.sh`, {
+        redirect: "manual", signal: AbortSignal.timeout(15000), cache: "no-store",
+      });
+      if (redirect.status !== 302 || redirect.headers.get("location") !== release.installer) {
+        throw new Error(`Expected a 302 to ${release.installer}`);
+      }
+      const response = await request(release.installer, {}, fetchUrl);
+      if (sha256(Buffer.from(await response.arrayBuffer())) !== release.digest) {
+        throw new Error("Public installer checksum mismatch");
+      }
+      return;
+    } catch (error) {
+      if (attempt >= attempts) throw new Error(`Website uploaded but live verification failed: ${error.message}`);
+      await delay(5000);
+    }
   }
 }
 
@@ -61,19 +76,26 @@ function runWrangler(args, { capture, ...options }) {
 }
 
 export async function deploySite({
-  dryRun = false, env = process.env, build = buildSite, wrangler = runWrangler,
+  dryRun = false, version, env = process.env, build = buildSite, wrangler = runWrangler,
+  fetchUrl = fetch,
 } = {}) {
   const accountId = env.KTILER_CLOUDFLARE_ACCOUNT_ID;
   if (!dryRun && !/^[a-f0-9]{32}$/i.test(accountId ?? "")) {
     throw new Error("Set KTILER_CLOUDFLARE_ACCOUNT_ID to the Account ID from ktiler.org’s Cloudflare Overview.");
   }
 
+  const offline = dryRun && version === undefined;
+  const release = offline
+    ? releaseInfo("0.0.0", "0".repeat(64))
+    : await loadRelease(version, fetchUrl);
+  console.log(offline ? "Offline website preview using example release metadata." : `Using ${release.url}`);
+
   const temporary = await mkdtemp(path.join(await realpath(tmpdir()), "ktiler-deploy-"));
   try {
     const destination = path.join(temporary, "site");
-    await build({ destination, releaseDirectory: path.join(temporary, "release") });
-    await verifySite(destination);
-    console.log(`Verified ${publicFiles.size} public files and the installer checksum.`);
+    await build({ destination, release });
+    await verifySite(destination, release);
+    console.log(`Verified ${publicFiles.size} public files, download redirects and localized verification instructions.`);
     if (dryRun) {
       console.log("Dry run: no authentication or upload attempted.");
       return;
@@ -104,18 +126,15 @@ export async function deploySite({
     // project's configured production branch.
     console.log(`Deploying to Cloudflare Pages project ${project} (https://${domain}).`);
     wrangler(["pages", "deploy", destination, "--project-name", project, "--env-file", envFile], options);
+    await verifyLive(release, fetchUrl);
+    console.log(`Verified the public installer for ${release.tag} (${release.digest}).`);
   } finally {
     await rm(temporary, { recursive: true, force: true });
   }
 }
 
+// The compatibility workflow invokes this offline check directly.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  try {
-    const { help, dryRun } = parseDeployArgs(process.argv.slice(2));
-    if (help) console.log(`${deployUsage} (see docs/deploy.md)`);
-    else await deploySite({ dryRun });
-  } catch (error) {
-    console.error(`Site deploy: ${error.message}`);
-    process.exitCode = 1;
-  }
+  if (process.argv.length !== 3 || process.argv[2] !== "--dry-run") throw new Error("Use bun run deploy website.");
+  await deploySite({ dryRun: true });
 }

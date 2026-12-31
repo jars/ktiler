@@ -152,7 +152,20 @@ function renderRuntimeScript(runtimeSubset) {
   return `  <script type="application/json" id="ktiler-i18n">${safeJsonScript(runtimeSubset)}</script>`;
 }
 
-export function renderHomeHtml(locale) {
+function renderVerification(h, release) {
+  if (!release) return "";
+  return `
+          <details class="system-check install-verification">
+            <summary>${esc(h.verifyInstaller)}</summary>
+            <p>${esc(h.scanScope)}</p>
+            <p>${esc(h.verifySteps)}</p>
+            <pre class="install-command"><code>curl -qfsSL --proto '=https' ${esc(release.installer)} -o install.sh &amp;&amp;
+printf '%s\\n' '${esc(release.digest)}  install.sh' | sha256sum -c - &amp;&amp;
+sh install.sh</code></pre>
+          </details>`;
+}
+
+export function renderHomeHtml(locale, release) {
   const catalog = loadCatalog(locale);
   const h = catalog.home;
   const canonical = pageUrl(locale, "home");
@@ -364,10 +377,12 @@ ${renderHeader(locale, "home", catalog)}
             </div>
           </div>
           <div class="install-terminal-footer">
-            <a href="/install.sh">${esc(h.readScript)}</a>
+            <a href="/install.sh">${esc(h.downloadInstaller)}</a>${release ? `
+            <a href="${esc(release.url)}">GitHub · ${esc(release.tag)}</a>
+            <a href="${esc(release.report)}">${esc(h.mlabReport)}</a>` : ""}
             <span class="install-terminal-status" role="status"></span>
             <noscript>${esc(h.noscriptCopy)}</noscript>
-          </div>
+          </div>${renderVerification(h, release)}
         </div>
         <div class="install-file">
           <h3>${esc(h.fileHeading)}</h3>
@@ -737,7 +752,7 @@ export function createGeneratedSiteFiles() {
   const entries = new Map();
   for (const locale of locales) {
     entries.set(`/${pageFile(locale, "home")}`, {
-      render: () => renderHomeHtml(locale),
+      render: (release) => renderHomeHtml(locale, release),
       mime: "text/html; charset=utf-8",
     });
     entries.set(`/${pageFile(locale, "simulator")}`, {

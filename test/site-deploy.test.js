@@ -1,28 +1,18 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { buildSite, publicFiles } from "../scripts/build-site.mjs";
-import { deploySite, parseDeployArgs, verifySite } from "../scripts/deploy-site.mjs";
-import { brandedArchive, siteThemes } from "../site-files.mjs";
+import { deploySite, verifyLive, verifySite } from "../scripts/deploy-site.mjs";
+import { renderHomeHtml } from "../i18n/render.mjs";
+import { defaultLocale } from "../i18n/locales.mjs";
+import { siteThemes } from "../site-files.mjs";
+import { parseDeployArgs } from "../scripts/deploy.mjs";
+import { fixture } from "./release-fixture.mjs";
 
 const accountId = "a".repeat(32);
-const archive = "test archive";
-const checksum = createHash("sha256").update(archive).digest("hex");
-
-async function buildFixture({ destination }) {
-  for (const name of publicFiles.keys()) {
-    const file = path.join(destination, name);
-    await mkdir(path.dirname(file), { recursive: true });
-    const contents = name === "install.sh"
-      ? `    download_url='https://ktiler.org/${brandedArchive}'\n    archive_sha256='${checksum}'\n`
-      : archive;
-    await writeFile(file, contents);
-  }
-}
-
 const unexpectedCLI = () => assert.fail("Wrangler must not run");
 
 test("site deploy dry run builds and checks the site without an account or Wrangler", async () => {
@@ -32,7 +22,7 @@ test("site deploy dry run builds and checks the site without an account or Wrang
     env: {},
     build: async (options) => {
       staged = options.destination;
-      await buildFixture(options);
+      await buildSite(options);
       assert.equal((await stat(path.dirname(staged))).mode & 0o777, 0o700);
     },
     wrangler: unexpectedCLI,
@@ -40,14 +30,15 @@ test("site deploy dry run builds and checks the site without an account or Wrang
   await assert.rejects(stat(staged), { code: "ENOENT" });
 });
 
-test("site deploy rejects missing account, extra files and a bad installer checksum before upload", async () => {
+test("site deploy rejects missing account, extra files, bad redirects and stale verification links before upload", async () => {
   await assert.rejects(deploySite({ env: {}, build: unexpectedCLI, wrangler: unexpectedCLI }), /Set KTILER_CLOUDFLARE_ACCOUNT_ID/);
-  for (const [name, error] of [[".env", /Unexpected site output: \.env/], [brandedArchive, /checksum does not match/]]) {
+  for (const [name, error] of [[".env", /Unexpected site output: \.env/], ["install.sh", /Unexpected site output/],
+    ["_redirects", /redirects do not match/], ["it/index.html", /Wrong installer report/]]) {
     await assert.rejects(deploySite({
       dryRun: true,
       env: {},
       build: async (options) => {
-        await buildFixture(options);
+        await buildSite(options);
         await writeFile(path.join(options.destination, name), "not part of the verified build");
       },
       wrangler: unexpectedCLI,
@@ -58,7 +49,7 @@ test("site deploy rejects missing account, extra files and a bad installer check
 test("site deploy refuses a project without the exact ktiler.org domain", async () => {
   await assert.rejects(deploySite({
     env: { KTILER_CLOUDFLARE_ACCOUNT_ID: accountId },
-    build: buildFixture,
+    fetchUrl: fixture().fetchUrl,
     wrangler: (args) => {
       assert.deepEqual(args.slice(0, 4), ["pages", "project", "list", "--json"]);
       return JSON.stringify([{ "Project Name": "ktiler", "Project Domains": "ktiler.pages.dev, www.ktiler.org" }]);
@@ -79,7 +70,7 @@ test("site deploy scopes Wrangler to the configured account and stages outside t
       WRANGLER_LOG: "debug",
       GIT_DIR: "/unrelated/.git",
     },
-    build: buildFixture,
+    fetchUrl: fixture().fetchUrl,
     wrangler: (args, options) => {
       calls.push({ args, options });
       return JSON.stringify([{ "Project Name": "ktiler", "Project Domains": "ktiler.pages.dev, ktiler.org" }]);
@@ -98,13 +89,22 @@ test("site deploy scopes Wrangler to the configured account and stages outside t
   await assert.rejects(readFile(path.join(cwd, "wrangler.env")), { code: "ENOENT" });
 });
 
-test("deploy CLI argument parser accepts only --dry-run and --help", () => {
-  assert.deepEqual(parseDeployArgs([]), { help: false, dryRun: false });
-  assert.deepEqual(parseDeployArgs(["--dry-run"]), { help: false, dryRun: true });
-  assert.deepEqual(parseDeployArgs(["--help"]), { help: true, dryRun: false });
-  for (const invalid of [["--theme", "christmas"], ["--christmas"], ["--dry-run", "--help"]]) {
-    assert.throws(() => parseDeployArgs(invalid), /Usage: bun run deploy \[--dry-run\]/);
+test("deploy commands select a target explicitly and validate stable release versions", () => {
+  assert.deepEqual(parseDeployArgs(["release"]), { target: "release", dryRun: false, version: undefined });
+  assert.deepEqual(parseDeployArgs(["website", "--dry-run", "--version", "0.1.63"]),
+    { target: "website", dryRun: true, version: "0.1.63" });
+  assert.deepEqual(parseDeployArgs(["--dry-run"]), parseDeployArgs(["website", "--dry-run"]));
+  for (const args of [[], ["site"], ["release", "--version", "1.2.3"], ["website", "--version"],
+      ["website", "--version", "1.2.3/other"], ["release", "--dry-run", "--dry-run"], ["--theme", "spring"]]) {
+    assert.throws(() => parseDeployArgs(args));
   }
+});
+
+test("live check requires both the exact 302 and a matching public installer", async () => {
+  const { fetchUrl, release, files } = fixture();
+  await assert.rejects(verifyLive(release, async () => Response.redirect("https://example.com", 302), 1), /302/);
+  files.set("install.sh", Buffer.from("different"));
+  await assert.rejects(verifyLive(release, fetchUrl, 1), /checksum mismatch/);
 });
 
 test("site deploy rejects dev theme overrides and bundles automatic holiday themes without node registry files", async (t) => {
@@ -116,7 +116,7 @@ test("site deploy rejects dev theme overrides and bundles automatic holiday them
       dryRun: true,
       env: {},
       build: async (options) => {
-        await buildFixture(options);
+        await buildSite(options);
         await writeFile(path.join(options.destination, "index.html"), badHtml);
       },
       wrangler: unexpectedCLI,
@@ -126,10 +126,15 @@ test("site deploy rejects dev theme overrides and bundles automatic holiday them
   const scratch = await mkdtemp(path.join(tmpdir(), "ktiler-site-build-"));
   t.after(() => rm(scratch, { recursive: true, force: true }));
   const siteDir = path.join(scratch, "site");
-  const releaseDir = path.join(scratch, "release");
-
-  await buildSite({ destination: siteDir, releaseDirectory: releaseDir });
-  await verifySite(siteDir);
+  const { release } = fixture();
+  await buildSite({ destination: siteDir, release });
+  await verifySite(siteDir, release);
+  const redirects = await readFile(path.join(siteDir, "_redirects"), "utf8");
+  assert.equal(redirects, `/install.sh ${release.installer} 302\n/ktiler.kwinscript ${release.direct} 302\n`);
+  assert.ok(!publicFiles.has("install.sh") && !publicFiles.has("ktiler.kwinscript"));
+  const html = await readFile(path.join(siteDir, "index.html"), "utf8");
+  assert.ok(html.includes(`href="${release.url}"`) && html.includes(`href="${release.report}"`));
+  assert.ok(html.includes(`printf '%s\\n' '${release.digest}  install.sh'`));
 
   assert.ok(publicFiles.has("themes/loader.js"));
   assert.ok(!publicFiles.has("themes/index.mjs"));
@@ -138,4 +143,24 @@ test("site deploy rejects dev theme overrides and bundles automatic holiday them
     assert.ok(publicFiles.has(`themes/${theme}/theme.js`));
   }
   await assert.rejects(stat(path.join(siteDir, "themes/index.mjs")), { code: "ENOENT" });
+});
+
+test("the displayed verification command refuses incomplete downloads and changed scripts", async t => {
+  const folder = await mkdtemp(path.join(tmpdir(), "ktiler-verify-command-"));
+  t.after(() => rm(folder, { recursive: true, force: true }));
+  const { release, bytes } = fixture();
+  const html = renderHomeHtml(defaultLocale, release);
+  const command = html.match(/<details class="system-check install-verification">[\s\S]*?<code>([^<]+)<\/code>/)[1]
+    .replaceAll("&amp;", "&");
+  assert.ok(command.startsWith(`curl -qfsSL --proto '=https' ${release.installer} -o install.sh &&`));
+  // Never execute the downloaded script in the test. Observe the final sh call.
+  const shell = 'curl() { printf "%s" "$CONTENT" > install.sh && return "$STATUS"; }\n' +
+    'sh() { echo "executed $1"; }\n' + command;
+  for (const [body, status, execute] of [[bytes[0], "0", true], [bytes[0], "1", false], ["changed", "0", false]]) {
+    const result = spawnSync("sh", ["-c", shell], {
+      cwd: folder, encoding: "utf8", env: { PATH: process.env.PATH, CONTENT: String(body), STATUS: status },
+    });
+    assert.equal(result.status === 0, execute, result.stderr);
+    assert.equal(result.stdout.includes("executed install.sh"), execute);
+  }
 });

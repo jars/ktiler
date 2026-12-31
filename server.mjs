@@ -5,7 +5,7 @@ import {
   parseDevCliArgs,
   resolveThemeOverride,
   resolveThemeYearOverride,
-  siteFiles,
+  previewFiles as siteFiles,
 } from "./site-files.mjs";
 
 const usage = "Usage: bun run dev [--theme <name|none>] [--year <YYYY>]";

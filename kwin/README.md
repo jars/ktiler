@@ -26,6 +26,8 @@ npm run test:branding
 npm run build:kwin
 ```
 
+For publishing the tested packages and updating the website, see [Publishing ktiler](../docs/releases.md).
+
 Output: `dist/ktiler.kwinscript` for **Install from File**; `dist/install.sh` and
 its matching branded archive at `dist/releases/<version>/ktiler.kwinscript` for
 the website’s terminal installer; `dist/org.ktiler.Settings.desktop`; and the
@@ -203,7 +205,8 @@ update a per-user copy:
 curl -fsSL https://ktiler.org/install.sh | sh
 ```
 
-The installer checks the archive against its pinned SHA-256. If a different
+The installer downloads its versioned package from GitHub Releases and checks
+the archive against its pinned SHA-256. If a different
 package is running, it asks before temporarily disabling ktiler. Press **N**
 to leave it running unchanged. Press **Enter** to back up the installation and
 settings, unload ktiler, and install the update. Reloading resets session-only
@@ -276,7 +279,7 @@ Configure links to the project website and a single GitHub (PRs & Issues) entry.
 
 [ktiler’s store listing](https://www.opendesktop.org/p/2382369/) is in
 [KWin Scripts (Plasma 6)](https://store.kde.org/browse/cat/720). For each release,
-upload the built `dist/ktiler.kwinscript` to that same listing and keep the
+upload the standalone `ktiler.kwinscript` from the GitHub release to that same listing and keep the
 plugin ID `ktiler`.
 
 Before advertising **System Settings → KWin Scripts → Get New Scripts…** as an

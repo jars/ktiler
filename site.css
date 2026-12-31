@@ -382,12 +382,13 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 .install-terminal-footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 12px;
-  margin-top: 8px;
+  gap: 6px 18px;
+  margin-top: 10px;
   font-size: .875rem;
 }
-.install-terminal-status { font-weight: 650; }
+.install-terminal-status { margin-inline-start: auto; font-weight: 650; }
+.install-verification { font-size: .9375rem; }
+.install-verification .install-command { background: var(--paper); font-size: .875rem; }
 .install-file {
   display: grid;
   gap: 10px;
