@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 80" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <clipPath id="bezel"><path d="M0 0h112v70H0z"/></clipPath>
+    <g id="horn" stroke="#9c601c" stroke-width="2">
+      <path fill="#ff9d24" d="M26 40c-8-5-14-13-11-15q2-2 8 3c-4-9-6-16-3-17s9 7 16 24Z"/>
+      <path fill="#ffca53" stroke="none" d="M21 13q2-1 8 12-6-2-8-12"/>
+    </g>
+    <g id="paw" fill="#83cd40" stroke="#467d21" stroke-width="2">
+      <path d="M4 69c0-6 5-10 11-10s11 4 11 10v3c0 4-5 6-7 3-1 4-7 4-8 0-4 2-7-1-7-6Z"/>
+      <path fill="none" d="m11 75-1-6m9 6v-6"/>
+      <path fill="#b2e86d" stroke="none" d="M7 67q3-9 13-4-8-1-13 4"/>
+    </g>
+  </defs>
+  <g clip-path="url(#bezel)">
+    <g transform="rotate(17 52 57)">
+      <use href="#horn"/>
+      <use href="#horn" transform="translate(104 0) scale(-1 1)"/>
+      <path fill="#83cd40" stroke="#467d21" stroke-width="2" d="M17 59C17 40 32 24 52 24s35 16 35 35c0 15-16 23-35 23S17 74 17 59Z"/>
+      <ellipse cx="55" cy="33" rx="3.5" ry="2.3" fill="#afe56e" transform="rotate(-25 55 33)"/>
+      <g transform="translate(0 -4)">
+        <g fill="white" stroke="#29352b" stroke-width="2">
+          <ellipse cx="29" cy="54" rx="8" ry="12"/>
+          <ellipse cx="75" cy="54" rx="8" ry="12"/>
+        </g>
+        <g fill="#24272b">
+          <ellipse cx="31" cy="55" rx="6.5" ry="11"/>
+          <ellipse cx="73" cy="55" rx="6.5" ry="11"/>
+        </g>
+        <g fill="white">
+          <circle cx="29" cy="49" r="2.7"/>
+          <circle cx="71" cy="49" r="2.7"/>
+        </g>
+        <path fill="none" stroke="#52982a" stroke-width="3.5" d="m46 63 1 2m11-2-1 2"/>
+        <path fill="none" stroke="#467d21" stroke-width="1.8" d="M44 68q7 6 15 0"/>
+      </g>
+    </g>
+  </g>
+  <use href="#paw"/>
+  <use href="#paw" transform="translate(108 0) scale(-1 1)"/>
+</svg>

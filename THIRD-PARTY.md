@@ -13,6 +13,13 @@ KDE and the K Desktop Environment logo are registered trademarks of KDE e.V.
 The logo refers to KDE in the simulator; it is not the ktiler logo and does not
 imply KDE endorsement.
 
+## Konqi
+
+The homepage [peeking Konqi illustration](site-images/konqi.svg) adapts
+[Tyson Tan’s design for KDE’s mascot](https://community.kde.org/Promo/Material/Mascots#Artworks_by_Tyson_Tan)
+as a small SVG with a new pose. The illustration is licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Mechanical keycaps
 
 The website’s shortcut keycaps adapt Peiwen Lu’s

@@ -79,6 +79,19 @@ function updatePlayback() {
 }
 
 view.render(state);
+if (workspace.closest(".hero")) {
+  const mascot = document.createElement("span");
+  mascot.className = "hero-mascot";
+  workspace.querySelector(".display-slot").append(mascot);
+  // Theme modules load asynchronously and build the logo accessory for the active year.
+  if (document.documentElement.dataset.theme) {
+    window.addEventListener("load", () => {
+      const accessory = document.querySelector(".site-header .brand > svg");
+      if (accessory) mascot.append(accessory.cloneNode(true));
+    }, { once: true });
+  }
+}
+
 new ResizeObserver(() => {
   view.render(state);
   positionCallout();

@@ -71,6 +71,7 @@ export const siteFiles = new Map([
     "ktiler-icon.png",
     "ktiler-logo-w-text.png",
     "kde-icon.png",
+    "site-images/konqi.svg",
     "LICENSE.md",
     "THIRD-PARTY.md",
     "licenses/LGPL-2.1.txt",

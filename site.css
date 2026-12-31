@@ -284,6 +284,37 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
   --showcase-bleed: calc(var(--display-gap) + 6px);
   width: calc(100% + 2 * var(--showcase-bleed));
   margin: calc(-1 * var(--showcase-bleed));
+  overflow: visible;
+}
+/* Konqi's paws grip the first monitor at 70 of the SVG's 80 units. */
+.hero-mascot {
+  position: absolute;
+  top: 10%;
+  left: var(--display-gap);
+  width: clamp(46px, 5vw, 70px);
+  aspect-ratio: 112 / 80;
+  background: url("/site-images/konqi.svg") center / contain no-repeat;
+  transform-origin: 50% 87.5%;
+  transform: translateX(-50%) rotate(-90deg);
+  pointer-events: none;
+}
+/* Fit the header artwork between Konqi's antlers, following the tilt of the head. */
+.hero-mascot > svg {
+  position: absolute;
+  inset: auto auto 50% 55%;
+  width: 42%;
+  height: auto;
+  transform-origin: 50% 85%;
+  transform: translateX(-50%) rotate(17deg);
+  filter: none;
+}
+.hero-mascot .valentines-badge,
+.hero-mascot .persian-new-year-emblem,
+.hero-mascot .chinese-new-year-crest {
+  bottom: 44%;
+  left: 68%;
+  width: 35%;
+  transform: translateX(-50%) rotate(10deg);
 }
 /* Fill the first screen on landscape displays so the install terminal stays below the fold
    and both hero monitors fit intact on shorter laptop screens. */
@@ -700,6 +731,11 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
   .lang-menu { inset-inline-end: auto; inset-inline-start: 0; }
   .hero, .feature { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 32px; }
+  .hero-mascot {
+    inset: auto 8% calc(100% - var(--display-gap)) auto;
+    width: 40px;
+    transform: translateY(12.5%);
+  }
   .layouts { max-width: 520px; }
   .monitor-move { justify-self: start; }
 }

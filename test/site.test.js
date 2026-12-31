@@ -201,8 +201,12 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   const logo = await get("/kde-icon.png", { method: "HEAD" });
   assert.equal(logo.status, 200);
   assert.equal(logo.headers.get("content-type"), "image/png");
+  const mascot = await get("/site-images/konqi.svg", { method: "HEAD" });
+  assert.equal(mascot.status, 200);
+  assert.equal(mascot.headers.get("content-type"), "image/svg+xml");
   const credits = await (await get("/THIRD-PARTY.md")).text();
   assert.match(credits, /KDE Press Kit/);
+  assert.match(credits, /Konqi[\s\S]*Tyson Tan[\s\S]*CC BY-SA/);
   assert.match(credits, /Peiwen Lu’s[\s\S]*https:\/\/codepen\.io\/P233\/pen\/nqrawW[\s\S]*MIT/);
   assert.match(await (await get("/licenses/LGPL-2.1.txt")).text(), /GNU LESSER GENERAL PUBLIC LICENSE/);
   const logoSource = await get("/licenses/kde-logo-blue-transparent-source.svg", { method: "HEAD" });
