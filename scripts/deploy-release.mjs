@@ -5,6 +5,7 @@ import path from "node:path";
 import {
   assetNames, checksums, github, localAssets, readBuild, releaseTag, repository, scanInstaller, verifyAssets,
 } from "./release.mjs";
+import { scanVirusTotal, virusTotalClient } from "./virustotal.mjs";
 
 const workflow = "compatibility.yml";
 const root = new URL("../", import.meta.url);
@@ -18,7 +19,7 @@ function command(program, args, stream = false) {
 
 // Only the maintainer's CLI can publish. The workflow keeps its existing
 // read-only build and test permissions, including during normal manual runs.
-export async function deployRelease({ dryRun = false, run = command, fetchUrl = fetch } = {}) {
+export async function deployRelease({ dryRun = false, run = command, fetchUrl = fetch, queryVirusTotal } = {}) {
   const { version } = JSON.parse(await readFile(new URL("package.json", root), "utf8"));
   const tag = releaseTag(version);
   const commit = dryRun ? undefined : run("git", ["rev-parse", "HEAD"]);
@@ -45,6 +46,7 @@ export async function deployRelease({ dryRun = false, run = command, fetchUrl = 
       await buildKWinRelease(build);
     } else {
       preflight();
+      queryVirusTotal ??= await virusTotalClient();
       const dispatch = api(`actions/workflows/${workflow}/dispatches`, "-f", "ref=master");
       const id = dispatch.workflow_run_id;
       if (!Number.isSafeInteger(id) || id <= 0) throw new Error("GitHub did not identify the dispatched run.");
@@ -71,7 +73,7 @@ export async function deployRelease({ dryRun = false, run = command, fetchUrl = 
     run("sh", ["-n", files[0]]);
     console.log(`ktiler ${tag}\n${sums}`);
     if (dryRun) {
-      console.log("Dry run: local build only. No GitHub workflow, mlab submission or publication.");
+      console.log("Dry run: local build only. No GitHub workflow, scanner submissions or publication.");
       return;
     }
 
@@ -79,7 +81,15 @@ export async function deployRelease({ dryRun = false, run = command, fetchUrl = 
     preflight();
     await scanInstaller(release, bytes[0], fetchUrl);
     console.log(`mlab installer report: ${release.report}`);
-    const notes = `[Installer report on mlab](${release.report})\n\nInstaller SHA-256: \`${release.digest}\``;
+    const report = await scanVirusTotal(release, bytes[0], queryVirusTotal);
+    console.log(`VirusTotal installer report: ${release.virusTotalReport}`);
+    const insight = report.ai_insights?.find(item => item.source === "code_insight");
+    console.log("Code Insight", insight?.verdict ?? "unavailable");
+    const notes = [
+      `[Installer report on mlab](${release.report}) · [Installer report on VirusTotal](${release.virusTotalReport})`,
+      `Installer SHA-256: \`${release.digest}\``,
+    ].join("\n\n");
+    preflight();
     // gh creates a draft, uploads every asset, then publishes the release.
     run("gh", ["release", "create", tag, ...repo, "--target", commit,
       "--title", `ktiler ${tag}`, "--notes", notes, ...files], true);

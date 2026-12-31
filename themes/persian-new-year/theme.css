@@ -111,11 +111,6 @@
   background: linear-gradient(180deg, #e4f2f0 0%, #daece9 100%);
   border-top-color: color-mix(in srgb, var(--pny-turquoise) 24%, var(--surface));
 }
-[data-theme="persian-new-year"] .install-recommended {
-  background: var(--pny-turquoise-soft);
-  border-color: color-mix(in srgb, var(--pny-turquoise) 32%, var(--paper));
-  color: var(--pny-turquoise-dark);
-}
 [data-theme="persian-new-year"] .install-terminal {
   --terminal-chrome: #cde3e1;
   --terminal-edge: #8bb5b3;

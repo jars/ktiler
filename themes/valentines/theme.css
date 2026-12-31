@@ -102,11 +102,6 @@
   background: linear-gradient(180deg, #f6eaf0 0%, #f1e1e9 100%);
   border-top-color: color-mix(in srgb, var(--val-rose) 24%, var(--surface));
 }
-[data-theme="valentines"] .install-recommended {
-  background: var(--val-rose-soft);
-  border-color: color-mix(in srgb, var(--val-rose) 30%, var(--paper));
-  color: var(--val-rose-dark);
-}
 [data-theme="valentines"] .install-terminal {
   --terminal-chrome: #ebd6df;
   --terminal-edge: #c79fb0;

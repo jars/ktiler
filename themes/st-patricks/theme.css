@@ -100,11 +100,6 @@
   background: linear-gradient(180deg, #e5f1e7 0%, #dcebe0 100%);
   border-top-color: color-mix(in srgb, var(--stp-emerald) 24%, var(--surface));
 }
-[data-theme="st-patricks"] .install-recommended {
-  background: var(--stp-emerald-soft);
-  border-color: color-mix(in srgb, var(--stp-emerald) 30%, var(--paper));
-  color: var(--stp-emerald-dark);
-}
 [data-theme="st-patricks"] .install-terminal {
   --terminal-chrome: #d2e6d7;
   --terminal-edge: #92b89d;

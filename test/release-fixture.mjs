@@ -42,5 +42,17 @@ export function fixture(version = "1.2.3") {
     }
     assert.fail("Unexpected request: " + url);
   };
-  return { bytes, files, metadata, release, requests, fetchUrl };
+  const virusTotalReport = {
+    data: {
+      id: release.digest, analysis_date: "2026-12-31T13:44:10Z", coverage: { engines: 70 },
+      last_analysis_stats: { malicious: 0, suspicious: 0, undetected: 59, "type-unsupported": 11 },
+      ai_insights: null,
+    },
+  };
+  const queryVirusTotal = async (path, body) => {
+    assert.equal(body, undefined);
+    assert.equal(path, `/files/${release.digest}`);
+    return virusTotalReport;
+  };
+  return { bytes, files, metadata, release, requests, fetchUrl, queryVirusTotal, virusTotalReport };
 }

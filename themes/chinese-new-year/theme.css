@@ -328,11 +328,6 @@
   background: linear-gradient(180deg, var(--cny-install-top) 0%, var(--cny-install-bottom) 100%);
   border-top-color: color-mix(in srgb, var(--cny-accent) 26%, var(--surface));
 }
-[data-theme="chinese-new-year"] .install-recommended {
-  background: var(--cny-soft);
-  border-color: color-mix(in srgb, var(--cny-accent) 34%, var(--paper));
-  color: var(--cny-accent-dark);
-}
 [data-theme="chinese-new-year"] .install-terminal {
   --terminal-chrome: var(--cny-term-chrome);
   --terminal-edge: var(--cny-term-edge);

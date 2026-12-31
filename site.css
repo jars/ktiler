@@ -189,9 +189,11 @@ a:hover { text-decoration-thickness: .14em; }
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
   gap: clamp(24px, 5vw, 72px);
-  align-items: center;
 }
-.hero { padding-block: clamp(32px, 5vw, 64px); }
+.hero {
+  align-items: start;
+  padding-block: clamp(32px, 5vw, 64px);
+}
 h1, h2 {
   font-weight: 750;
   line-height: 1.12;
@@ -214,7 +216,7 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 }
 :lang(zh) h1, :lang(ja) h1, :lang(ko) h1 { max-inline-size: 14em; }
 :lang(zh) .feature h2, :lang(ja) .feature h2, :lang(ko) .feature h2 { max-width: 18em; }
-.tagline { margin-top: 24px; font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 650; }
+.tagline { margin-top: 24px; font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 650; text-wrap: balance; }
 .lede { margin-top: 12px; font-size: clamp(1rem, 1.5vw, 1.125rem); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 24px; }
 .button, .text-action { display: inline-flex; align-items: center; min-height: 48px; font-weight: 650; }
@@ -235,9 +237,10 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 .showcase-keypress { transform: translate(-50%, -50%); }
 
 .feature {
+  align-items: center;
   padding-block: clamp(40px, 6.5vw, 96px);
-  border-top: 1px solid var(--rule);
 }
+.feature + .feature { border-top: 1px solid var(--rule); }
 .feature h2 { max-width: 21ch; }
 .feature h2 + p, .help h2 + p { margin-top: 12px; }
 .layouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 3vw, 32px); }
@@ -264,32 +267,8 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
   border-block: 1px solid var(--rule);
   background: var(--surface);
 }
-.install-section .install-guide {
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 36px);
-  border: 0;
-}
-.install-guide > header, .install-primary, .install-file { max-inline-size: 50rem; }
-.install-guide h2 { max-width: none; }
-.install-guide h3 { margin: 0; line-height: 1.2; }
-.install-primary-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  margin-bottom: 12px;
-}
-.install-primary-heading h3 { font-size: clamp(1.375rem, 2.5vw, 1.75rem); }
-.install-recommended {
-  padding: 2px 8px;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: var(--paper);
-  color: var(--action);
-  font-size: .8125rem;
-  font-weight: 650;
-}
 .install-primary {
+  padding-block: clamp(16px, 3vw, 32px);
   --terminal-chrome: #c8d8e9;
   --terminal-edge: #92a8c2;
   --terminal-controls: #516880;
@@ -299,7 +278,6 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 }
 .install-terminal {
   container: install-terminal / inline-size;
-  margin-top: 12px;
   border: 1px solid var(--terminal-edge);
   border-radius: 8px;
   background: var(--terminal-chrome);
@@ -402,15 +380,41 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 @container install-terminal (width < 37rem) {
   .install-checksum code { max-inline-size: 32ch; }
 }
+@container install-terminal (width < 18.5rem) {
+  .install-terminal-pane { padding-inline: 8px; }
+  .install-terminal-line, .install-checksum code { font-size: .8125rem; }
+}
 .install-terminal-footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px 18px;
   margin-top: 10px;
   font-size: .875rem;
 }
+.install-scans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.install-scan {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+}
+.install-scan svg { flex: none; }
 .install-terminal-status { margin-inline-start: auto; font-weight: 650; }
-.install-verification { font-size: .9375rem; }
+.install-primary .system-check { font-size: .9375rem; }
+.install-verification:not([open]) + .install-file { margin-top: 0; }
+.install-file { max-inline-size: 50rem; }
+.install-file-note { color: var(--muted); font-size: .875rem; }
+.install-steps {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 0;
+  padding-inline-start: 1.5em;
+}
 .install-verification .install-command {
   display: flex;
   align-items: center;
@@ -428,19 +432,6 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 }
 .install-verification .install-terminal-copy { margin-inline-start: auto; white-space: normal; }
 .install-verification .install-terminal-copy:focus-visible { outline-color: var(--action); }
-.install-file {
-  display: grid;
-  gap: 10px;
-  padding-top: clamp(16px, 2.5vw, 28px);
-  border-top: 1px solid var(--rule);
-}
-.install-file-note { margin-top: 0; color: var(--muted); font-size: .875rem; }
-.install-steps {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding-inline-start: 1.5em;
-}
 .install-command {
   width: 100%;
   margin: 0;
@@ -622,4 +613,8 @@ h2 { font-size: clamp(1.625rem, 2.45vw, 2.375rem); }
 @media (max-width: 540px) {
   .shortcut-directions { column-gap: 16px; }
   .shortcut-reference { column-gap: 8px; }
+}
+
+@media (max-width: 340px) {
+  .install-terminal-footer { column-gap: 12px; font-size: .8125rem; }
 }

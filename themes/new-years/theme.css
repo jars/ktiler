@@ -100,11 +100,6 @@
   background: linear-gradient(180deg, #efece2 0%, #e7e3d6 100%);
   border-top-color: color-mix(in srgb, var(--ny-gold) 34%, var(--surface));
 }
-[data-theme="new-years"] .install-recommended {
-  background: var(--ny-champagne);
-  border-color: color-mix(in srgb, var(--ny-gold) 44%, var(--paper));
-  color: var(--ny-gold-dark);
-}
 [data-theme="new-years"] .install-terminal {
   --terminal-chrome: #e4dfd1;
   --terminal-edge: #bfb497;

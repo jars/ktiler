@@ -56,6 +56,7 @@ function simulate({ drift = false, existing = false, enabled = true, tamper = fa
       assert.deepEqual(args.slice(0, 3), ["release", "create", `v${version}`]);
       assert.equal(args[args.indexOf("--target") + 1], commit);
       assert.ok(args[args.indexOf("--notes") + 1].includes(data.release.report));
+      assert.ok(args[args.indexOf("--notes") + 1].includes(data.release.virusTotalReport));
       assert.deepEqual(args.slice(-4).map(file => path.basename(file)), [...data.files.keys()]);
       for (const file of args.slice(-4)) assert.deepEqual(readFileSync(file), data.files.get(path.basename(file)));
       return;
@@ -66,8 +67,8 @@ function simulate({ drift = false, existing = false, enabled = true, tamper = fa
 }
 
 test("publish only the exact three tested files and the corresponding public checksum list", async () => {
-  const { run, calls, fetchUrl, requests } = simulate();
-  await deployRelease({ run, fetchUrl });
+  const { run, calls, fetchUrl, requests, queryVirusTotal } = simulate();
+  await deployRelease({ run, fetchUrl, queryVirusTotal });
   assert.equal(calls.filter(([, action]) => action === "release").length, 1);
   assert.equal(requests[0], "https://mlab.sh/api/v1/scan/file/bash");
   assert.match(requests[1], /bash\?sha256=[0-9a-f]{64}$/);
@@ -80,7 +81,7 @@ test("never submit or publish a stale, mutable, failed, duplicate or altered bui
     [{ tamper: true }, /checksums used/],
   ]) {
     const { run, calls, fetchUrl, requests } = simulate(options);
-    await assert.rejects(deployRelease({ run, fetchUrl }), reason);
+    await assert.rejects(deployRelease({ run, fetchUrl, queryVirusTotal: assert.fail }), reason);
     assert.deepEqual(requests, []);
     assert.ok(!calls.some(([, action]) => action === "release"));
   }
@@ -91,8 +92,16 @@ test("mlab must confirm submission and provide a public report for the exact fil
   const wrong = async () => Response.json({ status: "ok", sha256: "0".repeat(64) });
   await assert.rejects(scanInstaller(release, bytes[0], wrong), /exact installer/);
   await assert.rejects(checkReport(release, async () => new Response("", { status: 404 })), /404/);
-  await assert.rejects(deployRelease({ run, fetchUrl: (url, opts) =>
+  await assert.rejects(deployRelease({ run, queryVirusTotal: assert.fail, fetchUrl: (url, opts) =>
     opts.method === "POST" ? fetchUrl(url, opts) : wrong() }), /public mlab report/);
+  assert.ok(!calls.some(([, action]) => action === "release"));
+});
+
+test("a mismatched VirusTotal report stops publication after the mlab checks", async () => {
+  const { run, calls, fetchUrl, requests, queryVirusTotal, virusTotalReport } = simulate();
+  virusTotalReport.data.id = "0".repeat(64);
+  await assert.rejects(deployRelease({ run, fetchUrl, queryVirusTotal }), /mismatched VirusTotal/);
+  assert.equal(requests.length, 2);
   assert.ok(!calls.some(([, action]) => action === "release"));
 });
 

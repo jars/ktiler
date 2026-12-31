@@ -105,11 +105,6 @@
   background: linear-gradient(180deg, #efe7df 0%, #e7ddd3 100%);
   border-top-color: color-mix(in srgb, var(--hw-violet) 24%, var(--surface));
 }
-[data-theme="halloween"] .install-recommended {
-  background: var(--hw-pumpkin-soft);
-  border-color: color-mix(in srgb, var(--hw-pumpkin) 32%, var(--paper));
-  color: var(--hw-pumpkin-dark);
-}
 [data-theme="halloween"] .install-terminal {
   --terminal-chrome: #ddd5e6;
   --terminal-edge: #ad9ec2;

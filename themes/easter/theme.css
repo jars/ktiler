@@ -101,11 +101,6 @@
   background: linear-gradient(180deg, #efe9f7 0%, #e7dff3 100%);
   border-top-color: color-mix(in srgb, var(--easter-violet) 24%, var(--surface));
 }
-[data-theme="easter"] .install-recommended {
-  background: var(--easter-violet-soft);
-  border-color: color-mix(in srgb, var(--easter-violet) 30%, var(--paper));
-  color: var(--easter-violet-dark);
-}
 [data-theme="easter"] .install-terminal {
   --terminal-chrome: #dfd7ee;
   --terminal-edge: #b1a3cf;

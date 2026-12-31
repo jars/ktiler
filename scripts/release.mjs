@@ -52,6 +52,7 @@ export function releaseInfo(version, digest) {
     installer: downloadUrl(version, assetNames[0]),
     direct: downloadUrl(version, assetNames[1]),
     report: `https://mlab.sh/scan/start/bash/${digest}`,
+    virusTotalReport: `https://www.virustotal.com/gui/file/${digest}/detection`,
   };
 }
 

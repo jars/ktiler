@@ -47,9 +47,10 @@ test("site deploy rejects missing account, extra files, bad redirects and stale 
 });
 
 test("site deploy refuses a project without the exact ktiler.org domain", async () => {
+  const { fetchUrl, queryVirusTotal } = fixture();
   await assert.rejects(deploySite({
     env: { KTILER_CLOUDFLARE_ACCOUNT_ID: accountId },
-    fetchUrl: fixture().fetchUrl,
+    fetchUrl, queryVirusTotal,
     wrangler: (args) => {
       assert.deepEqual(args.slice(0, 4), ["pages", "project", "list", "--json"]);
       return JSON.stringify([{ "Project Name": "ktiler", "Project Domains": "ktiler.pages.dev, www.ktiler.org" }]);
@@ -59,6 +60,7 @@ test("site deploy refuses a project without the exact ktiler.org domain", async 
 
 test("site deploy scopes Wrangler to the configured account and stages outside the upload folder", async () => {
   const calls = [];
+  const { fetchUrl, queryVirusTotal } = fixture();
   await deploySite({
     env: {
       HOME: "/home/example",
@@ -70,7 +72,7 @@ test("site deploy scopes Wrangler to the configured account and stages outside t
       WRANGLER_LOG: "debug",
       GIT_DIR: "/unrelated/.git",
     },
-    fetchUrl: fixture().fetchUrl,
+    fetchUrl, queryVirusTotal,
     wrangler: (args, options) => {
       calls.push({ args, options });
       return JSON.stringify([{ "Project Name": "ktiler", "Project Domains": "ktiler.pages.dev, ktiler.org" }]);
@@ -134,6 +136,7 @@ test("site deploy rejects dev theme overrides and bundles automatic holiday them
   assert.ok(!publicFiles.has("install.sh") && !publicFiles.has("ktiler.kwinscript"));
   const html = await readFile(path.join(siteDir, "index.html"), "utf8");
   assert.ok(html.includes(`href="${release.url}"`) && html.includes(`href="${release.report}"`));
+  assert.ok(html.includes(`href="${release.virusTotalReport}"`));
   const terminal = html.split('<div class="install-terminal-footer">')[0];
   assert.ok(terminal.includes(`<code>${release.digest}</code>`));
   assert.match(terminal, /class="install-checksum">\s*<span>SHA-256<\/span>/);
@@ -146,6 +149,27 @@ test("site deploy rejects dev theme overrides and bundles automatic holiday them
     assert.ok(publicFiles.has(`themes/${theme}/theme.js`));
   }
   await assert.rejects(stat(path.join(siteDir, "themes/index.mjs")), { code: "ENOENT" });
+});
+
+test("site deploy checks the published VirusTotal hash without submitting any file", async () => {
+  const { fetchUrl, queryVirusTotal, virusTotalReport } = fixture();
+  virusTotalReport.data.id = "b".repeat(64);
+  await assert.rejects(deploySite({
+    env: { KTILER_CLOUDFLARE_ACCOUNT_ID: accountId }, fetchUrl, queryVirusTotal, wrangler: unexpectedCLI,
+  }), /mismatched VirusTotal/);
+});
+
+test("a stale VirusTotal link fails verification even with a valid mlab link and visible hash", async () => {
+  await assert.rejects(deploySite({
+    dryRun: true,
+    build: async (options) => {
+      await buildSite(options);
+      const file = path.join(options.destination, "ja/index.html");
+      const html = await readFile(file, "utf8");
+      await writeFile(file, html.replace(options.release.virusTotalReport, "https://www.virustotal.com/"));
+    },
+    wrangler: unexpectedCLI,
+  }), /Wrong installer report or checksum for ja/);
 });
 
 test("the checksum command uses the install URL and only prints a hash", () => {

@@ -148,8 +148,13 @@ function renderBannerData(locale, page) {
   return `  <script type="application/json" id="ktiler-locales">${safeJsonScript(suggestions)}</script>\n${script}`;
 }
 
-function renderRuntimeScript(runtimeSubset) {
-  return `  <script type="application/json" id="ktiler-i18n">${safeJsonScript(runtimeSubset)}</script>`;
+function renderRuntimeScript({ home, runtime }, page) {
+  const { copy, modes, display } = runtime;
+  const strings = {
+    ...(page === "home" ? { copy, modes, display } : runtime),
+    apps: { ...runtime.apps, browserTitle: home.heroTitle, browserTagline: home.tagline },
+  };
+  return `  <script type="application/json" id="ktiler-i18n">${safeJsonScript(strings)}</script>`;
 }
 
 const installerDownload = `curl -fsSL ${SITE_ORIGIN}/install.sh`;
@@ -164,17 +169,37 @@ function renderCopyButton(label) {
               </button>`;
 }
 
+// Flat symbols from the supplied mlab and VirusTotal logos, without wordmarks.
+const scanMarks = {
+  mlab: `<path transform="translate(17.6 10) scale(.8)" d="M128 37 153 62 127 88 118 79 108 89 183 163 128 218 104 194 130 168 138 176 148 166 74 91Z
+                    M37 128 63 103 88 128 63 153Z M74 165 101 138 119 157 92 183Z
+                    M139 99 164 73 183 92 157 118Z M169 128 194 103 219 128 194 153Z"/>`,
+  VirusTotal: `<path transform="translate(57 49) scale(1.06)" fill-rule="evenodd" d="M2 5H117V109H2L54 57Z M30 17 70 57 30 97H105V17Z"/>`,
+};
+
+function renderScanLink(h, provider, url) {
+  const label = formatTokens(h.scanLabel, { provider });
+  const description = formatTokens(h.scanReport, { provider });
+  return `<a class="install-scan" href="${esc(url)}" aria-label="${esc(description)}" title="${esc(description)}">
+                <svg width="22" height="22" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true">
+                  <path d="M120 15 22 50v54c0 56 41 96 98 121 57-25 98-65 98-121V50Z" fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="round"/>
+                  ${scanMarks[provider]}
+                </svg>
+                ${esc(label)}
+              </a>`;
+}
+
 function renderVerification(h) {
   return `
-          <details class="system-check install-verification">
-            <summary>${esc(h.verifyInstaller)}</summary>
-            <div class="install-command">
-              <pre><code>${installerDownload} | sha256sum</code></pre>
-              ${renderCopyButton(h.copyCheck)}
-            </div>
-            <span class="install-terminal-status" role="status"></span>
-            <p>${esc(h.verifySteps)}</p>
-          </details>`;
+        <details class="system-check install-verification">
+          <summary>${esc(h.verifyInstaller)}</summary>
+          <div class="install-command">
+            <pre><code>${installerDownload} | sha256sum</code></pre>
+            ${renderCopyButton(h.copyCheck)}
+          </div>
+          <span class="install-terminal-status" role="status"></span>
+          <p>${esc(h.verifySteps)}</p>
+        </details>`;
 }
 
 export function renderHomeHtml(locale, release) {
@@ -183,7 +208,6 @@ export function renderHomeHtml(locale, release) {
   const canonical = pageUrl(locale, "home");
   const helpGuideId = `${pageUrl(locale, "help")}#guide`;
   const simHref = pagePath(locale, "simulator");
-  const compatHref = `${pagePath(locale, "help")}#compatibility`;
 
   const graph = [];
   if (locale.code === defaultLocale.code) {
@@ -231,14 +255,7 @@ export function renderHomeHtml(locale, release) {
     },
   );
   const schema = { "@context": "https://schema.org", "@graph": graph };
-  const runtimeSubset = {
-    copy: catalog.runtime.copy,
-    modes: catalog.runtime.modes,
-    display: catalog.runtime.display,
-    apps: catalog.runtime.apps,
-  };
   const monitorsBody = formatTokens(h.monitorsBodyHtml, { chord: keyChord("Alt", "Shift") });
-  const installReq = formatTokens(h.installRequirementsHtml, { compatHref });
   const fileSteps = h.fileStepsHtml.map((step) => `            <li>${step}</li>`).join("\n");
   const banner = renderBannerData(locale, "home");
 
@@ -262,7 +279,7 @@ ${renderOpenGraph(locale, "home", { title: h.title, description: h.description }
   <script type="application/ld+json">
 ${JSON.stringify(schema, null, 2)}
   </script>
-${renderRuntimeScript(runtimeSubset)}
+${renderRuntimeScript(catalog, "home")}
 ${banner ? `${banner}\n` : ""}  <script type="module" src="/showcase.js"></script>
   <script type="module" src="/install-terminal.js"></script>
 </head>
@@ -288,6 +305,51 @@ ${renderHeader(locale, "home", catalog)}
         <div class="tiling-tip showcase-keypress" hidden>
           <div class="tiling-tip-keys"></div>
         </div>
+      </div>
+    </section>
+
+    <section class="install-section" id="install" aria-label="${esc(catalog.nav.install)}">
+      <div class="install-primary page-width">
+        <div class="install-terminal">
+          <div class="install-terminal-bar">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m2 4 4 4-4 4m7 0h5"/>
+            </svg>
+            <span>${esc(h.terminalBarTitle)}</span>
+            <svg class="install-terminal-controls" viewBox="0 0 52 12" width="52" height="12" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m2 4 4 4 4-4m12 4 4-4 4 4m12-5 6 6m0-6-6 6"/>
+            </svg>
+          </div>
+          <div class="install-terminal-pane">
+            <div class="install-terminal-line">
+              <span class="install-terminal-prompt" aria-hidden="true">❯</span>
+              <pre><code>${installerDownload} <span class="install-terminal-pipe">| sh</span></code><span class="install-terminal-cursor" aria-hidden="true"></span></pre>
+            </div>
+            ${renderCopyButton(h.copyCommand)}${release ? `
+            <div class="install-checksum">
+              <span>SHA-256</span>
+              <code>${esc(release.digest)}</code>
+            </div>` : ""}
+          </div>
+        </div>
+        <div class="install-terminal-footer">
+          <a href="/install.sh">${esc(h.downloadInstaller)}</a>${release ? `
+          <a href="${esc(release.url)}">GitHub · ${esc(release.tag)}</a>
+          <span class="install-scans">
+            ${renderScanLink(h, "mlab", release.report)}
+            ${renderScanLink(h, "VirusTotal", release.virusTotalReport)}
+          </span>` : ""}
+          <span class="install-terminal-status" role="status"></span>
+          <noscript>${esc(h.noscriptCopy)}</noscript>
+        </div>${release ? renderVerification(h) : ""}
+        <details class="system-check install-file">
+          <summary>${esc(h.fileHeading)}</summary>
+          <p>${h.fileP1Html}</p>
+          <p class="install-file-note">${h.fileNoteHtml}</p>
+          <ol class="install-steps">
+${fileSteps}
+          </ol>
+        </details>
       </div>
     </section>
 
@@ -347,62 +409,6 @@ ${renderHeader(locale, "home", catalog)}
         </svg>
         <figcaption><span>${esc(h.display1)}</span><span>${esc(h.display2)}</span></figcaption>
       </figure>
-    </section>
-
-    <section class="install-section" id="install" aria-labelledby="install-title">
-      <div class="feature page-width install-guide">
-        <header>
-          <h2 id="install-title">${h.installTitleHtml}</h2>
-          <p>${installReq}</p>
-        </header>
-        <div class="install-primary">
-          <div class="install-primary-heading">
-            <h3>${esc(h.terminalHeading)}</h3>
-            <span class="install-recommended">${esc(h.recommended)}</span>
-          </div>
-          <p>${h.terminalP1Html}</p>
-          <p>${esc(h.terminalP2)}</p>
-          <p>${h.terminalP3Html}</p>
-          <p>${h.terminalP4Html}</p>
-          <div class="install-terminal">
-            <div class="install-terminal-bar">
-              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m2 4 4 4-4 4m7 0h5"/>
-              </svg>
-              <span>${esc(h.terminalBarTitle)}</span>
-              <svg class="install-terminal-controls" viewBox="0 0 52 12" width="52" height="12" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m2 4 4 4 4-4m12 4 4-4 4 4m12-5 6 6m0-6-6 6"/>
-              </svg>
-            </div>
-            <div class="install-terminal-pane">
-              <div class="install-terminal-line">
-                <span class="install-terminal-prompt" aria-hidden="true">❯</span>
-                <pre><code>${installerDownload} <span class="install-terminal-pipe">| sh</span></code><span class="install-terminal-cursor" aria-hidden="true"></span></pre>
-              </div>
-              ${renderCopyButton(h.copyCommand)}${release ? `
-              <div class="install-checksum">
-                <span>SHA-256</span>
-                <code>${esc(release.digest)}</code>
-              </div>` : ""}
-            </div>
-          </div>
-          <div class="install-terminal-footer">
-            <a href="/install.sh">${esc(h.downloadInstaller)}</a>${release ? `
-            <a href="${esc(release.url)}">GitHub · ${esc(release.tag)}</a>
-            <a href="${esc(release.report)}">${esc(h.mlabReport)}</a>` : ""}
-            <span class="install-terminal-status" role="status"></span>
-            <noscript>${esc(h.noscriptCopy)}</noscript>
-          </div>${release ? renderVerification(h) : ""}
-        </div>
-        <div class="install-file">
-          <h3>${esc(h.fileHeading)}</h3>
-          <p>${h.fileP1Html}</p>
-          <p class="install-file-note">${h.fileNoteHtml}</p>
-          <ol class="install-steps">
-${fileSteps}
-          </ol>
-        </div>
-      </div>
     </section>
   </main>
 
@@ -655,7 +661,7 @@ ${renderOpenGraph(locale, "simulator", { title: sim.title, description: sim.desc
   <script type="application/ld+json">
 ${JSON.stringify(schema, null, 2)}
   </script>
-${renderRuntimeScript(catalog.runtime)}
+${renderRuntimeScript(catalog, "simulator")}
 ${banner ? `${banner}\n` : ""}  <script type="module" src="/app.js"></script>
 </head>
 <body>

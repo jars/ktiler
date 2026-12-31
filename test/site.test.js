@@ -52,6 +52,21 @@ test("dev uses the latest verified release for all languages and both downloads"
     const home = await (await fetch(origin + pagePath(locale, "home"))).text();
     assert.ok(home.includes(`<code>${release.digest}</code>`), locale.code);
     assert.ok(home.includes(release.report) && home.includes(release.url), locale.code);
+    assert.ok(home.includes(`href="https://www.virustotal.com/gui/file/${release.digest}/detection"`), locale.code);
+    const { fileHeading, fileP1Html, fileNoteHtml, fileStepsHtml, scanReport } = loadCatalog(locale).home;
+    const file = home.match(/<details class="system-check install-file">([\s\S]*?)<\/details>/)?.[1];
+    assert.ok(file, locale.code);
+    assert.ok(file.includes("<summary>" + fileHeading + "</summary>"), locale.code);
+    assert.ok(file.includes(fileP1Html) && file.includes(fileNoteHtml), locale.code);
+    for (const step of fileStepsHtml) assert.ok(file.includes("<li>" + step + "</li>"), locale.code);
+    assert.match(file, /href="\/ktiler\.kwinscript" download/);
+    assert.doesNotMatch(home.replace(file, ""), /href="\/ktiler\.kwinscript"/);
+    const scans = home.match(/<span class="install-scans">([\s\S]*?)<\/span>/)?.[1];
+    assert.equal(scans.match(/<svg [^>]*aria-hidden="true"/g)?.length, 2, locale.code);
+    for (const provider of ["mlab", "VirusTotal"]) {
+      const label = scanReport.replace("{provider}", provider);
+      assert.ok(scans.includes(`aria-label="${label}"`), locale.code);
+    }
     assert.ok(home.includes("curl -fsSL https://ktiler.org/install.sh | sha256sum"), locale.code);
   }
   for (const [path, target] of [["/install.sh", release.installer], ["/ktiler.kwinscript", release.direct]]) {
@@ -65,7 +80,8 @@ test("dev falls back to a local preview when release verification is unavailable
   const { origin, message } = await startPreview(t, { offline: true });
   assert.match(message, /local downloads/);
   const home = await (await fetch(origin)).text();
-  assert.doesNotMatch(home, /install-verification|install-checksum|mlab\.sh/);
+  assert.doesNotMatch(home, /install-verification|install-checksum|mlab\.sh|virustotal\.com/);
+  assert.match(home, /<details class="system-check install-file">[\s\S]*?href="\/ktiler\.kwinscript" download/);
   const response = await fetch(origin + "/install.sh", { redirect: "manual" });
   assert.ok([200, 404].includes(response.status)); // Local downloads require a build.
   assert.equal(response.headers.get("location"), null);
@@ -80,29 +96,23 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   assert.match(keycaps.headers.get("content-type"), /^text\/css/);
   assert.match(await keycaps.text(), /Copyright \(c\) 2013 Peiwen Lu[\s\S]*Permission is hereby granted/);
   const home = await (await get("/")).text();
-  assert.match(home, /Automatic window tiling for KDE Plasma/);
-  assert.match(home, /Make room for what’s next\./);
+  assert.match(home, /<h1 id="hero-title">Make room for what’s next\.<\/h1>\s*<p class="tagline">Automatic window tiling for KDE Plasma<\/p>/);
   assert.match(home, /href="\/simulator\/"/);
+  const sections = [...home.matchAll(/<section [^>]*?(?:aria-labelledby|id)="([^"]+)"/g)];
+  assert.deepEqual(sections.map((match) => match[1]), ["hero-title", "install", "layouts-title", "monitors-title"]);
   const install = home.match(/<section class="install-section" id="install"[\s\S]*?<\/section>/)?.[0];
   assert.ok(install);
-  assert.match(install, /Requires KDE Plasma 6\.3 or newer in a Wayland session/);
-  const [primary, file] = install.split('<div class="install-file">');
-  assert.match(primary, /Install from a terminal[\s\S]*Recommended/);
-  assert.match(primary, /backs up existing settings[\s\S]*app launcher[\s\S]*shortcut conflicts before enabling ktiler/);
-  assert.match(primary, /same command to update[\s\S]*asks before temporarily disabling/);
-  assert.match(primary, /adds a <strong>system tray toggle<\/strong>[\s\S]*click to switch/);
-  assert.match(primary, /rearrange your open windows[\s\S]*without <code>sudo<\/code>/);
-  assert.match(primary, /<code>curl -fsSL https:\/\/ktiler\.org\/install\.sh <span[^>]*>\| sh<\/span><\/code>[\s\S]*href="\/install\.sh"/);
-  assert.match(primary, /<span>Terminal<\/span>\s*<svg class="install-terminal-controls"[^>]*aria-hidden="true"/);
-  assert.doesNotMatch(primary, /install-terminal-tab/);
-  assert.match(primary, /class="install-terminal-pane"[\s\S]*<button class="install-terminal-copy" type="button" disabled>[\s\S]*?Copy command\s*<\/button>/);
-  assert.match(primary, /<noscript>Select the command to copy it manually\.<\/noscript>/);
-  assert.match(primary, /role="status"/);
-  assert.doesNotMatch(primary, /Updating|href="\/ktiler\.kwinscript"/);
-  assert.match(file, /Install from File[\s\S]*href="\/ktiler\.kwinscript" download[\s\S]*Tick <strong>ktiler<\/strong> and click <strong>Apply<\/strong>/);
-  assert.match(file, /without the tray toggle/);
-  assert.match(file, /Updating from a file\?[\s\S]*untick it in <strong>KWin Scripts<\/strong> and click <strong>Apply<\/strong>/);
-  assert.doesNotMatch(install, /Setup not finished\?/);
+  assert.match(install, /aria-label="Install\/Upgrade"/);
+  assert.doesNotMatch(install, /<h[1-6]\b|install-recommended/);
+  assert.match(install, /<div class="install-primary page-width">\s*<div class="install-terminal">/);
+  assert.match(install, /href="\/install\.sh">Download installer<\/a>\s*<a href="[^"]+">GitHub/);
+  assert.match(install, /<summary>Verify checksum<\/summary>[\s\S]*?<summary>Install from File<\/summary>/);
+  assert.match(install, /<code>curl -fsSL https:\/\/ktiler\.org\/install\.sh <span[^>]*>\| sh<\/span><\/code>[\s\S]*href="\/install\.sh"/);
+  assert.match(install, /<span>Terminal<\/span>\s*<svg class="install-terminal-controls"[^>]*aria-hidden="true"/);
+  assert.doesNotMatch(install, /install-terminal-tab/);
+  assert.match(install, /class="install-terminal-pane"[\s\S]*<button class="install-terminal-copy" type="button" disabled>[\s\S]*?Copy command\s*<\/button>/);
+  assert.match(install, /<noscript>Select the command to copy it manually\.<\/noscript>/);
+  assert.match(install, /role="status"/);
   assert.match(home, /src="\/showcase\.js"/);
   assert.match(home, /src="\/install-terminal\.js"/);
   assert.match(home, /href="\/keycaps\.css"/);
@@ -112,7 +122,6 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
   assert.deepEqual([...monitorShortcuts.matchAll(/<span class="keycap-face">([^<]+)<\/span>/g)].map((match) => match[1]),
     ["Alt", "Shift", "W", "A", "S", "D"]);
   assert.match(home, /Install <strong>ktiler<\/strong>/);
-  assert.match(home, /<h2 id="install-title">Install or Upgrade <strong>ktiler<\/strong><\/h2>/);
   assert.match(home, /<nav aria-label="Main">\s*<a href="\/" aria-current="page">Home<\/a>\s*<a href="#install">Install\/Upgrade<\/a>/);
   assert.match(home, /class="tiling-tip showcase-keypress" hidden/);
   assert.match(home, /href="\/window-apps\.css"/);
@@ -329,10 +338,12 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
           const app = nodes.find((node) => node["@type"] === "SoftwareApplication");
           assert.equal(app["@id"], `${site}/#ktiler`);
           assert.equal(app.softwareHelp["@id"], `${pageUrl(locale, "help")}#guide`);
-          assert.ok(html.includes('<script type="application/json" id="ktiler-i18n">'));
         }
-        if (page === "simulator") {
-          assert.ok(html.includes('<script type="application/json" id="ktiler-i18n">'));
+        if (page === "home" || page === "simulator") {
+          const runtime = JSON.parse(html.match(/<script type="application\/json" id="ktiler-i18n">([\s\S]*?)<\/script>/)[1]);
+          const { heroTitle, tagline } = loadCatalog(locale).home;
+          assert.equal(runtime.apps.browserTitle, heroTitle);
+          assert.equal(runtime.apps.browserTagline, tagline);
         }
         if (locale.code === "en") {
           assert.ok(html.includes('<script type="application/json" id="ktiler-locales">'));

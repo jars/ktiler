@@ -11,6 +11,14 @@ The release command checks [release immutability](https://docs.github.com/en/cod
 in the [repository settings](https://github.com/jars/ktiler/settings).
 Published release files and the tag are locked. Fix mistakes in a new version.
 
+For publishing and version-specific website checks, use the maintainer's
+[VirusTotal AI Agent Token](https://ai.virustotal.com/skills/BASIC.md).
+Follow the direct HTTP setup once. Keep the private `Authorization: Bearer`
+header in `$XDG_CONFIG_HOME/vtai/auth.header` (by default
+`~/.config/vtai/auth.header`) with permissions `0600`. Reuse that token
+so interrupted submissions can be recovered. Local development and offline
+dry runs need no token.
+
 1. Set the same new version in `package.json`, `package-lock.json` and
    `kwin/metadata.json`. Use three numeric components, for example `0.1.63`.
 2. Run `bun run deploy release --dry-run` for a local build, shell syntax check,
@@ -22,14 +30,20 @@ Published release files and the tag are locked. Fix mistakes in a new version.
 
 The command dispatches [Plasma compatibility](compatibility.md) on GitHub Actions.
 It waits for the required tests to pass and checks the commit and the checksums
-of that run’s `ktiler-release` artifact. It then submits only the generated
-`install.sh` to [mlab’s public shell scanner](https://doc.mlab.sh/docs/mlab.sh/scans/shell-script).
-The anonymous endpoint needs no API key. The report is public and can show
-matched lines from the script. It flags shell patterns and does not certify
-the installer or inspect the downloaded KWin package.
+of that run’s `ktiler-release` artifact. Only the tested `install.sh` goes
+to the two public scanners.
 
-The command checks both the upload receipt and the public report against the
-installer’s SHA-256 before publishing. The local GitHub CLI publishes the
+- [mlab](https://doc.mlab.sh/docs/mlab.sh/scans/shell-script) accepts an
+  anonymous submission and can display matched lines from the script.
+- [VirusTotal](https://docs.virustotal.com/docs/vtai-overview) shares standard
+  submissions with the security community and partners. The command looks up
+  the installer by SHA-256, reuses an existing file report or receipt, and
+  uploads the bytes only for an unknown file. Code Insight may add a summary.
+
+The command checks that both reports match the installer’s SHA-256 and links
+them in the release notes. Publication requires reports, without requiring
+an AI verdict. Neither scan covers the downloaded KWin package or certifies
+the installer. The local GitHub CLI publishes the
 following assets and checks their GitHub digests and the release’s immutable
 status. Scheduled runs and manual test runs alone never publish a release.
 
@@ -40,9 +54,12 @@ status. Scheduled runs and manual test runs alone never publish a release.
 - `SHA256SUMS` covers all three files under their published names.
 
 If publication is interrupted, check [GitHub Releases](https://github.com/jars/ktiler/releases)
-for a draft or published tag before retrying. An mlab upload can already have
-created a public report. A failure during the final GitHub check can happen
-after publication.
+for a draft or published tag before retrying. Both scanners may already have
+public reports. If the VirusTotal upload response was lost, retain the local
+`dist/virustotal/<sha256>.attempt` marker. The next run for those bytes checks
+the report and receipt before attempting an upload. If neither is available,
+the marker prevents a duplicate submission. A failure during the final GitHub
+check can happen after publication.
 
 ## Deploy the website
 
@@ -60,7 +77,8 @@ bun run deploy website --version 0.1.63            # Pin this deployment to a sp
 The default resolves the latest stable release once per deployment. To stay on
 an older release, pass its version on each website deploy. The website can
 advance independently of the desktop code in your checkout. A real deployment
-requires a published immutable release and a matching public mlab report.
+requires a published immutable release and matching mlab and VirusTotal file
+reports. Website checks only read reports and never submit installer bytes.
 There is no fallback to a local build.
 
 The deploy command validates the GitHub assets, checksums and installer’s
@@ -85,10 +103,11 @@ After the upload, the command verifies the public installer redirect and the
 downloaded bytes. A failure here leaves the upload in place. Check Pages and
 the live URL, then redeploy the intended version or roll back in Pages.
 
-`bun run dev` checks the latest stable GitHub release once at startup using
-the same verification as the website deploy. The terminal shows the selected
-version. Both download links redirect to that release. Restart the dev server
-to pick up a newer release.
+`bun run dev` checks the latest stable GitHub release and mlab report once
+at startup. It builds both scanner links from the verified SHA-256 and skips
+the authenticated VirusTotal lookup. The terminal shows the selected version.
+Both download links redirect to that release. Restart the dev server to pick
+up a newer release.
 
 If verification fails or takes longer than 12 seconds, the server warns and
 falls back to local downloads without the checksum or report links.

@@ -125,11 +125,6 @@
   background: linear-gradient(180deg, #e7f0f5 0%, #dfeaf0 100%);
   border-top-color: color-mix(in srgb, var(--holiday-pine) 24%, var(--surface));
 }
-[data-theme="christmas"] .install-recommended {
-  background: var(--holiday-pine-soft);
-  border-color: color-mix(in srgb, var(--holiday-pine) 30%, var(--paper));
-  color: var(--holiday-pine-dark);
-}
 [data-theme="christmas"] .install-terminal {
   --terminal-chrome: #d3e3dc;
   --terminal-edge: #95b5a6;

@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { buildSite, publicFiles, redirects } from "./build-site.mjs";
 import { locales, pageFile } from "../i18n/locales.mjs";
 import { loadRelease, releaseInfo, request, sha256 } from "./release.mjs";
+import { checkVirusTotalReport, virusTotalClient } from "./virustotal.mjs";
 
 const project = "ktiler";
 const domain = "ktiler.org";
@@ -40,7 +41,8 @@ export async function verifySite(directory, release) {
   }
   for (const locale of locales) {
     const html = await readFile(path.join(directory, pageFile(locale, "home")), "utf8");
-    if (!html.includes(`href="${release.report}"`) || !html.includes(`href="${release.url}"`) ||
+    if (!html.includes(`href="${release.report}"`) || !html.includes(`href="${release.virusTotalReport}"`) ||
+        !html.includes(`href="${release.url}"`) ||
         !html.includes(`<code>${release.digest}</code>`) ||
         !html.includes(`<code>curl -fsSL https://${domain}/install.sh | sha256sum</code>`)) {
       throw new Error(`Wrong installer report or checksum for ${locale.code}.`);
@@ -78,7 +80,7 @@ function runWrangler(args, { capture, ...options }) {
 
 export async function deploySite({
   dryRun = false, version, env = process.env, build = buildSite, wrangler = runWrangler,
-  fetchUrl = fetch,
+  fetchUrl = fetch, queryVirusTotal,
 } = {}) {
   const accountId = env.KTILER_CLOUDFLARE_ACCOUNT_ID;
   if (!dryRun && !/^[a-f0-9]{32}$/i.test(accountId ?? "")) {
@@ -89,6 +91,7 @@ export async function deploySite({
   const release = offline
     ? releaseInfo("0.0.0", "0".repeat(64))
     : await loadRelease(version, fetchUrl);
+  if (!offline) await checkVirusTotalReport(release, queryVirusTotal ?? await virusTotalClient());
   console.log(offline ? "Offline website preview using example release metadata." : `Using ${release.url}`);
 
   const temporary = await mkdtemp(path.join(await realpath(tmpdir()), "ktiler-deploy-"));
@@ -98,7 +101,7 @@ export async function deploySite({
     await verifySite(destination, release);
     console.log(`Verified ${publicFiles.size} public files, download redirects and localized verification instructions.`);
     if (dryRun) {
-      console.log("Dry run: no authentication or upload attempted.");
+      console.log("Dry run: no Cloudflare authentication or upload attempted.");
       return;
     }
 

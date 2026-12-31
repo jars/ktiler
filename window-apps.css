@@ -193,7 +193,7 @@
 .browser-home-hero {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-  align-items: center;
+  align-items: start;
   gap: var(--home-gutter);
   padding-block: clamp(5px, 4cqw, 16px);
 }
