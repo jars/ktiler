@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "MIT 许可证",
     "credits": "素材致谢",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · 满怀 <span role=\"img\" aria-label=\"热爱\">♡</span> 为 KDE 社区打造。"
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · 满怀 <span role=\"img\" aria-label=\"热爱\">♡</span> 为 KDE 社区打造。"
   },
   "home": {
     "title": "ktiler — KDE Plasma 自动平铺窗口脚本",

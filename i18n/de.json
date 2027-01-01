@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "MIT-Lizenz",
     "credits": "Bildnachweise",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Mit <span role=\"img\" aria-label=\"Liebe\">♡</span> für die KDE-Community entwickelt."
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Mit <span role=\"img\" aria-label=\"Liebe\">♡</span> für die KDE-Community entwickelt."
   },
   "home": {
     "title": "ktiler — Automatisches Window-Tiling für KDE Plasma",

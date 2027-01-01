@@ -17,7 +17,7 @@ import {
 import { loadCatalog, llmsPath, pagePath, pageUrl } from "../i18n/locales.mjs";
 import { formatEngineStatus } from "../i18n-runtime.js";
 import { fixture } from "./release-fixture.mjs";
-import { matchSuggestedLocale } from "../lang-ui.js";
+import { matchSuggestedLocale, setupCopyrightYear } from "../lang-ui.js";
 
 async function startPreview(t, { args = [], offline = false } = {}) {
   const preload = new URL("./preview-release.mjs", import.meta.url).href;
@@ -173,7 +173,7 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
     const footer = page.match(/<footer class="site-footer page-width">[\s\S]*?<\/footer>/)?.[0];
     assert.ok(footer);
     assert.match(footer, /class="brand"[\s\S]*?<p class="footer-credit">[\s\S]*?<nav aria-label="Footer">/);
-    assert.match(footer, /© 2026 <a href="https:\/\/jordanarseno\.com">Jordan Arsenault<\/a> · <a href="mailto:jordan@ktiler\.org">jordan@ktiler\.org<\/a>/);
+    assert.match(footer, /<a href="https:\/\/jordanarseno\.com">Jordan Arsenault<\/a> · <a href="mailto:jordan@ktiler\.org">jordan@ktiler\.org<\/a>/);
     assert.match(footer, /href="\/LICENSE\.md">MIT License<\/a>/);
   }
   for (const id of ["compatibility", "shortcuts", "layouts", "window-gap", "spread-resize", "pause"]) {
@@ -361,6 +361,9 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
         }
         assert.ok(html.includes('<details class="lang-switcher">'));
         assert.ok(html.includes('<script type="module" src="/lang-ui.js"></script>'));
+        if (page !== "simulator") {
+          assert.ok(html.includes(`© <span data-copyright-year>${new Date().getFullYear()}</span>`), pathname);
+        }
       }
 
       const llmsResponse = await get(llmsPath(locale));
@@ -378,6 +381,27 @@ test("the website serves a scripted preview, simulator, and Help with shared nav
     const frHelp = await (await get("/fr/help/")).text();
     assert.match(frHelp, /AZERTY[\s\S]*ZQSD/);
   });
+});
+
+test("the footer follows local New Year in open and resumed tabs", (t) => {
+  const originalZone = process.env.TZ;
+  t.after(() => {
+    if (originalZone === undefined) delete process.env.TZ;
+    else process.env.TZ = originalZone;
+  });
+  process.env.TZ = "America/Halifax";
+  t.mock.timers.enable({ apis: ["Date", "setTimeout"], now: Date.parse("2028-01-01T03:59:59Z") });
+  const year = { textContent: "2026" };
+  const doc = new EventTarget();
+  doc.querySelector = (selector) => selector === "[data-copyright-year]" ? year : null;
+  setupCopyrightYear(doc);
+  assert.equal(year.textContent, "2027");
+  t.mock.timers.tick(1000);
+  assert.equal(year.textContent, "2028");
+
+  process.env.TZ = "America/Vancouver";
+  doc.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(year.textContent, "2027");
 });
 
 test("language banner matcher respects user language priority and avoids unwanted prompts", () => {

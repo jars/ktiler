@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { buildKWinRelease } from "../scripts/build-kwin.mjs";
 import { deployRelease } from "../scripts/deploy-release.mjs";
-import { checkReport, inspectRelease, loadRelease, scanInstaller, sha256 } from "../scripts/release.mjs";
+import { assetNames, checkReport, checksums, inspectRelease, loadRelease, readBuild, scanInstaller, sha256 } from "../scripts/release.mjs";
 import { fixture } from "./release-fixture.mjs";
 
 const version = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
@@ -65,6 +67,22 @@ function simulate({ drift = false, existing = false, enabled = true, tamper = fa
   };
   return { ...data, run, calls };
 }
+
+test("the installer and both KWin archives keep their checksums across New Year", async (t) => {
+  const temporary = mkdtempSync(path.join(tmpdir(), "ktiler-release-test-"));
+  t.after(() => rmSync(temporary, { recursive: true, force: true }));
+  async function buildChecksums(name) {
+    const directory = path.join(temporary, name);
+    await buildKWinRelease(directory);
+    const { bytes } = await readBuild(directory, version);
+    return checksums(assetNames, bytes);
+  }
+
+  t.mock.timers.enable({ apis: ["Date"], now: Date.UTC(2027, 11, 31) });
+  const before = await buildChecksums("before");
+  t.mock.timers.setTime(Date.UTC(2028, 0, 2));
+  assert.equal(await buildChecksums("after"), before);
+});
 
 test("publish only the exact three tested files and the corresponding public checksum list", async () => {
   const { run, calls, fetchUrl, requests, queryVirusTotal } = simulate();

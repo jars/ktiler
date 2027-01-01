@@ -104,7 +104,7 @@ async function packageFiles(directory, relative = "") {
   return files;
 }
 
-function installerBanner(version, built) {
+function installerBanner(plugin) {
   const art = `┌───────────┬───────────┐
 │▓▓▓▓▓▓▓▓▓▓▓│▒▒▒▒▒▒▒▒▒▒▒│
 │▓▓▓▓▓▓▓▓▓▓▓│▒▒▒▒▒▒▒▒▒▒▒│░░
@@ -120,10 +120,9 @@ function installerBanner(version, built) {
 └─────┴─────┴───────────┘░░
   ░░░░░░░░░░░░░░░░░░░░░░░`.split("\n");
   const labels = {
-    3: `ktiler ${version}`,
+    3: `ktiler ${plugin.Version}`,
     4: "make room for what's next",
-    6: `© ${built.getFullYear()} Jordan Arsenault`,
-    7: `Built ${built.toLocaleDateString("en-US", { dateStyle: "long" })}`,
+    6: plugin.Copyright,
     9: "ktiler.org",
   };
   const welcome = art.map((line, index) => [line, labels[index] ? `   ${labels[index]}` : ""]);
@@ -184,7 +183,7 @@ export async function buildKWinRelease(destination = path.join(root, "dist")) {
       .map(({ name, setting, text, fallback, action }) => [name, setting, text.slice("ktiler: ".length), fallback, action.type]);
     const setup = await readFile(new URL("./installer-setup.py", import.meta.url), "utf8");
     const tray = await readFile(new URL("./kwin-tray.py", import.meta.url), "utf8");
-    const { header, welcome } = installerBanner(version, new Date());
+    const { header, welcome } = installerBanner(metadata.KPlugin);
     const shellI18n = buildShellI18nSnippet();
     const wizardI18n = JSON.stringify(buildBundledWizardI18n());
     const trayI18n = JSON.stringify(buildBundledTrayI18n());

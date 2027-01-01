@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "MIT-licens",
     "credits": "Bildkreditering",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Skapad med <span role=\"img\" aria-label=\"kärlek\">♡</span> för KDE-gemenskapen."
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Skapad med <span role=\"img\" aria-label=\"kärlek\">♡</span> för KDE-gemenskapen."
   },
   "home": {
     "title": "ktiler — Automatisk fönstertiling för KDE Plasma",

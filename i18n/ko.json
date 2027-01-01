@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "MIT 라이선스",
     "credits": "아트워크 크레딧",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · KDE 커뮤니티를 위해 <span role=\"img\" aria-label=\"사랑\">♡</span>을 담아 제작했습니다."
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · KDE 커뮤니티를 위해 <span role=\"img\" aria-label=\"사랑\">♡</span>을 담아 제작했습니다."
   },
   "home": {
     "title": "ktiler — KDE Plasma용 자동 창 타일링 스크립트",

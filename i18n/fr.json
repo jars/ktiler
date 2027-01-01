@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "Licence MIT",
     "credits": "Crédits graphiques",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Conçu avec <span role=\"img\" aria-label=\"amour\">♡</span> pour la communauté KDE."
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Conçu avec <span role=\"img\" aria-label=\"amour\">♡</span> pour la communauté KDE."
   },
   "home": {
     "title": "ktiler — Pavage automatique de fenêtres pour KDE Plasma",

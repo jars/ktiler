@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "Licencja MIT",
     "credits": "Źródła grafik",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Stworzono z <span role=\"img\" aria-label=\"pasją\">♡</span> dla społeczności KDE."
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Stworzono z <span role=\"img\" aria-label=\"pasją\">♡</span> dla społeczności KDE."
   },
   "home": {
     "title": "ktiler — Automatyczne kafelkowanie okien dla KDE Plasma",

@@ -41,6 +41,24 @@ export function matchSuggestedLocale(preferredLanguages, suggestions) {
   return null;
 }
 
+export function setupCopyrightYear(doc = document) {
+  const year = doc.querySelector("[data-copyright-year]");
+  if (!year) return;
+
+  let timer;
+  function update() {
+    clearTimeout(timer);
+    const now = new Date();
+    year.textContent = String(now.getFullYear());
+    // Schedule at local midnight, including on days when the UTC offset changes.
+    const midnight = new Date(now);
+    midnight.setHours(24, 0, 0, 0);
+    timer = setTimeout(update, midnight - now);
+  }
+  update();
+  doc.addEventListener("visibilitychange", update);
+}
+
 function setupLanguageSwitcher() {
   const switcher = document.querySelector(".lang-switcher");
   if (!switcher) return;
@@ -122,6 +140,7 @@ function setupLanguageBanner() {
 }
 
 if (typeof document !== "undefined") {
+  setupCopyrightYear();
   setupLanguageSwitcher();
   setupLanguageBanner();
 }

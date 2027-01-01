@@ -372,7 +372,7 @@ int main(int argc, char **argv)
         check(metadata.iconName() == "ktiler", "Wrong icon metadata");
         check(metadata.version() == QString::fromLatin1(argv[3]), "Wrong branded version");
         check(metadata.description() == "Keyboard-driven window tiling for KDE, with flexible layouts and seamless resizing.", "Wrong description");
-        check(metadata.copyrightText() == QString::fromUtf8("© 2026 Jordan Arsenault"), "Wrong copyright");
+        check(metadata.copyrightText() == QString::fromUtf8("© Jordan Arsenault"), "Wrong copyright");
         check(metadata.authors().size() == 1, "Missing author");
         check(metadata.authors().first().name() == "Jordan Arsenault", "Wrong author");
         check(metadata.authors().first().emailAddress() == "jordan@ktiler.org", "Wrong author email");

@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "Licencia MIT",
     "credits": "Créditos gráficos",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Creado con <span role=\"img\" aria-label=\"amor\">♡</span> para la comunidad KDE."
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Creado con <span role=\"img\" aria-label=\"amor\">♡</span> para la comunidad KDE."
   },
   "home": {
     "title": "ktiler — Mosaico automático de ventanas para KDE Plasma",

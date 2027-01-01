@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "MIT ライセンス",
     "credits": "アートワーククレジット",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · KDE コミュニティのために <span role=\"img\" aria-label=\"愛\">♡</span> を込めて制作。"
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · KDE コミュニティのために <span role=\"img\" aria-label=\"愛\">♡</span> を込めて制作。"
   },
   "home": {
     "title": "ktiler — KDE Plasma 向け自動ウィンドウタイリング",

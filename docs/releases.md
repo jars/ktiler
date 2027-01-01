@@ -11,6 +11,11 @@ The release command checks [release immutability](https://docs.github.com/en/cod
 in the [repository settings](https://github.com/jars/ktiler/settings).
 Published release files and the tag are locked. Fix mistakes in a new version.
 
+The installer and KWin use the same undated copyright credit. Keep the original
+year in the bundled MIT license. A new calendar year alone requires no desktop
+release. The website footer follows the visitor's local year, with the site
+build year as a fallback when JavaScript is disabled.
+
 For publishing and version-specific website checks, use the maintainer's
 [VirusTotal AI Agent Token](https://ai.virustotal.com/skills/BASIC.md).
 Follow the direct HTTP setup once. Keep the private `Authorization: Bearer`
@@ -22,8 +27,7 @@ dry runs need no token.
 1. Set the same new version in `package.json`, `package-lock.json` and
    `kwin/metadata.json`. Use three numeric components, for example `0.1.63`.
 2. Run `bun run deploy release --dry-run` for a local build, shell syntax check,
-   package pin check and checksum list. This stays offline. The installer
-   includes a build date, so a later build can have a different checksum.
+   package pin check and checksum list. This stays offline.
 3. Commit and push the changes to `jars/ktiler` on `master`. Leave the release
    tag for the command to create. Start from a clean checkout of that commit.
 4. Run `bun run deploy release` and keep the terminal open until it finishes.

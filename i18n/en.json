@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "MIT License",
     "credits": "Artwork credits",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Crafted with <span role=\"img\" aria-label=\"love\">♡</span> for the KDE community."
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Crafted with <span role=\"img\" aria-label=\"love\">♡</span> for the KDE community."
   },
   "home": {
     "title": "ktiler — Automatic window tiling for KDE Plasma",

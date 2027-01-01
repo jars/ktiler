@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "Лицензия MIT",
     "credits": "Авторы графики",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Сделано с <span role=\"img\" aria-label=\"любовью\">♡</span> для сообщества KDE."
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Сделано с <span role=\"img\" aria-label=\"любовью\">♡</span> для сообщества KDE."
   },
   "home": {
     "title": "ktiler — Автоматический тайлинг окон для KDE Plasma",

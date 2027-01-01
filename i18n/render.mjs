@@ -107,6 +107,7 @@ function renderFooter(locale, page, catalog) {
   const simHref = pagePath(locale, "simulator");
   const helpHref = pagePath(locale, "help");
   const nav = catalog.nav;
+  const year = `<span data-copyright-year>${new Date().getFullYear()}</span>`;
   const helpLink = page === "help" ? "" : `\n      <a href="${helpHref}">${esc(nav.help)}</a>`;
   const langLinks = locales.map((entry) => {
     const href = pagePath(entry, page);
@@ -117,7 +118,7 @@ function renderFooter(locale, page, catalog) {
     <a class="brand" href="${homeHref}" aria-label="${esc(nav.homeAriaLabel)}">
       <img src="/ktiler-logo-w-text.png" alt="ktiler" width="568" height="232">
     </a>
-    <p class="footer-credit">${nav.footerCreditHtml}</p>
+    <p class="footer-credit">${formatTokens(nav.footerCreditHtml, { year })}</p>
     <nav aria-label="${esc(nav.footerLabel)}">
       <a href="${simHref}">${esc(nav.simulator)}</a>${helpLink}
       <a href="https://github.com/jars/ktiler">${esc(nav.github)}</a>

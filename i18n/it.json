@@ -20,7 +20,7 @@
     "github": "GitHub",
     "license": "Licenza MIT",
     "credits": "Crediti grafici",
-    "footerCreditHtml": "© 2026 <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Realizzato con <span role=\"img\" aria-label=\"passione\">♡</span> per la comunità KDE."
+    "footerCreditHtml": "© {year} <a href=\"https://jordanarseno.com\">Jordan Arsenault</a> · <a href=\"mailto:jordan@ktiler.org\">jordan@ktiler.org</a> · Realizzato con <span role=\"img\" aria-label=\"passione\">♡</span> per la comunità KDE."
   },
   "home": {
     "title": "ktiler — Affiancamento automatico delle finestre per KDE Plasma",

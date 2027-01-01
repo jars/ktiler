@@ -11,9 +11,7 @@ import { previewFiles } from "../site-files.mjs";
 
 const temporary = await mkdtemp(path.resolve(tmpdir(), "ktiler-web-install-test-"));
 console.log(`Private installer test directory: ${temporary}`);
-const buildStarted = new Date();
 const release = await buildKWinRelease(path.join(temporary, "dist"));
-const buildFinished = new Date();
 const home = path.join(temporary, "home");
 const bin = path.join(temporary, "bin");
 const data = path.join(temporary, "custom data");
@@ -57,13 +55,10 @@ assert.equal(shebang, "#!/bin/sh");
 assert.ok(bannerRows.every((row) => row.startsWith("# ")));
 assert.ok(bannerRows[0].startsWith("# ┌"));
 assert.deepEqual(bannerRows.slice(3, 5).map((row) => row.split("   ")[1]), [title, tagline]);
-assert.ok([buildStarted, buildFinished].some((built) =>
-  header.includes(`© ${built.getFullYear()} Jordan Arsenault`) &&
-  header.includes(`Built ${built.toLocaleDateString("en-US", { dateStyle: "long" })}`)), header);
-assert.match(header, /   ktiler\.org$/m);
 const bannerText = bannerRows.map((row) => row.slice(2));
 const [firstArtRow] = bannerText;
 const bannerLabels = bannerText.flatMap((row) => row.split("   ").slice(1));
+assert.deepEqual(bannerLabels, [title, tagline, "© Jordan Arsenault", "ktiler.org"]);
 const archiveData = await readFile(release.brandedArchive);
 const digest = createHash("sha256").update(archiveData).digest("hex");
 const archiveUrl = script.match(/download_url='([^']+)'/)[1];
@@ -233,7 +228,7 @@ assert.doesNotMatch(output, /Gap between windows|Display edge gap|Double gap/);
 assert.equal((await busState()).gap, "0");
 assert.equal((await busState()).edgeGap, "0");
 assert.equal((await busState()).doubleGap, "true");
-assert.doesNotMatch(output, /┌|make room for what's next|© \d{4} Jordan Arsenault|Built [A-Z]|ktiler\.org/);
+assert.doesNotMatch(output, /┌|make room for what's next|© Jordan Arsenault|ktiler\.org/);
 assert.equal((await busState()).starts, 1);
 const backup = output.match(/^Backup: (.+)$/m)[1];
 const branded = await metadata(installed);
